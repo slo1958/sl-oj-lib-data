@@ -54,7 +54,8 @@ Public Abstract Class clAbstractDataSerie
     Return
 
     End Sub
-    Public Abstract Sub AppendItem(prmValue As object)
+    Public Sub AppendItem(prmValue As object)
+    End Sub
     Public Abstract Sub ClearDataStore()
     Protected Property FieldDefinition As clDataField
     Public Function GetDataType() As string

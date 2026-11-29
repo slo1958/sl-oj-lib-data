@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clExternalListboxLogWriter",
+  "Id": "5127fffc-ed45-4f2b-a57c-1e752c901564",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clExternalListboxLogWriter-5127fffc.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

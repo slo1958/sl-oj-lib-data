@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDoubleDataSerieDirect",
+  "Id": "0419cbbc-88dc-4b24-9f22-85f956785ff5",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core/data-series/Implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDoubleDataSerieDirect-0419cbbc.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -1,6 +1,6 @@
 {
   "Version": 8,
-  "Name": "clStringDataSerie",
+  "Name": "clStringDataSerieDirect",
   "Id": "3e5d8e59-a4c2-45ce-add4-18ebbe4b2acc",
   "Kind": "Class",
   "BuildScope": "Application",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clStringDataSerie-3e5d8e59.objobasic",
+  "CodeFile": "clStringDataSerieDirect-3e5d8e59.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

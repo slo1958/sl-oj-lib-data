@@ -106,4 +106,153 @@ Class Window1 Inherits Window
 
     Return
     End Sub
+    Sub Button2_Pressed()
+    Const nbDim As Integer = 5
+    Const nbVal As Integer = 10
+    Const nbRows As Integer = 1000
+
+    Var lbw As New clExternalListboxLogWriter(Listbox1)
+    lbw.Reset()
+
+    Var lb As lib_LogManager.clLogManager = lib_LogManager.clLogManager.GetDefaultLogingSupport()
+
+    lb.AddWriter("LB", lbw)
+
+
+    lb.StartTask("Main")
+
+    lb.StartTask("CreateTable")
+    Var temp As Integer = nbDim + nbVal
+
+    lb.WriteInformation("", "Table " + nbDim.ToString() + " dim. and " + nbVal.ToString() + " values, total " + temp.ToString() + " fields.")
+
+
+    Var tbl As New clDataTable("Mytable")
+
+    For i As Integer = 1 To nbDim
+      tbl.AppendDataSerie(New clStringDataSerie("Dim" + i.ToString()))
+
+    Next
+
+
+    For i As Integer = 1 To nbVal
+      tbl.AppendDataSerie(New clDoubleDataSerie("Measure" + i.ToString()))
+
+    Next
+
+    lb.EndTask("CreateTable")
+
+    lb.WriteInformation("", "Adding " + nbRows.ToString())
+
+    lb.StartTask("Populate Table")
+
+    tbl.StartBatchAppendItem()
+
+    For r As Integer = 0 To nbRows
+      Var p() As Object
+
+      For i As Integer = 1 To nbDim
+        p.Append("Something" + i.ToString() + "-" + r.ToString())
+
+
+      Next
+
+      For i As Integer = 1 To nbVal
+        p.Append(r * 10000.00 + i * 10)
+
+      Next
+
+      If CheckBox2.Checked Then  tbl.AppendDataRow(p)
+
+    Next
+
+    lb.StartTask("End batch mode")
+
+    tbl.EndBatchAppendItem()
+
+    lb.EndTask("End batch mode")
+
+    lb.EndTask("Populate Table")
+
+    lb.EndTask("Main")
+
+    lb.ResetWriters()
+
+
+    End Sub
+  Sub Button3_Pressed()
+    Const nbDim As Integer = 5
+    Const nbVal As Integer = 10
+    Const nbRows As Integer = 1000
+
+    Var lbw As New clExternalListboxLogWriter(Listbox1)
+    lbw.Reset()
+
+    Var lb As lib_LogManager.clLogManager = lib_LogManager.clLogManager.GetDefaultLogingSupport()
+
+    lb.AddWriter("LB", lbw)
+
+
+    lb.StartTask("Main")
+
+    lb.StartTask("CreateTable")
+    Var temp As Integer = nbDim + nbVal
+
+    lb.WriteInformation("", "Table " + nbDim.ToString() + " dim. and " + nbVal.ToString() + " values, total " + temp.ToString() + " fields.")
+
+
+    Var tbl As New clDataTable("Mytable")
+
+    For i As Integer = 1 To nbDim
+      tbl.AppendDataSerie(New clStringDataSerieDirect("Dim" + i.ToString()))
+
+    Next
+
+
+    For i As Integer = 1 To nbVal
+      tbl.AppendDataSerie(New clDoubleDataSerieDirect("Measure" + i.ToString()))
+
+    Next
+
+    lb.EndTask("CreateTable")
+
+    lb.WriteInformation("", "Adding " + nbRows.ToString())
+
+    lb.StartTask("Populate Table")
+
+    tbl.StartBatchAppendItem()
+
+    For r As Integer = 0 To nbRows
+      Var p() As Object
+
+      For i As Integer = 1 To nbDim
+        p.Append("Something" + i.ToString() + "-" + r.ToString())
+
+
+      Next
+
+      For i As Integer = 1 To nbVal
+        p.Append(r * 10000.00 + i * 10)
+
+      Next
+
+      If CheckBox2.Checked Then tbl.AppendDataRow(p)
+
+    Next
+
+
+    lb.StartTask("End batch mode")
+
+    tbl.EndBatchAppendItem()
+
+    lb.EndTask("End batch mode")
+
+    lb.EndTask("Populate Table")
+
+    lb.EndTask("Main")
+
+    lb.ResetWriters()
+
+
+  End Sub
 End Class

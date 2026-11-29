@@ -14,6 +14,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Public Sub AppendItem(prmValue As object)
 
     Self.DataStore.AppendItem(Double(prmValue))
+    Self.localCount += 1
 
     Return
 
@@ -30,6 +31,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Public Override Sub AppendDefaultItem()
 
     Self.DataStore.AppendDefaultItem()
+    Self.localCount += 1
 
     Return
     End Sub
@@ -61,7 +63,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     End Sub
     Public Function Count() As integer
 
-    return self.DataStore.Count()
+    #Return Self.localCount
+    Return Self.DataStore.Count()
     End Function
     Public Function LastIndex() As integer
 
@@ -73,6 +76,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Self.DataStore = New clGenericDataStore(Of Double)
 
     Self.DataStore.SetDefaultValue(Double(Self.FieldDefinition.DefaultValue()))
+
+    Self.localCount = 0
 
     Return
     End Sub
@@ -363,4 +368,5 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Return Self.DataStore.Items()
 
     End Function
+    Public Property localCount As integer
 End Class

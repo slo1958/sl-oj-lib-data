@@ -22,6 +22,7 @@ Public Class clDataTable
 
     Self.ResetMainMask()
 
+    Self.BatchInsertMode = False
 
     Self.cachedStructure = Nothing
 
@@ -177,7 +178,7 @@ Public Class clDataTable
     Next
 
     # Just in case...
-    Self.FixSize()
+    If Not Self.BatchInsertMode Then Self.FixSize()
 
     Return
 
@@ -246,9 +247,11 @@ Public Class clDataTable
     ## Add values to the table using field index
     Public Sub AppendDataRow(ParamArray values() As Object)
 
+    Var valuesLastIndex As Integer = values.LastIndex
+
     For i As Integer = 0 To Self.DataSeries.LastIndex
 
-      If i <= values.LastIndex Then
+      If i <= valuesLastIndex Then
         Self.DataSeries[i].AppendItem(values[i])
 
       Else
@@ -259,7 +262,7 @@ Public Class clDataTable
     Next
 
     # Just in case...
-    Self.FixSize()
+    If Not Self.BatchInsertMode Then Self.FixSize()
 
     Return
 
@@ -403,4 +406,18 @@ Public Class clDataTable
 
 
     End Function
+    Public Sub StartBatchAppendItem()
+    Self.BatchInsertMode = True
+
+    return  
+    End Sub
+    Public Sub EndBatchAppendItem()
+
+    Self.BatchInsertMode = False
+
+    Self.FixSize()
+
+    return
+    End Sub
+    Private Property BatchInsertMode As Boolean
 End Class
