@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "clLogManager",
-  "Id": "92ea69f8-9400-4056-8580-2ca96f7bd219",
+  "Id": "d497d2e7-6dc3-46f6-8294-1d79dd0a1710",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
   "Folder": "sl-lib-logging",
   "ParentModule": "lib_LogManager",
-  "ParentModuleId": "5a33cdde-668b-4fd5-9b6d-05194af09840",
+  "ParentModuleId": "dce39577-198f-46ba-b7a7-370eea1caca5",
   "AvailableInDesigner": false,
-  "CodeFile": "clLogManager-92ea69f8.objobasic",
+  "CodeFile": "clLogManager-d497d2e7.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

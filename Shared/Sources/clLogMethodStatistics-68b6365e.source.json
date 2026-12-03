@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "clLogMethodStatistics",
-  "Id": "a3c9c345-688a-416e-b878-9684dade663d",
+  "Id": "68b6365e-780b-49e0-8b0f-6b7d1d1689c9",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
   "Folder": "sl-lib-logging",
   "ParentModule": "lib_LogManager",
-  "ParentModuleId": "5a33cdde-668b-4fd5-9b6d-05194af09840",
+  "ParentModuleId": "dce39577-198f-46ba-b7a7-370eea1caca5",
   "AvailableInDesigner": false,
-  "CodeFile": "clLogMethodStatistics-a3c9c345.objobasic",
+  "CodeFile": "clLogMethodStatistics-68b6365e.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

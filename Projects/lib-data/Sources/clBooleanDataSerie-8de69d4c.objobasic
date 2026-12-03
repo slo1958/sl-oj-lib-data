@@ -11,27 +11,23 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     Return
 
     End Constructor
-    Public Sub AppendItem(prmValue As object)
+    Public Override Sub AppendItem(prmValue As object)
 
-    Self.DataStore.AppendItem(Boolean(prmValue))
+    If prmValue IsA Boolean Then
+      Super.AppendItem(prmValue)
+    Else
+      Super.AppendDefaultItem()
+    End If
 
     Return
 
     End Sub
-    Public Property DataStore As clGenericDataStore(of boolean)
     Public Sub SetDefaultValue(prmDefaultValue As Boolean)
 
-    Self.DataStore.SetDefaultValue(prmDefaultValue)
     Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 
-    End Sub
-    Public Override Sub AppendDefaultItem()
-
-    Self.DataStore.AppendDefaultItem()
-
-    Return
     End Sub
     Public Constructor(prmSourceDataSerie As clBooleanDataSerie)
 
@@ -43,38 +39,21 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     Var items() As Boolean
 
-    items = prmSourceDataSerie.DataStore.Items()
+    items = prmSourceDataSerie.Elements()
 
-    Self.DataStore.AppendItems(items)
+    For Each item As Boolean In items
+      Self.AppendItem(item)
+
+    Next
 
     Return
+
     End Constructor
-    Public Function Element(prmElementIndex As integer) As object
-
-    Return Self.DataStore.GetItem(prmElementIndex)
-    End Function
-    Public Sub Element(prmElementIndex As integer, Assigns prmValue As object)
-
-    Self.DataStore.SetItem(prmElementIndex) = boolean(prmValue)
+    Public Override Sub SetElement(prmElementIndex As integer, prmValue As object)
+    Super.SetElement(prmElementIndex, Boolean(prmValue))
 
 
-    End Sub
-    Public Function Count() As integer
 
-    return self.DataStore.Count()
-    End Function
-    Public Function LastIndex() As integer
-
-    return self.DataStore.LastIndex()
-    End Function
-    ## Creates an empty datastore and assign default value
-    Public Sub ClearDataStore()
-
-    Self.DataStore = New clGenericDataStore(Of Boolean)
-
-    Self.DataStore.SetDefaultValue(Boolean(Self.FieldDefinition.DefaultValue()))
-
-    Return
     End Sub
     Protected Sub SetupFieldDefinition(prmDefaultValue As object)
 
@@ -88,12 +67,27 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     Public Function PopulationCount() As integer
     Var results As Integer
 
-    For i As Integer = 0 To Self.DataStore.LastIndex()
-      If Self.DataStore.GetItem(i) Then results += 1
+    For i As Integer = 0 To Self.LastIndex()
+      If Boolean(Self.DataStore[i]) Then results += 1
 
     Next
 
     Return results
+
+    End Function
+    Public Function GetNativeElement(prmElementIndex As integer) As Boolean
+
+    Return Boolean(Self.DataStore[prmElementIndex])
+
+    End Function
+    Public Function Elements() As boolean()
+
+    Var v() As Boolean
+    For i As Integer = 0 To Self.DataStore.Count - 1
+      v.Append(Boolean(Self.DataStore[i]))
+    Next
+
+    Return v
 
     End Function
 End Class

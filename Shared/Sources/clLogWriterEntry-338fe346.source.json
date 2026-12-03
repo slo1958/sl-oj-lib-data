@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "clLogWriterEntry",
-  "Id": "7e4fd246-17ac-401a-82a1-3743f76ae2d8",
+  "Id": "338fe346-e435-4b25-b3e2-173f658f01dd",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
   "Folder": "sl-lib-logging",
   "ParentModule": "Internals",
-  "ParentModuleId": "fc17bf98-cae7-4e3c-860d-a597a1aa88d7",
+  "ParentModuleId": "c4c01bdb-ed05-4ea8-9cd7-8972e51b3f94",
   "AvailableInDesigner": false,
-  "CodeFile": "clLogWriterEntry-7e4fd246.objobasic",
+  "CodeFile": "clLogWriterEntry-338fe346.objobasic",
   "LayoutFile": "",
   "Notes": [
     {

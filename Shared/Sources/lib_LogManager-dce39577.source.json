@@ -1,7 +1,7 @@
 {
   "Version": 8,
-  "Name": "LibraryInformation_lib_logging",
-  "Id": "62661895-6d70-4800-a584-b940b4268f1d",
+  "Name": "lib_LogManager",
+  "Id": "dce39577-198f-46ba-b7a7-370eea1caca5",
   "Kind": "Module",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "LibraryInformation_lib_logging-62661895.objobasic",
+  "CodeFile": "lib_LogManager-dce39577.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

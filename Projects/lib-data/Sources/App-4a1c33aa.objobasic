@@ -2,6 +2,7 @@ Class App Inherits DesktopApplication
 
     Event Opening(args() As String)
 
+    Pragma unused args
     CheckGroupBy()
 
     End Event
