@@ -53,7 +53,7 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
     Return
 
     End Sub
-    Public Sub AppendItem(prmValue As object)
+    Public Override Sub AppendItem(prmValue As object)
 
     Pragma unused prmValue
 

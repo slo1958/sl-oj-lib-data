@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "itfLogWriter",
-  "Id": "9b87209e-7d6c-46af-a27e-4c1a54754736",
+  "Id": "15fd95ba-a865-4940-988a-9b84464dfd9d",
   "Kind": "Interface",
   "BuildScope": "Application",
   "Namespace": "",
   "Folder": "sl-lib-logging",
   "ParentModule": "lib_LogManager",
-  "ParentModuleId": "5a33cdde-668b-4fd5-9b6d-05194af09840",
+  "ParentModuleId": "2fb4b77b-118d-4135-ba1f-bb70533cd54d",
   "AvailableInDesigner": false,
-  "CodeFile": "itfLogWriter-9b87209e.objobasic",
+  "CodeFile": "itfLogWriter-15fd95ba.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

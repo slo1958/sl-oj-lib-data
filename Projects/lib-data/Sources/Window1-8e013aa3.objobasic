@@ -116,7 +116,7 @@ Class Window1 Inherits Window
 
     Var lb As lib_LogManager.clLogManager = lib_LogManager.clLogManager.GetDefaultLogingSupport()
 
-    lb.AddWriter("LB", lbw)
+    lb.AddLogWriter("LB", lbw)
 
 
     lb.StartTask("Main")
@@ -176,9 +176,7 @@ Class Window1 Inherits Window
 
     lb.EndTask("Main")
 
-    lb.ResetWriters()
-
-
+    lb.RemoveAllWriters()
     End Sub
   Sub Button3_Pressed()
     Const nbDim As Integer = 5
@@ -190,7 +188,7 @@ Class Window1 Inherits Window
 
     Var lb As lib_LogManager.clLogManager = lib_LogManager.clLogManager.GetDefaultLogingSupport()
 
-    lb.AddWriter("LB", lbw)
+    lb.AddLogWriter("LB", lbw)
 
 
     lb.StartTask("Main")
@@ -204,13 +202,13 @@ Class Window1 Inherits Window
     Var tbl As New clDataTable("Mytable")
 
     For i As Integer = 1 To nbDim
-      tbl.AppendDataSerie(New clStringDataSerieDirect("Dim" + i.ToString()))
+      tbl.AppendDataSerie(New clStringDataSerie("Dim" + i.ToString()))
 
     Next
 
 
     For i As Integer = 1 To nbVal
-      tbl.AppendDataSerie(New clDoubleDataSerieDirect("Measure" + i.ToString()))
+      tbl.AppendDataSerie(New clDoubleDataSerie("Measure" + i.ToString()))
 
     Next
 
@@ -251,7 +249,7 @@ Class Window1 Inherits Window
 
     lb.EndTask("Main")
 
-    lb.ResetWriters()
+    lb.RemoveAllWriters()
 
 
   End Sub

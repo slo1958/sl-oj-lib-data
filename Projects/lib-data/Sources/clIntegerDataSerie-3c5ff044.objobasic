@@ -14,7 +14,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Return
 
     End Constructor
-    Public Sub AppendItem(prmValue As object)
+    Public Override Sub AppendItem(prmValue As object)
 
     Self.DataStore.AppendItem(Integer(prmValue))
 

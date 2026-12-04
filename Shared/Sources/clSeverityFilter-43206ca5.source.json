@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "clSeverityFilter",
-  "Id": "f9c2b309-f474-43b4-a3e9-91d27ab4a134",
+  "Id": "43206ca5-6b8c-443e-a54a-07bc7cf9121d",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
   "Folder": "sl-lib-logging",
   "ParentModule": "Internals",
-  "ParentModuleId": "fc17bf98-cae7-4e3c-860d-a597a1aa88d7",
+  "ParentModuleId": "94c6ddef-e37e-497f-ac16-3e949e16883d",
   "AvailableInDesigner": false,
-  "CodeFile": "clSeverityFilter-f9c2b309.objobasic",
+  "CodeFile": "clSeverityFilter-43206ca5.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []
