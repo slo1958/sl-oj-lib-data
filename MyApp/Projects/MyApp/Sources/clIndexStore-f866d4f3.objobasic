@@ -194,7 +194,7 @@ Public Class clIndexStore
       If currentDepth <= 1 Then
 
         For Each k As String In MasterIndex.Keys
-          Var rowList as clIndexStoreLeaf = Self.MasterIndex.Value(k)
+          rowList = Self.MasterIndex.Value(k)
           results.AppendAll(rowList.RowIndexes)
         Next
 

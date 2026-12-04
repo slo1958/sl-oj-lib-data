@@ -1,4 +1,6 @@
-<Window width="800" height="600" title="Window1" menuBar="MainMenuBar" platform="macos">
-  <ListBox name="ListBox1" x="32" y="32" width="744" height="472" lockRight="true" lockBottom="true" />
-  <Button name="Button1" x="696" y="536" width="80" height="30" text="Button" lockLeft="false" lockTop="false" lockRight="true" lockBottom="true" />
+<Window width="800" height="488" title="Window1" menuBar="MainMenuBar" platform="macos">
+  <ListBox name="ListBox1" x="32" y="32" width="744" height="360" lockRight="true" lockBottom="true" />
+  <Label name="Label1" x="40" y="400" width="184" height="32" text="Label1" lockTop="false" lockBottom="true" />
+  <CheckBox name="CheckBox1" x="432" y="400" width="216" height="32" text="Filter on price &lt; 10" lockTop="false" lockBottom="true" />
+  <Button name="Button1" x="696" y="400" width="80" height="30" text="Button" lockLeft="false" lockTop="false" lockRight="true" lockBottom="true" />
 </Window>
