@@ -1,0 +1,24 @@
+{
+  "Version": 8,
+  "Name": "lib_LogManager",
+<<<<<<<< HEAD:Shared/Sources/lib_LogManager-2fb4b77b.source.json
+  "Id": "2fb4b77b-118d-4135-ba1f-bb70533cd54d",
+========
+  "Id": "dce39577-198f-46ba-b7a7-370eea1caca5",
+>>>>>>>> Use-Object-Storage:Shared/Sources/lib_LogManager-dce39577.source.json
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+<<<<<<<< HEAD:Shared/Sources/lib_LogManager-2fb4b77b.source.json
+  "CodeFile": "lib_LogManager-2fb4b77b.objobasic",
+========
+  "CodeFile": "lib_LogManager-dce39577.objobasic",
+>>>>>>>> Use-Object-Storage:Shared/Sources/lib_LogManager-dce39577.source.json
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

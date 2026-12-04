@@ -56,7 +56,7 @@ Public Class clRangeDoubleTransformation Inherits clAbstractDoubleTransformation
       Return prmFixed
 
     Else
-      Return Double(prmSerie.Element(prmElementIndex))
+      Return prmSerie.GetNativeElement(prmElementIndex)
 
     End If
     End Function

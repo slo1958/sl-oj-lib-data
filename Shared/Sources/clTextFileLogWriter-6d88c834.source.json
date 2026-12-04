@@ -1,0 +1,24 @@
+{
+  "Version": 8,
+  "Name": "clTextFileLogWriter",
+<<<<<<<< HEAD:Shared/Sources/clTextFileLogWriter-325de393.source.json
+  "Id": "325de393-7015-4493-90c0-24ec8ca689a8",
+========
+  "Id": "6d88c834-53fb-474a-942e-abe43fe9fd8c",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clTextFileLogWriter-6d88c834.source.json
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging/logWriters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+<<<<<<<< HEAD:Shared/Sources/clTextFileLogWriter-325de393.source.json
+  "CodeFile": "clTextFileLogWriter-325de393.objobasic",
+========
+  "CodeFile": "clTextFileLogWriter-6d88c834.objobasic",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clTextFileLogWriter-6d88c834.source.json
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

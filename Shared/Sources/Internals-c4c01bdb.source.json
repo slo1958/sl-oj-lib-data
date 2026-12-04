@@ -1,0 +1,26 @@
+{
+  "Version": 8,
+  "Name": "Internals",
+<<<<<<<< HEAD:Shared/Sources/Internals-94c6ddef.source.json
+  "Id": "94c6ddef-e37e-497f-ac16-3e949e16883d",
+========
+  "Id": "c4c01bdb-ed05-4ea8-9cd7-8972e51b3f94",
+>>>>>>>> Use-Object-Storage:Shared/Sources/Internals-c4c01bdb.source.json
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "lib_LogManager",
+<<<<<<<< HEAD:Shared/Sources/Internals-94c6ddef.source.json
+  "ParentModuleId": "2fb4b77b-118d-4135-ba1f-bb70533cd54d",
+  "AvailableInDesigner": false,
+  "CodeFile": "Internals-94c6ddef.objobasic",
+========
+  "ParentModuleId": "dce39577-198f-46ba-b7a7-370eea1caca5",
+  "AvailableInDesigner": false,
+  "CodeFile": "Internals-c4c01bdb.objobasic",
+>>>>>>>> Use-Object-Storage:Shared/Sources/Internals-c4c01bdb.source.json
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

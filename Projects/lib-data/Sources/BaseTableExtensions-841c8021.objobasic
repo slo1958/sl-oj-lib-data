@@ -6,12 +6,12 @@ Public Module BaseTableExtensions
   #
   # Create output data table
   #
-  Var results As New clDataTable("Distincts from " + s.Name)
+  Var results As New clDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct , s.Name))
 
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
     results.AppendDataSerie(cntSerie)
-    results.AppendDataRow(s.CountRows())
+    results.AppendDataRow([s.CountRows()])
 
     Return results
 
@@ -69,13 +69,13 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   #
   # Create output data table
   #
-  Var results As New clDataTable("Groupby using " + s.Name)
+  Var results As New clDataTable(BuildFullTableName(cstTablenamePrefixGetGroupBy , s.Name))
 
 
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
     results.AppendDataSerie(cntSerie)
-    results.AppendDataRow(s.CountRows())
+    results.AppendDataRow([s.CountRows()])
 
     Return results
 
@@ -90,7 +90,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
     # parts[0] is output field name
     # parts[1] is the type of aggregation, as string
     # parts[2] is the name of source field
-    # we add parst[3] the index of the source field in the list of requested fields
+    # we add parts[3] the index of the source field in the list of requested fields
     #
     Var parts() As String = mdAggregate.ExtractInfoFromAggrExpression(f)
 
@@ -276,7 +276,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
     res.Append(rowindex.ToString())
 
     For colindex As Integer = 0 To s.CountDataSeries() - 1
-      res.Append(s.GetDataSerie(colindex).Name() + "=" + s.GetDataSerie(colindex).Element(rowindex).ToString())
+      res.Append(s.GetDataSerie(colindex).Name() + "=" + s.GetDataSerie(colindex).GetElement(rowindex).ToString())
 
 
     Next
@@ -286,4 +286,11 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
 
   Return
   End Sub
+Public Const cstTablenamePrefixGetDistinct As String = "Distincts from %0"
+Public Const cstTablenamePrefixGetGroupBy As string = "Groupby using %0"
+  Protected Function BuildFullTableName(prmTemplate As string, prmSourceName As string) As string
+
+  Return prmTemplate.Replace("%0", prmSourceName)
+
+  End Function
 End Module

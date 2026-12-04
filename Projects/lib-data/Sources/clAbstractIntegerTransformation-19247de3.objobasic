@@ -66,13 +66,13 @@ Public Class clAbstractIntegerTransformation
 
     For index As Integer = 0 To sourceDataSerie.LastIndex()
 
-      Var initialValue As Integer = Integer(sourceDataSerie.Element(index))
+      Var initialValue As Integer = sourceDataSerie.GetNativeElement(index)
 
       Var newValue As Integer = Self.TransformElement(index, initialValue)
 
       If prmDoUpdate Then
         If Self.newDataSerie = Nothing Then
-          Self.sourceDataSerie.Element(index) = newValue
+          Self.sourceDataSerie.SetElement(index, newValue)
 
         Else
           Self.newDataSerie.AppendItem(newValue)

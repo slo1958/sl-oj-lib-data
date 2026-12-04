@@ -12,11 +12,11 @@ Class Window1 Inherits Window
 
     _ = tbl.AppendDataSerie(s0, s1, s2, s3, s4)
 
-    tbl.AppendDataRow("Belgium", "Product1", 12000, 1100, True)
-    tbl.AppendDataRow("France", "Product2", 14000, 1200, False)
-    tbl.AppendDataRow("Italy", "Product2", 12500, 1700)
-    tbl.AppendDataRow("France", "Product1", 14000, 1200)
-    tbl.AppendDataRow("Italy", "Product1", 12500, 1700)
+    tbl.AppendDataRow(["Belgium", "Product1", 12000, 1100, True])
+    tbl.AppendDataRow(["France", "Product2", 14000, 1200, False])
+    tbl.AppendDataRow(["Italy", "Product2", 12500, 1700])
+    tbl.AppendDataRow(["France", "Product1", 14000, 1200])
+    tbl.AppendDataRow(["Italy", "Product1", 12500, 1700])
 
 
     # Adding a column with price, which is sales divided by volume
@@ -107,26 +107,27 @@ Class Window1 Inherits Window
     Return
     End Sub
     Sub Button2_Pressed()
-    Const nbDim As Integer = 5
-    Const nbVal As Integer = 10
-    Const nbRows As Integer = 1000
 
-    Var lbw As New clExternalListboxLogWriter(Listbox1)
-    lbw.Reset()
+    Var prmWriter As lib_LogManager.itfLogWriter
 
-    Var lb As lib_LogManager.clLogManager = lib_LogManager.clLogManager.GetDefaultLogingSupport()
+    prmWriter = New clExternalListboxLogWriter(Listbox1)
 
+<<<<<<< HEAD
     lb.AddLogWriter("LB", lbw)
+=======
+    Self.ListBox1.ColumnWidths = "64, 140, 128"
+>>>>>>> Use-Object-Storage
+
+    modPerfTests.SetWriter(prmWriter)
+
+    modPerfTests.PerfTests_One(cb_store.Checked, 1000, Nothing)
+
+    modPerfTests.SetWriter(Nothing)
+
+    Return
 
 
-    lb.StartTask("Main")
-
-    lb.StartTask("CreateTable")
-    Var temp As Integer = nbDim + nbVal
-
-    lb.WriteInformation("", "Table " + nbDim.ToString() + " dim. and " + nbVal.ToString() + " values, total " + temp.ToString() + " fields.")
-
-
+<<<<<<< HEAD
     Var tbl As New clDataTable("Mytable")
 
     For i As Integer = 1 To nbDim
@@ -177,22 +178,27 @@ Class Window1 Inherits Window
     lb.EndTask("Main")
 
     lb.RemoveAllWriters()
+=======
+
+>>>>>>> Use-Object-Storage
     End Sub
   Sub Button3_Pressed()
-    Const nbDim As Integer = 5
-    Const nbVal As Integer = 10
-    Const nbRows As Integer = 1000
 
-    Var lbw As New clExternalListboxLogWriter(Listbox1)
-    lbw.Reset()
+    Var prmWriter As lib_LogManager.itfLogWriter
 
-    Var lb As lib_LogManager.clLogManager = lib_LogManager.clLogManager.GetDefaultLogingSupport()
+    prmWriter = New clExternalListboxLogWriter(Listbox1)
 
+<<<<<<< HEAD
     lb.AddLogWriter("LB", lbw)
+=======
+    Self.ListBox1.ColumnWidths = "64, 140, 128"
+>>>>>>> Use-Object-Storage
 
+    modPerfTests.SetWriter(prmWriter)
 
-    lb.StartTask("Main")
+    modPerfTests.PerfTests_All(True)
 
+<<<<<<< HEAD
     lb.StartTask("CreateTable")
     Var temp As Integer = nbDim + nbVal
 
@@ -250,7 +256,11 @@ Class Window1 Inherits Window
     lb.EndTask("Main")
 
     lb.RemoveAllWriters()
+=======
+    modPerfTests.SetWriter(Nothing)
+>>>>>>> Use-Object-Storage
 
+    Return
 
   End Sub
 End Class

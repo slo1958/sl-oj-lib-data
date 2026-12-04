@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "itfRawPerfWriter",
+  "Id": "07e14ad8-87a6-43a8-8573-4aa9ae34c64d",
+  "Kind": "Interface",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "lib_LogManager",
+  "ParentModuleId": "dce39577-198f-46ba-b7a7-370eea1caca5",
+  "AvailableInDesigner": false,
+  "CodeFile": "itfRawPerfWriter-07e14ad8.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

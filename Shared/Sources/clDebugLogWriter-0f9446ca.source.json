@@ -1,0 +1,24 @@
+{
+  "Version": 8,
+  "Name": "clDebugLogWriter",
+<<<<<<<< HEAD:Shared/Sources/clDebugLogWriter-1a73faf4.source.json
+  "Id": "1a73faf4-288f-419d-832d-54baf78995f3",
+========
+  "Id": "0f9446ca-b4a2-4976-a23f-22143d4d6e50",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clDebugLogWriter-0f9446ca.source.json
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging/logWriters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+<<<<<<<< HEAD:Shared/Sources/clDebugLogWriter-1a73faf4.source.json
+  "CodeFile": "clDebugLogWriter-1a73faf4.objobasic",
+========
+  "CodeFile": "clDebugLogWriter-0f9446ca.objobasic",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clDebugLogWriter-0f9446ca.source.json
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

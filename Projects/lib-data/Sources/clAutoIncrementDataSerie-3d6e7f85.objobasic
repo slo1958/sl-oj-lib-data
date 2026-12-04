@@ -26,13 +26,13 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
     Return
 
     End Sub
-    Public Sub ClearDataStore()
+    Public Override Sub ClearDataStore()
 
     Self.LastValue = -1
 
     return
     End Sub
-    Public Function Element(prmElementIndex As integer) As Object
+    Public Override Function GetElement(prmElementIndex As integer) As Object
 
     Return prmElementIndex
 
@@ -63,8 +63,30 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
 
     End Sub
     Public Property LastValue As integer
-    Public Function LastIndex() As integer
+    Public Override Function LastIndex() As integer
     return LastValue
     End Function
   Public Const cstErrCannotUpdate As String = "Cannot assign value %1 to autoincrement dataserie [%0]"
+    Public Override Sub AppendDefaultItem()
+
+    Self.LastValue += 1
+
+    Return
+
+    End Sub
+    Public Function GetNativeElement(prmElementIndex As integer) As Integer
+
+    Return prmElementIndex
+
+
+    End Function
+    Public Override Function ResizeTo(prmTargetSize As integer) As integer
+
+    If Self.Count() > prmTargetSize Then Return Self.Count()
+
+    Self.LastValue = prmTargetSize - 1
+
+    Return Self.Count()
+
+    End Function
 End Class

@@ -1,0 +1,26 @@
+{
+  "Version": 8,
+  "Name": "clTaskTimer",
+<<<<<<<< HEAD:Shared/Sources/clTaskTimer-ef82c4e8.source.json
+  "Id": "ef82c4e8-a427-45d9-b38e-2af5e05a6633",
+========
+  "Id": "dde2a0c0-3503-4a2c-b4c2-27eba8f2e107",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clTaskTimer-dde2a0c0.source.json
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "Internals",
+<<<<<<<< HEAD:Shared/Sources/clTaskTimer-ef82c4e8.source.json
+  "ParentModuleId": "94c6ddef-e37e-497f-ac16-3e949e16883d",
+  "AvailableInDesigner": false,
+  "CodeFile": "clTaskTimer-ef82c4e8.objobasic",
+========
+  "ParentModuleId": "c4c01bdb-ed05-4ea8-9cd7-8972e51b3f94",
+  "AvailableInDesigner": false,
+  "CodeFile": "clTaskTimer-dde2a0c0.objobasic",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clTaskTimer-dde2a0c0.source.json
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

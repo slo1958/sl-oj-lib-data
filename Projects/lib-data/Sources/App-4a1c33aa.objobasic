@@ -2,6 +2,7 @@ Class App Inherits DesktopApplication
 
     Event Opening(args() As String)
 
+    Pragma unused args
     CheckGroupBy()
 
     End Event
@@ -48,12 +49,12 @@ Class App Inherits DesktopApplication
     t.AppendDataSerie(New clStringDataSerie("City"))
     t.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
 
     Var z As clDataTable = t.GetDistinct(["Country", "Something", "City"])
     print(z.CountRows())
@@ -67,12 +68,12 @@ Class App Inherits DesktopApplication
     t.AppendDataSerie(New clStringDataSerie("City"))
     t.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
-    t.AppendDataRow("Belgium", "Brussels", 100)
-    t.AppendDataRow("France", "Paris", 200)
-    t.AppendDataRow("Belgium", "Brussels", 110)
-    t.AppendDataRow("Belgium", "Brussels", 120)
-    t.AppendDataRow("France", "Paris", 230)
-    t.AppendDataRow("Belgium", "Brussels", 130)
+    t.AppendDataRow(["Belgium", "Brussels", 100])
+    t.AppendDataRow(["France", "Paris", 200])
+    t.AppendDataRow(["Belgium", "Brussels", 110])
+    t.AppendDataRow(["Belgium", "Brussels", 120])
+    t.AppendDataRow(["France", "Paris", 230])
+    t.AppendDataRow(["Belgium", "Brussels", 130])
 
     Var z As clDataTable = t.GetGroupBy(["Country", "Something"], ["sum:Sales", "Minimum:Sales", "Top=Maximum:Sales"])
 

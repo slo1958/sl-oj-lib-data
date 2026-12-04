@@ -12,14 +12,14 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(150.0, ds1.Element(0))
-    assert.Equal(200.0, ds1.Element(1))
-    assert.Equal(250.0, ds1.Element(2))
+    assert.Equal(150.0, ds1.GetNativeElement(0))
+    assert.Equal(200.0, ds1.GetNativeElement(1))
+    assert.Equal(250.0, ds1.GetNativeElement(2))
 
     # check that the original serie is not updated
-    assert.Equal(100.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(300.0, ds0.Element(2))
+    assert.Equal(100.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(300.0, ds0.GetNativeElement(2))
 
 
     End Sub
@@ -36,9 +36,9 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
 
     ts.TransformInPlace()
 
-    assert.Equal(150.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(250.0, ds0.Element(2))
+    assert.Equal(150.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(250.0, ds0.GetNativeElement(2))
 
     End Sub
     Public Sub Test_003_Fixed_NewSerie_WithMask()
@@ -54,20 +54,20 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(ds1.Element(0), 150)
-    assert.Equal(200.0, ds1.Element(1))
-    assert.Equal(ds1.Element(2), 250)
+    assert.Equal(ds1.GetNativeElement(0), 150)
+    assert.Equal(200.0, ds1.GetNativeElement(1))
+    assert.Equal(ds1.GetNativeElement(2), 250)
 
     # check that the original serie is not updated
-    assert.Equal(100.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(300.0, ds0.Element(2))
+    assert.Equal(100.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(300.0, ds0.GetNativeElement(2))
 
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(True, bs1.Element(0))
-    assert.Equal(False, bs1.Element(1))
-    assert.Equal(True, bs1.Element(2))
+    assert.Equal(True, bs1.GetNativeElement(0))
+    assert.Equal(False, bs1.GetNativeElement(1))
+    assert.Equal(True, bs1.GetNativeElement(2))
 
 
     End Sub
@@ -85,14 +85,14 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
     ts.TransformInPlace()
 
     # check that the original serie is not updated
-    assert.Equal(150.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(250.0, ds0.Element(2))
+    assert.Equal(150.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(250.0, ds0.GetNativeElement(2))
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(True, bs1.Element(0))
-    assert.Equal(False, bs1.Element(1))
-    assert.Equal(True, bs1.Element(2))
+    assert.Equal(True, bs1.GetNativeElement(0))
+    assert.Equal(False, bs1.GetNativeElement(1))
+    assert.Equal(True, bs1.GetNativeElement(2))
 
     End Sub
     Public Sub Test_005_Serie_NewSerie_NoMask()
@@ -118,14 +118,14 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(90.0, ds1.Element(0))
-    assert.Equal(200.0, ds1.Element(1))
-    assert.Equal(500.0, ds1.Element(2))
+    assert.Equal(90.0, ds1.GetNativeElement(0))
+    assert.Equal(200.0, ds1.GetNativeElement(1))
+    assert.Equal(500.0, ds1.GetNativeElement(2))
 
     # check that the original serie is not updated
-    assert.Equal(100.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(300.0, ds0.Element(2))
+    assert.Equal(100.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(300.0, ds0.GetNativeElement(2))
 
 
     End Sub
@@ -152,9 +152,9 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
 
     ts.TransformInPlace()
 
-    assert.Equal(90.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(500.0, ds0.Element(2))
+    assert.Equal(90.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(500.0, ds0.GetNativeElement(2))
 
 
 
@@ -183,20 +183,20 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(90.0, ds1.Element(0))
-    assert.Equal(200.0, ds1.Element(1))
-    assert.Equal(500.0, ds1.Element(2))
+    assert.Equal(90.0, ds1.GetNativeElement(0))
+    assert.Equal(200.0, ds1.GetNativeElement(1))
+    assert.Equal(500.0, ds1.GetNativeElement(2))
 
     # check that the original serie is not updated
-    assert.Equal(100.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(300.0, ds0.Element(2))
+    assert.Equal(100.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(300.0, ds0.GetNativeElement(2))
 
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(True, bs1.Element(0))
-    assert.Equal(False, bs1.Element(1))
-    assert.Equal(True, bs1.Element(2))
+    assert.Equal(True, bs1.GetNativeElement(0))
+    assert.Equal(False, bs1.GetNativeElement(1))
+    assert.Equal(True, bs1.GetNativeElement(2))
 
 
     End Sub
@@ -223,15 +223,15 @@ Public Class clRangeDoubleTransformationTests Inherits TestCase
 
     ts.TransformInPlace()
 
-    assert.Equal(90.0, ds0.Element(0))
-    assert.Equal(200.0, ds0.Element(1))
-    assert.Equal(500.0, ds0.Element(2))
+    assert.Equal(90.0, ds0.GetNativeElement(0))
+    assert.Equal(200.0, ds0.GetNativeElement(1))
+    assert.Equal(500.0, ds0.GetNativeElement(2))
 
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(True, bs1.Element(0))
-    assert.Equal(False, bs1.Element(1))
-    assert.Equal(True, bs1.Element(2))
+    assert.Equal(True, bs1.GetNativeElement(0))
+    assert.Equal(False, bs1.GetNativeElement(1))
+    assert.Equal(True, bs1.GetNativeElement(2))
 
 
     End Sub

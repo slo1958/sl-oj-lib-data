@@ -18,11 +18,10 @@ Public Class clDataTable
     Self.Name = prmTableName
     Self.DisplayName = prmTableName
 
+
     Self.IndexDataSerie = New clAutoIncrementDataSerie(cstIndexSerieName)
 
-    Self.ResetMainMask()
-
-    Self.BatchInsertMode = False
+    Self.ResetMainMask() 
 
     Self.cachedStructure = Nothing
 
@@ -104,7 +103,7 @@ Public Class clDataTable
     Var maxSize As Integer = Self.CountRows()
 
     For Each serie As clAbstractDataSerie In DataSeries
-      serie.ResizeTo(maxSize)
+      _ = serie.ResizeTo(maxSize)
 
     Next
 
@@ -177,8 +176,12 @@ Public Class clDataTable
 
     Next
 
+    Self.MainMaskDataSerie.AppendItem(True)
+    Self.IndexDataSerie.AppendDefaultItem()
+
+
     # Just in case...
-    If Not Self.BatchInsertMode Then Self.FixSize()
+    Self.FixSize()
 
     Return
 
@@ -245,24 +248,27 @@ Public Class clDataTable
   Public Const cstErrInvalidFieldName As string = "Invalid field name [%0]"
   Public Const cstErrFieldAlreadyDefined As string = "Field [%0] already defined in [%1]"
     ## Add values to the table using field index
-    Public Sub AppendDataRow(ParamArray values() As Object)
+    Public Sub AppendDataRow(values() As Object)
 
     Var valuesLastIndex As Integer = values.LastIndex
+    Var storageLastIndex As Integer = Self.DataSeries.LastIndex
+    Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
 
-    For i As Integer = 0 To Self.DataSeries.LastIndex
-
-      If i <= valuesLastIndex Then
-        Self.DataSeries[i].AppendItem(values[i])
-
-      Else
-        Self.DataSeries[i].AppendDefaultItem()
-
-      End If
+    For i As Integer = 0 To minimumlastIndex
+      Self.DataSeries[i].AppendItem(values[i])
 
     Next
 
+    For i As Integer = minimumlastIndex + 1 To storageLastIndex
+      Self.DataSeries[i].AppendDefaultItem()
+
+    Next
+
+    Self.MainMaskDataSerie.AppendItem(True)
+    Self.IndexDataSerie.AppendDefaultItem()
+
     # Just in case...
-    If Not Self.BatchInsertMode Then Self.FixSize()
+    # Self.FixSize()
 
     Return
 
@@ -310,12 +316,12 @@ Public Class clDataTable
 
     Var tmp As Boolean
 
-    tmp = Boolean(Self.MainMaskDataSerie.Element(prmRowIndex))
+    tmp = Self.MainMaskDataSerie.GetNativeElement(prmRowIndex)
 
     If Not tmp Then Return True
 
     For Each Serie As clBooleanDataSerie In Self.OptionalMaskDataSeries
-      tmp = Boolean(serie.Element(prmRowIndex))
+      tmp = Serie.GetNativeElement(prmRowIndex)
       If Not tmp Then Return True
 
     Next
@@ -366,7 +372,7 @@ Public Class clDataTable
 
       results.InsertFieldDefinition(0, Self.IndexDataSerie.GetFieldDefinition())
       fieldIndexOffset = 1
-      results.SetField(0, Self.IndexDataSerie.Element(prmRowIndex))
+      results.SetField(0, Self.IndexDataSerie.GetNativeElement(prmRowIndex))
 
 
       results.LockStructure()
@@ -379,7 +385,7 @@ Public Class clDataTable
 
 
     For i As Integer = 0 To DataSeries.LastIndex
-      Var fieldValue As Object = Self.DataSeries[i].Element(prmRowIndex)
+      Var fieldValue As Object = Self.DataSeries[i].GetElement(prmRowIndex)
 
       results.SetField(fieldIndexOffset + i, fieldValue)
 
@@ -406,18 +412,4 @@ Public Class clDataTable
 
 
     End Function
-    Public Sub StartBatchAppendItem()
-    Self.BatchInsertMode = True
-
-    return  
-    End Sub
-    Public Sub EndBatchAppendItem()
-
-    Self.BatchInsertMode = False
-
-    Self.FixSize()
-
-    return
-    End Sub
-    Private Property BatchInsertMode As Boolean
 End Class

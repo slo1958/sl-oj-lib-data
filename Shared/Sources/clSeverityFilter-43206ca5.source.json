@@ -1,15 +1,25 @@
 {
   "Version": 8,
   "Name": "clSeverityFilter",
+<<<<<<<< HEAD:Shared/Sources/clSeverityFilter-43206ca5.source.json
   "Id": "43206ca5-6b8c-443e-a54a-07bc7cf9121d",
+========
+  "Id": "0ad72f90-9234-4f1d-b2b7-5b5563bc3745",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clSeverityFilter-0ad72f90.source.json
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
   "Folder": "sl-lib-logging",
   "ParentModule": "Internals",
+<<<<<<<< HEAD:Shared/Sources/clSeverityFilter-43206ca5.source.json
   "ParentModuleId": "94c6ddef-e37e-497f-ac16-3e949e16883d",
   "AvailableInDesigner": false,
   "CodeFile": "clSeverityFilter-43206ca5.objobasic",
+========
+  "ParentModuleId": "c4c01bdb-ed05-4ea8-9cd7-8972e51b3f94",
+  "AvailableInDesigner": false,
+  "CodeFile": "clSeverityFilter-0ad72f90.objobasic",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clSeverityFilter-0ad72f90.source.json
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

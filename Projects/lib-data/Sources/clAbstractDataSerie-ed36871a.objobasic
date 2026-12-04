@@ -34,6 +34,8 @@ Public Abstract Class clAbstractDataSerie
     End Sub
     Public Function ResizeTo(prmTargetSize As integer) As integer
 
+    #print(Self.Name() + " current " + Self.Count().ToString() + " required " + prmTargetSize.ToString())
+
     If Self.Count() > prmTargetSize Then Return Self.Count()
 
     While Self.Count() < prmTargetSize
@@ -46,7 +48,12 @@ Public Abstract Class clAbstractDataSerie
 
 
     End Function
-    Public Abstract Function Count() As integer
+    Public Function Count() As integer
+
+    Return Self.DataStore.Count
+
+
+    End Function
     Public Sub AppendDefaultItem()
 
     Self.AppendItem(Self.FieldDefinition.DefaultValue())
@@ -55,8 +62,19 @@ Public Abstract Class clAbstractDataSerie
 
     End Sub
     Public Sub AppendItem(prmValue As object)
+    Self.DataStore.Append(prmValue)
+
+    Return
+
     End Sub
-    Public Abstract Sub ClearDataStore()
+    Public Sub ClearDataStore()
+
+    Self.DataStore.Clear()
+
+    Return
+
+
+    End Sub
     Protected Property FieldDefinition As clDataField
     Public Function GetDataType() As string
 
@@ -71,13 +89,29 @@ Public Abstract Class clAbstractDataSerie
     Return Self.FieldDefinition
 
     End Function
-    Public Abstract Function Element(prmElementIndex As integer) As object
-    Public Abstract Sub Element(prmElementIndex As integer, Assigns prmValue As object)
+    Public Function GetElement(prmElementIndex As integer) As object
+
+    Return Self.DataStore[prmElementIndex]
+
+
+    End Function
+    Public Sub SetElement(prmElementIndex As integer, prmValue As object)
+    Self.DataStore[prmElementIndex] = prmValue
+
+    Return
+
+
+    End Sub
     Public Function Name() As string
 
     Return Self.FieldDefinition.Name()
     End Function
-    Public Abstract Function LastIndex() As integer
+    Public Function LastIndex() As integer
+
+    If Self.DataStore.Count = 0 Then Return -1
+    Return Self.DataStore.LastIndex
+
+    End Function
     Public Function GetFieldDefinition() As clDataField
     Return self.FieldDefinition
     End Function
@@ -86,4 +120,5 @@ Public Abstract Class clAbstractDataSerie
     Self.FieldDefinition.Rename(prmNewName)
 
     End Sub
+    Public Property DataStore() As object
 End Class

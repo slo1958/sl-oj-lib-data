@@ -1,15 +1,25 @@
 {
   "Version": 8,
   "Name": "clMethodTimer",
+<<<<<<<< HEAD:Shared/Sources/clMethodTimer-917b205a.source.json
   "Id": "917b205a-b3ba-4553-a73f-b76bc37537a7",
+========
+  "Id": "9706742d-2a24-406b-908a-d9ae15315d3e",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clMethodTimer-9706742d.source.json
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
   "Folder": "sl-lib-logging",
   "ParentModule": "Internals",
+<<<<<<<< HEAD:Shared/Sources/clMethodTimer-917b205a.source.json
   "ParentModuleId": "94c6ddef-e37e-497f-ac16-3e949e16883d",
   "AvailableInDesigner": false,
   "CodeFile": "clMethodTimer-917b205a.objobasic",
+========
+  "ParentModuleId": "c4c01bdb-ed05-4ea8-9cd7-8972e51b3f94",
+  "AvailableInDesigner": false,
+  "CodeFile": "clMethodTimer-9706742d.objobasic",
+>>>>>>>> Use-Object-Storage:Shared/Sources/clMethodTimer-9706742d.source.json
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

@@ -11,6 +11,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Return
 
     End Constructor
+<<<<<<< HEAD
     Public Override Sub AppendItem(prmValue As object)
 
     Self.DataStore.AppendItem(Double(prmValue))
@@ -19,20 +20,24 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     End Sub
     Public Property DataStore As clGenericDataStore(of Double)
+=======
+>>>>>>> Use-Object-Storage
     Public Sub SetDefaultValue(prmDefaultValue As Double)
 
-    Self.DataStore.SetDefaultValue(prmDefaultValue)
     Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 
     End Sub
+<<<<<<< HEAD
     Public Override Sub AppendDefaultItem()
 
     Self.DataStore.AppendDefaultItem()
 
     Return
     End Sub
+=======
+>>>>>>> Use-Object-Storage
     Public Constructor(prmSourceDataSerie As clDoubleDataSerie)
 
     Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
@@ -43,24 +48,23 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Var items() As Double
 
-    items = prmSourceDataSerie.DataStore.Items()
+    items = prmSourceDataSerie.Elements()
 
-    Self.DataStore.AppendItems(items)
+    For Each item As Double In items
+      Self.AppendItem(item)
+
+    Next
 
     Return
+
     End Constructor
-    Public Function Element(prmElementIndex As integer) As object
+    Public Override Sub SetElement(prmElementIndex As integer, prmValue As object)
 
-    Return Self.DataStore.GetItem(prmElementIndex)
-    End Function
-    Public Sub Element(prmElementIndex As integer, Assigns prmValue As object)
-
-    Self.DataStore.SetItem(prmElementIndex) = double(prmValue)
+    Super.SetElement(prmElementIndex, Double(prmValue))
 
 
-    End Sub
-    Public Function Count() As integer
 
+<<<<<<< HEAD
     #Return Self.localCount
     Return Self.DataStore.Count()
     End Function
@@ -76,6 +80,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Self.DataStore.SetDefaultValue(Double(Self.FieldDefinition.DefaultValue()))
 
     Return
+=======
+>>>>>>> Use-Object-Storage
     End Sub
     Protected Sub SetupFieldDefinition(prmDefaultValue As object)
 
@@ -93,9 +99,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(mdHelpers.NiceDivide(Double(s1.Element(i)), Double(s2.Element(i))))
+        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeElement(i), s2.GetNativeElement(i)))
       Else
         results.AppendDefaultItem()
 
@@ -116,9 +122,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(mdHelpers.NiceDivide(Double(s1.Element(i)), integer(s2.Element(i))))
+        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeElement(i), s2.GetNativeElement(i)))
       Else
         results.AppendDefaultItem()
 
@@ -139,9 +145,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(Double(s1.Element(i)) * Double(s2.Element(i)))
+        results.AppendItem(s1.GetNativeElement(i) * s2.GetNativeElement(i))
       Else
         results.AppendDefaultItem()
 
@@ -162,9 +168,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(Double(s1.Element(i)) * Integer(s2.Element(i)))
+        results.AppendItem(s1.GetNativeElement(i) * s2.GetNativeElement(i))
       Else
         results.AppendDefaultItem()
 
@@ -186,7 +192,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To limit1
       If i <= limit1 Then
-        results.AppendItem(mdHelpers.NiceDivide(Double(s1.Element(i)), s2))
+        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeElement(i), s2))
       Else
         results.AppendDefaultItem()
 
@@ -208,7 +214,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To limit1
       If i <= limit1 Then
-        results.AppendItem(Double(s1.Element(i)) * s2)
+        results.AppendItem(s1.GetNativeElement(i) * s2)
       Else
         results.AppendDefaultItem()
 
@@ -229,9 +235,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(Double(s1.Element(i)) + Double(s2.Element(i)))
+        results.AppendItem( (s1.GetNativeElement(i)) +  (s2.GetNativeElement(i)))
       Else
         results.AppendDefaultItem()
 
@@ -252,9 +258,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(Double(s1.Element(i)) + Integer(s2.Element(i)))
+        results.AppendItem(s1.GetNativeElement(i) + s2.GetNativeElement(i))
       Else
         results.AppendDefaultItem()
 
@@ -276,7 +282,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To limit1
       If i <= limit1 Then
-        results.AppendItem(Double(s1.Element(i)) + s2)
+        results.AppendItem((s1.GetNativeElement(i)) + s2)
       Else
         results.AppendDefaultItem()
 
@@ -297,9 +303,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(Double(s1.Element(i)) - Double(s2.Element(i)))
+        results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
       Else
         results.AppendDefaultItem()
 
@@ -320,9 +326,9 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(Double(s1.Element(i)) - Integer(s2.Element(i)))
+        results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
       Else
         results.AppendDefaultItem()
 
@@ -344,7 +350,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To limit1
       If i <= limit1 Then
-        results.AppendItem(Double(s1.Element(i)) - s2)
+        results.AppendItem((s1.GetNativeElement(i)) - s2)
       Else
         results.AppendDefaultItem()
 
@@ -361,7 +367,17 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Public Function Elements() As double()
 
-    Return Self.DataStore.Items()
+    Var v() As Double
+    For i As Integer = 0 To Self.DataStore.Count - 1
+      v.Append(Double(Self.DataStore[i]))
+    Next
+
+    Return v
+
+    End Function
+    Public Function GetNativeElement(prmElementIndex As integer) As Double
+
+    Return Double(Self.DataStore[prmElementIndex])
 
     End Function
 End Class
