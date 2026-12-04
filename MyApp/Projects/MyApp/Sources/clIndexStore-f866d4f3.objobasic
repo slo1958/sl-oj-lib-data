@@ -19,7 +19,7 @@ Public Class clIndexStore
     Var results() As Integer
     Var Key As String = ""
     Var remKeys() As String
-    Var childList As clIndexStore
+
 
     If prmKeys.Count > 0 Then
       For i As Integer = 0 To prmKeys.LastIndex
@@ -33,17 +33,16 @@ Public Class clIndexStore
 
     End If
 
-    If Self.currentDepth <= 1 Then
 
-      If Self.MasterIndex.HasKey(Key) Then
-        results.AppendAll(Self.MasterIndex.Value(Key))
+    If Self.MasterIndex.HasKey(Key) Then
+      If Self.currentDepth <= 1 Then
+        Var rowIndexes As clIndexStoreLeaf = Self.MasterIndex.Value(Key)
+        results.AppendAll(rowIndexes.RowIndexes)
 
-      End If
-
-    Else
-      If Self.MasterIndex.HasKey(Key) Then
-        childList = Self.MasterIndex.Value(Key)
+      Else
+        Var childList As clIndexStore = Self.MasterIndex.Value(Key)
         results = childList.GetRowIndexes(remKeys)
+
       End If
 
     End If
@@ -57,12 +56,13 @@ Public Class clIndexStore
 
     Var Results() As Integer
     Var tempList() As Integer
+    Var rowList As clIndexStoreLeaf
     Var childList As clIndexStore
 
     If Self.currentDepth <= 1 Then
       For Each k As String In Self.MasterIndex.Keys
-        tempList = Self.MasterIndex.Value(k)
-        Results.AppendAll(tempList)
+        rowList = Self.MasterIndex.Value(k)
+        Results.AppendAll(rowList.RowIndexes)
 
       Next
 
@@ -173,6 +173,7 @@ Public Class clIndexStore
     Var Key As String = ""
     Var remKeys() As String
     Var childList As clIndexStore
+    Var rowList As clIndexStoreLeaf
 
     If prmStartKeys.Count > 0 Then
 
@@ -193,8 +194,8 @@ Public Class clIndexStore
       If currentDepth <= 1 Then
 
         For Each k As String In MasterIndex.Keys
-          Var tempRes() As Integer = Self.MasterIndex.Value(k)
-          results.AppendAll(tempRes)
+          Var rowList as clIndexStoreLeaf = Self.MasterIndex.Value(k)
+          results.AppendAll(rowList.RowIndexes)
         Next
 
       Else
