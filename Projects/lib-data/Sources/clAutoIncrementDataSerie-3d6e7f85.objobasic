@@ -80,4 +80,13 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
 
 
     End Function
+    Public Override Function ResizeTo(prmTargetSize As integer) As integer
+
+    If Self.Count() > prmTargetSize Then Return Self.Count()
+
+    Self.LastValue = prmTargetSize - 1
+
+    Return Self.Count()
+
+    End Function
 End Class

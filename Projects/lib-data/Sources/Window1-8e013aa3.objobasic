@@ -12,11 +12,11 @@ Class Window1 Inherits Window
 
     _ = tbl.AppendDataSerie(s0, s1, s2, s3, s4)
 
-    tbl.AppendDataRow("Belgium", "Product1", 12000, 1100, True)
-    tbl.AppendDataRow("France", "Product2", 14000, 1200, False)
-    tbl.AppendDataRow("Italy", "Product2", 12500, 1700)
-    tbl.AppendDataRow("France", "Product1", 14000, 1200)
-    tbl.AppendDataRow("Italy", "Product1", 12500, 1700)
+    tbl.AppendDataRow(["Belgium", "Product1", 12000, 1100, True])
+    tbl.AppendDataRow(["France", "Product2", 14000, 1200, False])
+    tbl.AppendDataRow(["Italy", "Product2", 12500, 1700])
+    tbl.AppendDataRow(["France", "Product1", 14000, 1200])
+    tbl.AppendDataRow(["Italy", "Product1", 12500, 1700])
 
 
     # Adding a column with price, which is sales divided by volume
@@ -107,83 +107,39 @@ Class Window1 Inherits Window
     Return
     End Sub
     Sub Button2_Pressed()
-    PerfTests()
+
+    Var prmWriter As lib_LogManager.itfLogWriter
+
+    prmWriter = New clExternalListboxLogWriter(Listbox1)
+
+    Self.ListBox1.ColumnWidths = "64, 140, 128"
+
+    modPerfTests.SetWriter(prmWriter)
+
+    modPerfTests.PerfTests_One(cb_store.Checked, 1000, Nothing)
+
+    modPerfTests.SetWriter(Nothing)
 
     Return
 
-    End Sub
-    Public Sub PerfTests()
-    Const nbDim As Integer = 5
-    Const nbVal As Integer = 10
-    Const nbRows As Integer = 1000
-
-    Var lbw As New clExternalListboxLogWriter(Listbox1)
-    lbw.Reset()
-
-    Var lb As lib_LogManager.clLogManager = lib_LogManager.clLogManager.GetDefaultLogingSupport()
-
-    lb.AddLogWriter("LB", lbw)
-
-
-    lb.StartTask("Main")
-
-    lb.StartTask("CreateTable")
-    Var temp As Integer = nbDim + nbVal
-
-    lb.WriteInformation("", "Table " + nbDim.ToString() + " dim. and " + nbVal.ToString() + " values, total " + temp.ToString() + " fields.")
-
-
-    Var tbl As New clDataTable("Mytable")
-
-    For i As Integer = 1 To nbDim
-      tbl.AppendDataSerie(New clStringDataSerie("Dim" + i.ToString()))
-
-    Next
-
-
-    For i As Integer = 1 To nbVal
-      tbl.AppendDataSerie(New clDoubleDataSerie("Measure" + i.ToString()))
-
-    Next
-
-    lb.EndTask("CreateTable")
-
-    lb.WriteInformation("", "Adding " + nbRows.ToString())
-
-    lb.StartTask("Populate Table")
-
-    tbl.StartBatchAppendItem()
-
-    For r As Integer = 0 To nbRows
-      Var p() As Object
-
-      For i As Integer = 1 To nbDim
-        p.Append("Something" + i.ToString() + "-" + r.ToString())
-
-
-      Next
-
-      For i As Integer = 1 To nbVal
-        p.Append(r * 10000.00 + i * 10)
-
-      Next
-
-      If CheckBox2.Checked Then tbl.AppendDataRow(p)
-
-    Next
-
-    lb.StartTask("End batch mode")
-
-    tbl.EndBatchAppendItem()
-
-    lb.EndTask("End batch mode")
-
-    lb.EndTask("Populate Table")
-
-    lb.EndTask("Main")
-
-    lb.RemoveAllWriters()
 
 
     End Sub
+  Sub Button3_Pressed()
+
+    Var prmWriter As lib_LogManager.itfLogWriter
+
+    prmWriter = New clExternalListboxLogWriter(Listbox1)
+
+    Self.ListBox1.ColumnWidths = "64, 140, 128"
+
+    modPerfTests.SetWriter(prmWriter)
+
+    modPerfTests.PerfTests_All(True)
+
+    modPerfTests.SetWriter(Nothing)
+
+    Return
+
+  End Sub
 End Class

@@ -18,7 +18,7 @@ Public Module mdHelpers
   Return lib_LogManager.clLogManager.GetDefaultLogingSupport()
 
   End Function
-  Public Function Maximum(v1 As integer, v2 As integer) As integer
+  Public Function IntMaximum(v1 As integer, v2 As integer) As integer
   If v1 > v2 Then Return v1
 
   Return v2
@@ -33,5 +33,10 @@ Public Module mdHelpers
 
   End If
 
+  End Function
+  Public Function IntMinimum(v1 As integer, v2 As integer) As integer
+  If v1 <= v2 Then Return v1
+
+  Return v2
   End Function
 End Module

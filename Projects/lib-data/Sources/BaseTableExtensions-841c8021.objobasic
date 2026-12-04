@@ -11,7 +11,7 @@ Public Module BaseTableExtensions
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
     results.AppendDataSerie(cntSerie)
-    results.AppendDataRow(s.CountRows())
+    results.AppendDataRow([s.CountRows()])
 
     Return results
 
@@ -75,7 +75,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
     results.AppendDataSerie(cntSerie)
-    results.AppendDataRow(s.CountRows())
+    results.AppendDataRow([s.CountRows()])
 
     Return results
 

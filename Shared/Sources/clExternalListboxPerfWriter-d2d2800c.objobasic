@@ -17,7 +17,6 @@ Public Class clExternalListboxPerfWriter Implements lib_LogManager.itfRawPerfWri
     Self.lb.SetHeaderText(3) = kCount
     Self.lb.SetHeaderText(4) = kTotalTime
 
-
     lb.RemoveAllRows()
 
     Return

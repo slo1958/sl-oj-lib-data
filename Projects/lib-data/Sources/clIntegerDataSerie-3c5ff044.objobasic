@@ -59,7 +59,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem(mdHelpers.NiceDivide( (s1.GetNativeElement(i)),  (s2.GetNativeElement(i))))
       Else
@@ -82,7 +82,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem(mdHelpers.NiceDivide( (s1.GetNativeElement(i)),  (s2.GetNativeElement(i))))
       Else
@@ -105,7 +105,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem( (s1.GetNativeElement(i)) *  (s2.GetNativeElement(i)))
       Else
@@ -128,7 +128,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem( (s1.GetNativeElement(i)) *  (s2.GetNativeElement(i)))
       Else
@@ -195,7 +195,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem( (s1.GetNativeElement(i)) +  (s2.GetNativeElement(i)))
       Else
@@ -218,7 +218,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem( (s1.GetNativeElement(i)) +  (s2.GetNativeElement(i)))
       Else
@@ -263,7 +263,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
       Else
@@ -286,7 +286,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.Maximum(limit1, limit2)
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
         results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
       Else

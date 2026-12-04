@@ -34,6 +34,8 @@ Public Abstract Class clAbstractDataSerie
     End Sub
     Public Function ResizeTo(prmTargetSize As integer) As integer
 
+    #print(Self.Name() + " current " + Self.Count().ToString() + " required " + prmTargetSize.ToString())
+
     If Self.Count() > prmTargetSize Then Return Self.Count()
 
     While Self.Count() < prmTargetSize

@@ -10,12 +10,12 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataSerie(New clStringDataSerie("City"))
     t.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
 
     Var z As clDataTable = t.GetDistinct(["Country", "City"])
 
@@ -24,8 +24,8 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataSerie(New clStringDataSerie("City"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
 
-    exp.AppendDataRow("Belgium", "Brussels", 4)
-    exp.AppendDataRow("France", "Paris", 2)
+    exp.AppendDataRow(["Belgium", "Brussels", 4])
+    exp.AppendDataRow(["France", "Paris", 2])
 
     TestHelpers.CheckTable(exp, z, "001")
 
@@ -39,16 +39,16 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataSerie(New clStringDataSerie("City"))
     t.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("Belgium", "Liege", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("Belgium", "Nivelles", 123)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Nivelles", 123)
-    t.AppendDataRow("France", "Lyon", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Liege", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["France", "Lyon", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
 
     Var act As clDataTable
     Var exp As clDataTable
@@ -59,8 +59,8 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataSerie(New clStringDataSerie("Country"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
 
-    exp.AppendDataRow("Belgium", 7)
-    exp.AppendDataRow("France", 3)
+    exp.AppendDataRow(["Belgium", 7])
+    exp.AppendDataRow(["France", 3])
 
     TestHelpers.CheckTable(exp, act, "002A")
 
@@ -71,11 +71,11 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataSerie(New clStringDataSerie("City"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
 
-    exp.AppendDataRow("Belgium", "Brussels", 4)
-    exp.AppendDataRow("Belgium", "Liege", 1)
-    exp.AppendDataRow("Belgium", "Nivelles", 2)
-    exp.AppendDataRow("France", "Paris", 2)
-    exp.AppendDataRow("France", "Lyon", 1)
+    exp.AppendDataRow(["Belgium", "Brussels", 4])
+    exp.AppendDataRow(["Belgium", "Liege", 1])
+    exp.AppendDataRow(["Belgium", "Nivelles", 2])
+    exp.AppendDataRow(["France", "Paris", 2])
+    exp.AppendDataRow(["France", "Lyon", 1])
 
     TestHelpers.CheckTable(exp, act, "002B")
 
@@ -91,16 +91,16 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataSerie(New clStringDataSerie("City"))
     t.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("Belgium", "Liege", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("Belgium", "Nivelles", 123)
-    t.AppendDataRow("Belgium", "Brussels", 123)
-    t.AppendDataRow("France", "Paris", 234)
-    t.AppendDataRow("Belgium", "Nivelles", 123)
-    t.AppendDataRow("France", "Lyon", 234)
-    t.AppendDataRow("Belgium", "Brussels", 123)
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Liege", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["France", "Lyon", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
 
     Var act As clDataTable
     Var exp As clDataTable
@@ -112,8 +112,8 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataSerie(New clStringDataSerie("SomethingElse"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
 
-    exp.AppendDataRow("Belgium", "", 7)
-    exp.AppendDataRow("France", "", 3)
+    exp.AppendDataRow(["Belgium", "", 7])
+    exp.AppendDataRow(["France", "", 3])
 
     TestHelpers.CheckTable(exp, act, "003A")
 
@@ -125,11 +125,11 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataSerie(New clStringDataSerie("City"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
 
-    exp.AppendDataRow("Belgium", "", "Brussels", 4)
-    exp.AppendDataRow("Belgium", "", "Liege", 1)
-    exp.AppendDataRow("Belgium", "", "Nivelles", 2)
-    exp.AppendDataRow("France", "", "Paris", 2)
-    exp.AppendDataRow("France", "", "Lyon", 1)
+    exp.AppendDataRow(["Belgium", "", "Brussels", 4])
+    exp.AppendDataRow(["Belgium", "", "Liege", 1])
+    exp.AppendDataRow(["Belgium", "", "Nivelles", 2])
+    exp.AppendDataRow(["France", "", "Paris", 2])
+    exp.AppendDataRow(["France", "", "Lyon", 1])
 
     TestHelpers.CheckTable(exp, act, "003B")
 
@@ -145,12 +145,12 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataSerie(New clStringDataSerie("City"))
     t.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
-    t.AppendDataRow("Belgium", "Brussels", 100)
-    t.AppendDataRow("France", "Paris", 200)
-    t.AppendDataRow("Belgium", "Brussels", 110)
-    t.AppendDataRow("Belgium", "Brussels", 120)
-    t.AppendDataRow("France", "Paris", 230)
-    t.AppendDataRow("Belgium", "Brussels", 130)
+    t.AppendDataRow(["Belgium", "Brussels", 100])
+    t.AppendDataRow(["France", "Paris", 200])
+    t.AppendDataRow(["Belgium", "Brussels", 110])
+    t.AppendDataRow(["Belgium", "Brussels", 120])
+    t.AppendDataRow(["France", "Paris", 230])
+    t.AppendDataRow(["Belgium", "Brussels", 130])
 
     Var act As clDataTable = t.GetGroupBy(["Country", "Something"], ["sum:Sales", "Minimum:Sales", "Top=Maximum:Sales"])
 
@@ -162,8 +162,8 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataSerie(New clDoubleDataSerie("MinimumOfSales"))
     exp.AppendDataSerie(New clDoubleDataSerie("Top"))
 
-    exp.AppendDataRow("Belgium", "", 4, 460.0, 100.0, 130.0)
-    exp.AppendDataRow("France", "", 2, 430.0, 200.0, 230.0)
+    exp.AppendDataRow(["Belgium", "", 4, 460.0, 100.0, 130.0])
+    exp.AppendDataRow(["France", "", 2, 430.0, 200.0, 230.0])
 
     TestHelpers.CheckTable(exp, act, "004")
 
