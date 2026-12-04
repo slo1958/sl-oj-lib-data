@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "Internals",
+  "Id": "f8de0f03-6bff-4f03-adc8-cf85f6cd6b56",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "lib_LogManager",
+  "ParentModuleId": "79bdb68c-da11-49b6-817c-c1eaf2f0ea0c",
+  "AvailableInDesigner": false,
+  "CodeFile": "Internals-f8de0f03.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

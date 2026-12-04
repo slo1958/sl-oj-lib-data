@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clExtensions",
+  "Id": "5cb13e70-72cc-46c8-b7b4-5dfb42a6a7ce",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "lib-data-core/Misc",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clExtensions-5cb13e70.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

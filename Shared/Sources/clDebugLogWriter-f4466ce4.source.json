@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDebugLogWriter",
+  "Id": "f4466ce4-0569-410a-af7e-b123d3f23d90",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging/logWriters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDebugLogWriter-f4466ce4.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -1,0 +1,345 @@
+Public Class clDoubleDataSerie Inherits clAbstractDataSerie
+
+    Public Constructor(prmSerieName As string)
+
+    Super.Constructor(prmSerieName)
+
+    Self.SetupFieldDefinition(0.0)
+
+    Self.ClearDataStore()
+
+    Return
+
+    End Constructor
+    Public Sub SetDefaultValue(prmDefaultValue As Double)
+
+    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+
+    Return
+
+    End Sub
+    Public Constructor(prmSourceDataSerie As clDoubleDataSerie)
+
+    Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
+
+    Self.SetupFieldDefinition(prmSourceDataSerie.FieldDefinition.DefaultValue())
+
+    Self.ClearDataStore()
+
+    Var items() As Double
+
+    items = prmSourceDataSerie.Elements()
+
+    For Each item As Double In items
+      Self.AppendItem(item)
+
+    Next
+
+    Return
+
+    End Constructor
+    Public Override Sub SetElement(prmElementIndex As integer, prmValue As object)
+
+    Super.SetElement(prmElementIndex, Double(prmValue))
+
+
+
+    End Sub
+    Protected Sub SetupFieldDefinition(prmDefaultValue As object)
+
+    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+
+    Self.FieldDefinition.SetDataType(clDataField.cstTypeNumber)
+
+    Return
+
+    End Sub
+    Public Shared Function operator_divide(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "/" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeElement(i), s2.GetNativeElement(i)))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_divide(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "/" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeElement(i), s2.GetNativeElement(i)))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_multiply(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "*" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem(s1.GetNativeElement(i) * s2.GetNativeElement(i))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_multiply(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "*" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem(s1.GetNativeElement(i) * s2.GetNativeElement(i))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_divide(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "/" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      If i <= limit1 Then
+        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeElement(i), s2))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_multiply(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "*" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      If i <= limit1 Then
+        results.AppendItem(s1.GetNativeElement(i) * s2)
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem( (s1.GetNativeElement(i)) +  (s2.GetNativeElement(i)))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem(s1.GetNativeElement(i) + s2.GetNativeElement(i))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      If i <= limit1 Then
+        results.AppendItem((s1.GetNativeElement(i)) + s2)
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function Operator_Subtract(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "-" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_subtract(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "-" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_subtract(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "-" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      If i <= limit1 Then
+        results.AppendItem((s1.GetNativeElement(i)) - s2)
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+
+    Public Function Elements() As double()
+
+    Var v() As Double
+    For i As Integer = 0 To Self.DataStore.Count - 1
+      v.Append(Double(Self.DataStore[i]))
+    Next
+
+    Return v
+
+    End Function
+    Public Function GetNativeElement(prmElementIndex As integer) As Double
+
+    Return Double(Self.DataStore[prmElementIndex])
+
+    End Function
+End Class

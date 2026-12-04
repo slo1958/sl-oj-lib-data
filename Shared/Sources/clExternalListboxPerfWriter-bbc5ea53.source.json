@@ -1,0 +1,22 @@
+{
+  "Version": 8,
+  "Name": "clExternalListboxPerfWriter",
+  "Id": "bbc5ea53-e350-41a4-a989-5b8096a1f9fd",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging/logWriters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clExternalListboxPerfWriter-bbc5ea53.objobasic",
+  "LayoutFile": "",
+  "Notes": [
+    {
+      "Name": "About",
+      "Content": "This LogWriter uses an existing listbox to display message. It is not a subclass of Listbox.",
+      "IsPreviewMode": false
+    }
+  ],
+  "InspectorBehaviour": []
+}

@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clLowBoundDoubleTransformationTests",
+  "Id": "700a885c-c161-404e-843d-f6ac27a3412f",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "lib-data-core/Misc",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clLowBoundDoubleTransformationTests-700a885c.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

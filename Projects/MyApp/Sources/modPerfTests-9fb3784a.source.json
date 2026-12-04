@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "modPerfTests",
+  "Id": "9fb3784a-202d-4d2e-b8f5-a14392f1ad93",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "modPerfTests-9fb3784a.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

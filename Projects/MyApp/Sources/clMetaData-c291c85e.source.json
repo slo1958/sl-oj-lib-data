@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clMetaData",
+  "Id": "c291c85e-9bfe-4451-97ab-b6241c5cbec2",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clMetaData-c291c85e.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "NewTests",
+  "Id": "1ccaf642-e8ba-4666-b2ef-491b0ea01108",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "NewTests-1ccaf642.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

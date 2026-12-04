@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "lib_LogManager",
+  "Id": "79bdb68c-da11-49b6-817c-c1eaf2f0ea0c",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "lib_LogManager-79bdb68c.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

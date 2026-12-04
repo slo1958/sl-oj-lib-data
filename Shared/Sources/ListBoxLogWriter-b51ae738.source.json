@@ -1,0 +1,22 @@
+{
+  "Version": 8,
+  "Name": "ListBoxLogWriter",
+  "Id": "b51ae738-975e-4303-8f18-d21c2dd95950",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging/logWriters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "ListBoxLogWriter-b51ae738.objobasic",
+  "LayoutFile": "",
+  "Notes": [
+    {
+      "Name": "About",
+      "Content": "This logWriter is a subclass of the Listbox",
+      "IsPreviewMode": false
+    }
+  ],
+  "InspectorBehaviour": []
+}

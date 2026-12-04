@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "Window1",
+  "Id": "ca4260a4-45ee-4b26-bf02-807a3515f153",
+  "Kind": "Window",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "Window1-ca4260a4.objobasic",
+  "LayoutFile": "Window1-ca4260a4.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

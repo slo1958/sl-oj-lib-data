@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clGenericDataStore",
+  "Id": "0d7305b7-7651-46ef-a8d4-56c64978734e",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core/data-series",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clGenericDataStore-0d7305b7.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

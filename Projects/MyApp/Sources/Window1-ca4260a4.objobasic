@@ -1,0 +1,20 @@
+Class Window1 Inherits Window
+
+    Sub Button1_Pressed()
+
+    Var prmWriter As lib_LogManager.itfLogWriter
+
+    prmWriter = New clExternalListboxLogWriter(Listbox1)
+
+    modPerfTests.SetWriter(prmWriter)
+
+    modPerfTests.PerfTests_All(True)
+
+    modPerfTests.SetWriter(Nothing)
+
+    Self.ListBox1.ColumnWidths = "64, 140, 128"
+
+    Return
+
+    End Sub
+End Class

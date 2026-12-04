@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clTextFileLogWriter",
+  "Id": "733524fd-d06b-46c3-9821-6b7599c83b3b",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging/logWriters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clTextFileLogWriter-733524fd.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

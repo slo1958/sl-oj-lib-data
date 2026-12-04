@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clHighBoundDoubleTransformationTests",
+  "Id": "73e3f13d-1655-4317-883e-afcb77f6580c",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "lib-data-core/Misc",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clHighBoundDoubleTransformationTests-73e3f13d.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

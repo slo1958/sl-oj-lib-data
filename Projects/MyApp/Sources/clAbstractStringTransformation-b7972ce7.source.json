@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clAbstractStringTransformation",
+  "Id": "b7972ce7-a4e8-4839-a38b-55937d4670d8",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core/data-series-transformations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clAbstractStringTransformation-b7972ce7.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

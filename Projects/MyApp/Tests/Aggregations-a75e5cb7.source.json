@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "Aggregations",
+  "Id": "a75e5cb7-1250-4b82-b586-c930f8230315",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "Aggregations-a75e5cb7.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

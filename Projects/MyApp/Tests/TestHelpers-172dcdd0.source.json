@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "TestHelpers",
+  "Id": "172dcdd0-cd98-43d5-9824-85d73f252eb8",
+  "Kind": "Module",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "TestHelpers-172dcdd0.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

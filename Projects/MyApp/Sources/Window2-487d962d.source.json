@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "Window2",
+  "Id": "487d962d-3af6-42aa-8842-23326ec6e6f3",
+  "Kind": "Window",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "Window2-487d962d.objobasic",
+  "LayoutFile": "Window2-487d962d.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

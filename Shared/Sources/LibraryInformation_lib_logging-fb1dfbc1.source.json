@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "LibraryInformation_lib_logging",
+  "Id": "fb1dfbc1-225d-46c3-9f20-46898ada71cc",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-lib-logging",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "LibraryInformation_lib_logging-fb1dfbc1.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

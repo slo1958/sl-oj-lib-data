@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clIndexStoreTests",
+  "Id": "e0d89ee4-e206-422a-a4b9-6f6dae9f7acb",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "lib-data-core/Misc",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clIndexStoreTests-e0d89ee4.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

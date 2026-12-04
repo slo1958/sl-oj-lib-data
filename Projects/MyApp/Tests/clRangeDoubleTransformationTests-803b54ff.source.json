@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clRangeDoubleTransformationTests",
+  "Id": "803b54ff-f622-4371-a711-7c89b4c3ca2e",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "lib-data-core/Misc",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clRangeDoubleTransformationTests-803b54ff.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

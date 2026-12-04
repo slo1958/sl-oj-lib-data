@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clAbstractIntegerTransformation",
+  "Id": "df4d887d-c418-4a4e-994e-03fb300e5e12",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core/data-series-transformations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clAbstractIntegerTransformation-df4d887d.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

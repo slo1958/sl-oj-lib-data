@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "MyClass",
+  "Id": "eac490f4-9bd3-4384-bf76-f958edf762a8",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core/Misc",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "MyClass-eac490f4.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

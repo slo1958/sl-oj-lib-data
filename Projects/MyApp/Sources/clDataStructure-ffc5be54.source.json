@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDataStructure",
+  "Id": "ffc5be54-4bba-49e9-b0e8-95871a0cbfe6",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core/data-structure",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDataStructure-ffc5be54.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}
