@@ -3,7 +3,7 @@ Class App Inherits DesktopApplication
     Event Opening(args() As String)
 
     Pragma unused args
-    CheckGroupBy()
+    #CheckGroupBy()
 
     End Event
     Public Function DoSum(p() As Double) As Double
