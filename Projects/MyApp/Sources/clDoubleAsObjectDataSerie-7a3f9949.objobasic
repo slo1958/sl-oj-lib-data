@@ -54,32 +54,9 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
     Return
 
     End Sub
-    Public Shared Function operator_divide(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+    Public Shared Function operator_divide(s1 As clDoubleAsObjectDataSerie, s2 As clDoubleAsObjectDataSerie) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "/" + s2.Name())
-
-    Var limit1 As Integer = s1.LastIndex()
-    Var limit2 As Integer = s2.LastIndex()
-
-    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
-      If i <= limit1 And i <= limit2 Then
-        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeItem(i), s2.GetNativeItem(i)))
-      Else
-        results.AppendDefaultItem()
-
-      End If
-
-    Next
-
-    Return results
-
-
-
-
-    End Function
-    Public Shared Function operator_divide(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
-
-    Var results As New clDoubleDataSerie(s1.Name() + "/" + s2.Name())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "/" + s2.Name())
 
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
@@ -100,9 +77,32 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function operator_multiply(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+    Public Shared Function operator_divide(s1 As clDoubleAsObjectDataSerie, s2 As clIntegerAsObjectDataSerie) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "*" + s2.Name())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "/" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeItem(i), s2.GetNativeItem(i)))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_multiply(s1 As clDoubleAsObjectDataSerie, s2 As clDoubleAsObjectDataSerie) As clDoubleAsObjectDataSerie
+
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "*" + s2.Name())
 
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
@@ -123,9 +123,9 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function operator_multiply(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
+    Public Shared Function operator_multiply(s1 As clDoubleAsObjectDataSerie, s2 As clIntegerAsObjectDataSerie) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "*" + s2.Name())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "*" + s2.Name())
 
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
@@ -146,9 +146,9 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function operator_divide(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+    Public Shared Function operator_divide(s1 As clDoubleAsObjectDataSerie, s2 As double) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "/" + s2.ToString())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "/" + s2.ToString())
 
     Var limit1 As Integer = s1.LastIndex()
 
@@ -168,9 +168,9 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function operator_multiply(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+    Public Shared Function operator_multiply(s1 As clDoubleAsObjectDataSerie, s2 As double) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "*" + s2.ToString())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "*" + s2.ToString())
 
     Var limit1 As Integer = s1.LastIndex()
 
@@ -190,35 +190,9 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+    Public Shared Function operator_add(s1 As clDoubleAsObjectDataSerie, s2 As clDoubleAsObjectDataSerie) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.Name())
-
-    Var limit1 As Integer = s1.LastIndex()
-    Var limit2 As Integer = s2.LastIndex()
-
-    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
-      If i <= limit1 And i <= limit2 Then
-        results.AppendItem((s1.GetNativeItem(i)) + (s2.GetNativeItem(i)))
-      ElseIf i <= limit1 Then
-        results.AppendItem(s1.GetNativeItem(i))
-      Else
-        results.AppendItem(s2.GetNativeItem(i))
-        #results.AppendDefaultItem()
-
-      End If
-
-    Next
-
-    Return results
-
-
-
-
-    End Function
-    Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
-
-    Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.Name())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "+" + s2.Name())
 
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
@@ -242,9 +216,35 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+    Public Shared Function operator_add(s1 As clDoubleAsObjectDataSerie, s2 As clIntegerAsObjectDataSerie) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.ToString())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "+" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem((s1.GetNativeItem(i)) + (s2.GetNativeItem(i)))
+      ElseIf i <= limit1 Then
+        results.AppendItem(s1.GetNativeItem(i))
+      Else
+        results.AppendItem(s2.GetNativeItem(i))
+        #results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_add(s1 As clDoubleAsObjectDataSerie, s2 As double) As clDoubleAsObjectDataSerie
+
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "+" + s2.ToString())
 
     Var limit1 As Integer = s1.LastIndex()
 
@@ -264,35 +264,9 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function Operator_Subtract(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
+    Public Shared Function Operator_Subtract(s1 As clDoubleAsObjectDataSerie, s2 As clDoubleAsObjectDataSerie) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "-" + s2.Name())
-
-    Var limit1 As Integer = s1.LastIndex()
-    Var limit2 As Integer = s2.LastIndex()
-
-    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
-      If i <= limit1 And i <= limit2 Then
-        results.AppendItem((s1.GetNativeItem(i)) - (s2.GetNativeItem(i)))
-      ElseIf i <= limit1 Then
-        results.AppendItem(s1.GetNativeItem(i))
-      Else
-        results.AppendItem(-s2.GetNativeItem(i))
-        #results.AppendDefaultItem()
-
-      End If
-
-    Next
-
-    Return results
-
-
-
-
-    End Function
-    Public Shared Function operator_subtract(s1 As clDoubleDataSerie, s2 As clIntegerDataSerie) As clDoubleDataSerie
-
-    Var results As New clDoubleDataSerie(s1.Name() + "-" + s2.Name())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "-" + s2.Name())
 
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
@@ -316,9 +290,35 @@ Public Class clDoubleAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Function
-    Public Shared Function operator_subtract(s1 As clDoubleDataSerie, s2 As double) As clDoubleDataSerie
+    Public Shared Function operator_subtract(s1 As clDoubleAsObjectDataSerie, s2 As clIntegerAsObjectDataSerie) As clDoubleAsObjectDataSerie
 
-    Var results As New clDoubleDataSerie(s1.Name() + "-" + s2.ToString())
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "-" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem((s1.GetNativeItem(i)) - (s2.GetNativeItem(i)))
+      ElseIf i <= limit1 Then
+        results.AppendItem(s1.GetNativeItem(i))
+      Else
+        results.AppendItem(-s2.GetNativeItem(i))
+        #results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_subtract(s1 As clDoubleAsObjectDataSerie, s2 As double) As clDoubleAsObjectDataSerie
+
+    Var results As New clDoubleAsObjectDataSerie(s1.Name() + "-" + s2.ToString())
 
     Var limit1 As Integer = s1.LastIndex()
 

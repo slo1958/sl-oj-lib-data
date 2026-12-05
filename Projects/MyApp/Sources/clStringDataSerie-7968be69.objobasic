@@ -138,9 +138,9 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     Return Self.DataStore.LastIndex
 
     End Function
-    Public Sub AppendNativeItems(items() As string)
+    Public Sub AppendNativeItems(prmItems() As string)
 
-    For Each item As String In items
+    For Each item As String In prmItems
       Self.AppendItem(item)
 
     Next

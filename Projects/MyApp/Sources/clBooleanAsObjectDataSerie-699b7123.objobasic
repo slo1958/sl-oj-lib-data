@@ -96,9 +96,9 @@ Public Class clBooleanAsObjectDataSerie Inherits clDefaultStoreDataSerie
     Return
 
     End Constructor
-    Public Sub AppendNativeItems(items() As boolean)
+    Public Sub AppendNativeItems(prmItems() As boolean)
 
-    For Each item As Boolean In items
+    For Each item As Boolean In prmItems
       Self.AppendItem(item)
 
     Next

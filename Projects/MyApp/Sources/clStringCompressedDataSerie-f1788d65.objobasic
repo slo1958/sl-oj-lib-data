@@ -150,9 +150,9 @@ Public Class clStringCompressedDataSerie Inherits clAbstractDataSerie
     End Function
     Public Property ValueList() As String
     Public Property ValueDict As Dictionary
-    Public Sub AppendNativeItems(items() As string)
+    Public Sub AppendNativeItems(prmItems() As string)
 
-    For Each item As String In items
+    For Each item As String In prmItems
       Self.AppendItem(item)
 
     Next

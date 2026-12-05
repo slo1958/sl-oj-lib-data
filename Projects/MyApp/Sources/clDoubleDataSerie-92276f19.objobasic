@@ -26,14 +26,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Self.ClearDataStore()
 
-    Var items() As Double
-
-    items = prmSourceDataSerie.GetNativeItems()
-
-    For Each item As Double In items
-      Self.AppendItem(item)
-
-    Next
+    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
 
     Return
 
@@ -161,12 +154,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeItem(i), s2))
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem(mdHelpers.NiceDivide(s1.GetNativeItem(i), s2))
 
     Next
 
@@ -183,12 +171,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem(s1.GetNativeItem(i) * s2)
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem(s1.GetNativeItem(i) * s2)
 
     Next
 
@@ -201,7 +184,6 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As clDoubleDataSerie) As clDoubleDataSerie
 
     Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.Name())
-
 
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
@@ -234,7 +216,6 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-
     Var limit0 As Integer = mdhelpers.IntMaximum(limit1, limit2)
 
     For i As Integer = 0 To limit0
@@ -263,12 +244,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem((s1.GetNativeItem(i)) + s2)
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem((s1.GetNativeItem(i)) + s2)
 
     Next
 
@@ -341,12 +317,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem((s1.GetNativeItem(i)) - s2)
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem((s1.GetNativeItem(i)) - s2)
 
     Next
 
@@ -403,4 +374,12 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
 
     End Function
+    Public Sub AppendNativeItems(prmItems() As Double)
+
+    For Each item As Double In prmItems
+      Self.AppendItem(item)
+
+    Next
+
+    End Sub
 End Class

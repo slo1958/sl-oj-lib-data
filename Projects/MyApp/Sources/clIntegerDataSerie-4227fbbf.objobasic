@@ -147,12 +147,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem(mdHelpers.NiceDivide( (s1.GetNativeItem(i)), s2))
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem(mdHelpers.NiceDivide((s1.GetNativeItem(i)), s2))
 
     Next
 
@@ -169,12 +164,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem((s1.GetNativeItem(i)) * s2)
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem((s1.GetNativeItem(i)) * s2)
 
     Next
 
@@ -243,12 +233,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem((s1.GetNativeItem(i)) + s2)
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem((s1.GetNativeItem(i)) + s2)
 
     Next
 
@@ -317,12 +302,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      If i <= limit1 Then
-        results.AppendItem((s1.GetNativeItem(i)) - s2)
-      Else
-        results.AppendDefaultItem()
-
-      End If
+      results.AppendItem((s1.GetNativeItem(i)) - s2)
 
     Next
 
