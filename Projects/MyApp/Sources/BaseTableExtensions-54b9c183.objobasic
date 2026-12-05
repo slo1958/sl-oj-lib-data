@@ -276,7 +276,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
     res.Append(rowindex.ToString())
 
     For colindex As Integer = 0 To s.CountDataSeries() - 1
-      res.Append(s.GetDataSerie(colindex).Name() + "=" + s.GetDataSerie(colindex).GetElement(rowindex).ToString())
+      res.Append(s.GetDataSerie(colindex).Name() + "=" + s.GetDataSerie(colindex).GetItem(rowindex).ToString())
 
 
     Next

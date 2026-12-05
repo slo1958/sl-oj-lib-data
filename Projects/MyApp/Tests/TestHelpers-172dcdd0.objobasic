@@ -99,8 +99,8 @@ Module TestHelpers
     If exp_rows = 0 Then Return
 
     For rowIndex As Integer = 0 To exp_rows - 1
-      Var exp As Object = expected.GetElement(rowIndex)
-      Var act As Object = Actual.GetElement(rowIndex)
+      Var exp As Object = expected.GetItem(rowIndex)
+      Var act As Object = Actual.GetItem(rowIndex)
       Var msg As String = "Value [" + rowIndex.ToString() + "]" + message
 
       If (exp IsA Number And act IsA Number) Then

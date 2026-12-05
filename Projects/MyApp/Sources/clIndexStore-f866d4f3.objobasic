@@ -233,7 +233,7 @@ Public Class clIndexStore
 
     Return results
     End Function
-  Public Const cstWngCannotInsertKey As String = "cannot insert key(s) ending with %0, extra elements ignored."
+  Public Const cstWngCannotInsertKey As String = "cannot insert key(s) ending with %0, extra GetNativeItems ignored."
     Public Sub AddIndexEntry(prmKeys As array(of string), prmRowIndex As integer, prmValuesToAccumulate() As double)
 
     If currentDepth = 1 Then # we are inserting in the row indexes

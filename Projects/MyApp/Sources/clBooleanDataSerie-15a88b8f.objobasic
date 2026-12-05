@@ -26,14 +26,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     Self.ClearDataStore()
 
-    Var items() As Boolean
-
-    items = prmSourceDataSerie.Elements()
-
-    For Each item As Boolean In items
-      Self.AppendItem(item)
-
-    Next
+    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
 
     Return
 
@@ -49,7 +42,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
 
-    Public Function Elements() As boolean()
+    Public Function GetNativeItems() As boolean()
 
     Var v() As boolean
     For i As Integer = 0 To Self.DataStore.Count - 1
@@ -60,7 +53,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     Return v
 
     End Function
-    Public Function GetNativeElement(prmElementIndex As integer) As boolean
+    Public Function GetNativeItem(prmElementIndex As integer) As boolean
 
     Return Self.DataStore[prmElementIndex]
 
@@ -86,7 +79,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function GetElement(prmElementIndex As integer) As object
+    Public Function GetItem(prmElementIndex As integer) As object
 
     Return Self.DataStore[prmElementIndex]
 
@@ -105,4 +98,25 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     Return Self.DataStore.LastIndex
 
     End Function
+    Public Constructor(prmSourceDataSerie As clBooleanAsObjectDataSerie)
+
+    Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
+
+    Self.SetupFieldDefinition(prmSourceDataSerie.FieldDefinition.DefaultValue())
+
+    Self.ClearDataStore()
+
+    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
+
+    Return
+
+    End Constructor
+    Public Sub AppendNativeItems(items() As boolean)
+
+    For Each item As Boolean In items
+      Self.AppendItem(item)
+
+    Next
+
+    End Sub
 End Class

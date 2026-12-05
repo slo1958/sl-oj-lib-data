@@ -26,14 +26,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
     Self.ClearDataStore()
 
-    Var items() As String
-
-    items = prmSourceDataSerie.Elements()
-
-    For Each item As String In items
-      Self.AppendItem(item)
-
-    Next
+    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
 
     Return
 
@@ -56,7 +49,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem( (s1.GetNativeElement(i)) +  (s2.GetNativeElement(i)))
+        results.AppendItem( (s1.GetNativeItem(i)) +  (s2.GetNativeItem(i)))
       Else
         results.AppendDefaultItem()
 
@@ -77,7 +70,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      results.AppendItem((s1.GetNativeElement(i)) + s2)
+      results.AppendItem((s1.GetNativeItem(i)) + s2)
 
     Next
 
@@ -89,7 +82,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     End Function
 
 
-    Public Function Elements() As string()
+    Public Function GetNativeItems() As string()
 
     Var v() As String
     For i As Integer = 0 To Self.DataStore.Count - 1
@@ -100,7 +93,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     Return v
 
     End Function
-    Public Function GetNativeElement(prmElementIndex As integer) As string
+    Public Function GetNativeItem(prmElementIndex As integer) As string
 
     Return Self.DataStore[prmElementIndex]
 
@@ -126,7 +119,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function GetElement(prmElementIndex As integer) As object
+    Public Function GetItem(prmElementIndex As integer) As object
 
     Return Self.DataStore[prmElementIndex]
 
@@ -145,4 +138,14 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     Return Self.DataStore.LastIndex
 
     End Function
+    Public Sub AppendNativeItems(items() As string)
+
+    For Each item As String In items
+      Self.AppendItem(item)
+
+    Next
+
+    Return
+
+    End Sub
 End Class

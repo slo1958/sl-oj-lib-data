@@ -27,14 +27,7 @@ Public Class clStringAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
     Self.ClearDataStore()
 
-    Var items() As String
-
-    items = prmSourceDataSerie.Elements()
-
-    For Each item As String In items
-      Self.AppendItem(item)
-
-    Next
+    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems()) 
 
     Return
 
@@ -49,7 +42,7 @@ Public Class clStringAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
     End Sub
 
-    Public Function Elements() As String()
+    Public Function GetNativeItems() As String()
 
     Var v() As String
     For i As Integer = 0 To Self.DataStore.Count - 1
@@ -66,9 +59,19 @@ Public Class clStringAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
 
     End Sub
-    Public Function GetNativeElement(prmElementIndex As integer) As String
+    Public Function GetNativeItem(prmElementIndex As integer) As String
 
     Return String(Self.DataStore[prmElementIndex])
 
     End Function
+    Public Sub AppendNativeItems(items() As string)
+
+    For Each item As String In items
+      Self.AppendItem(item)
+
+    Next
+
+    Return
+
+    End Sub
 End Class

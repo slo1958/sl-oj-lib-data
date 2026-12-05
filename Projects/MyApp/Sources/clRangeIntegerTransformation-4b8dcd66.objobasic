@@ -56,7 +56,7 @@ Public Class clRangeIntegerTransformation Inherits clAbstractIntegerTransformati
       Return prmFixed
 
     Else
-      Return prmSerie.GetNativeElement(prmElementIndex)
+      Return prmSerie.GetNativeItem(prmElementIndex)
 
     End If
     End Function

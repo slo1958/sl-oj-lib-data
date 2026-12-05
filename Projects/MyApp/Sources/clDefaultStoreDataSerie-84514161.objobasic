@@ -29,7 +29,7 @@ Public Abstract Class clDefaultStoreDataSerie Inherits clAbstractDataSerie
 
 
     End Sub
-    Public Function GetElement(prmElementIndex As integer) As object
+    Public Function GetItem(prmElementIndex As integer) As object
 
     Return Self.DataStore[prmElementIndex]
 

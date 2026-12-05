@@ -316,12 +316,12 @@ Public Class clDataTable
 
     Var tmp As Boolean
 
-    tmp = Self.MainMaskDataSerie.GetNativeElement(prmRowIndex)
+    tmp = Self.MainMaskDataSerie.GetNativeItem(prmRowIndex)
 
     If Not tmp Then Return True
 
     For Each Serie As clBooleanDataSerie In Self.OptionalMaskDataSeries
-      tmp = Serie.GetNativeElement(prmRowIndex)
+      tmp = Serie.GetNativeItem(prmRowIndex)
       If Not tmp Then Return True
 
     Next
@@ -372,7 +372,7 @@ Public Class clDataTable
 
       results.InsertFieldDefinition(0, Self.IndexDataSerie.GetFieldDefinition())
       fieldIndexOffset = 1
-      results.SetField(0, Self.IndexDataSerie.GetNativeElement(prmRowIndex))
+      results.SetField(0, Self.IndexDataSerie.GetNativeItem(prmRowIndex))
 
 
       results.LockStructure()
@@ -385,7 +385,7 @@ Public Class clDataTable
 
 
     For i As Integer = 0 To DataSeries.LastIndex
-      Var fieldValue As Object = Self.DataSeries[i].GetElement(prmRowIndex)
+      Var fieldValue As Object = Self.DataSeries[i].GetItem(prmRowIndex)
 
       results.SetField(fieldIndexOffset + i, fieldValue)
 

@@ -12,13 +12,13 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(100.0, ds1.GetNativeElement(0))
-    assert.Equal(200.0, ds1.GetNativeElement(1))
-    assert.Equal(250.0, ds1.GetNativeElement(2))
+    assert.Equal(100.0, ds1.GetNativeItem(0))
+    assert.Equal(200.0, ds1.GetNativeItem(1))
+    assert.Equal(250.0, ds1.GetNativeItem(2))
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(200.0, ds0.GetNativeElement(1))
-    assert.Equal(300.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(200.0, ds0.GetNativeItem(1))
+    assert.Equal(300.0, ds0.GetNativeItem(2))
 
     End Sub
     Public Sub Test_002_Fixed_InPlace_NoMask()
@@ -34,9 +34,9 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     ts.TransformInPlace()
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(200.0, ds0.GetNativeElement(1))
-    assert.Equal(250.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(200.0, ds0.GetNativeItem(1))
+    assert.Equal(250.0, ds0.GetNativeItem(2))
 
     End Sub
     Public Sub Test_003_Fixed_NewSerie_WithMask()
@@ -52,18 +52,18 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(100, ds1.GetNativeElement(0))
-    assert.Equal(200.0, ds1.GetNativeElement(1))
-    assert.Equal(250, ds1.GetNativeElement(2))
+    assert.Equal(100, ds1.GetNativeItem(0))
+    assert.Equal(200.0, ds1.GetNativeItem(1))
+    assert.Equal(250, ds1.GetNativeItem(2))
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(200.0, ds0.GetNativeElement(1))
-    assert.Equal(300.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(200.0, ds0.GetNativeItem(1))
+    assert.Equal(300.0, ds0.GetNativeItem(2))
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(False, bs1.GetNativeElement(0))
-    assert.Equal(False, bs1.GetNativeElement(1))
-    assert.Equal(True, bs1.GetNativeElement(2))
+    assert.Equal(False, bs1.GetNativeItem(0))
+    assert.Equal(False, bs1.GetNativeItem(1))
+    assert.Equal(True, bs1.GetNativeItem(2))
 
 
     End Sub
@@ -80,15 +80,15 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     ts.TransformInPlace()
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(200.0, ds0.GetNativeElement(1))
-    assert.Equal(250.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(200.0, ds0.GetNativeItem(1))
+    assert.Equal(250.0, ds0.GetNativeItem(2))
 
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(False, bs1.GetNativeElement(0))
-    assert.Equal(False, bs1.GetNativeElement(1))
-    assert.Equal(True, bs1.GetNativeElement(2))
+    assert.Equal(False, bs1.GetNativeItem(0))
+    assert.Equal(False, bs1.GetNativeItem(1))
+    assert.Equal(True, bs1.GetNativeItem(2))
 
     End Sub
     Public Sub Test_005_Serie_NewSerie_NoMask()
@@ -110,13 +110,13 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(100.0, ds1.GetNativeElement(0))
-    assert.Equal(150.0, ds1.GetNativeElement(1))
-    assert.Equal(300.0, ds1.GetNativeElement(2))
+    assert.Equal(100.0, ds1.GetNativeItem(0))
+    assert.Equal(150.0, ds1.GetNativeItem(1))
+    assert.Equal(300.0, ds1.GetNativeItem(2))
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(200.0, ds0.GetNativeElement(1))
-    assert.Equal(300.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(200.0, ds0.GetNativeItem(1))
+    assert.Equal(300.0, ds0.GetNativeItem(2))
 
 
     End Sub
@@ -140,9 +140,9 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     ts.TransformInPlace()
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(150.0, ds0.GetNativeElement(1))
-    assert.Equal(300.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(150.0, ds0.GetNativeItem(1))
+    assert.Equal(300.0, ds0.GetNativeItem(2))
 
 
     End Sub
@@ -165,20 +165,20 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     Var ds1 As clDoubleDataSerie = ts.Transform()
 
-    assert.Equal(100.0, ds1.GetNativeElement(0))
-    assert.Equal(150.0, ds1.GetNativeElement(1))
-    assert.Equal(300.0, ds1.GetNativeElement(2))
+    assert.Equal(100.0, ds1.GetNativeItem(0))
+    assert.Equal(150.0, ds1.GetNativeItem(1))
+    assert.Equal(300.0, ds1.GetNativeItem(2))
 
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(200.0, ds0.GetNativeElement(1))
-    assert.Equal(300.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(200.0, ds0.GetNativeItem(1))
+    assert.Equal(300.0, ds0.GetNativeItem(2))
 
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(False, bs1.GetNativeElement(0))
-    assert.Equal(True, bs1.GetNativeElement(1))
-    assert.Equal(False, bs1.GetNativeElement(2))
+    assert.Equal(False, bs1.GetNativeItem(0))
+    assert.Equal(True, bs1.GetNativeItem(1))
+    assert.Equal(False, bs1.GetNativeItem(2))
 
 
     End Sub
@@ -200,15 +200,15 @@ Public Class clHighBoundDoubleTransformationTests Inherits TestCase
 
     ts.TransformInPlace()
 
-    assert.Equal(100.0, ds0.GetNativeElement(0))
-    assert.Equal(150.0, ds0.GetNativeElement(1))
-    assert.Equal(300.0, ds0.GetNativeElement(2))
+    assert.Equal(100.0, ds0.GetNativeItem(0))
+    assert.Equal(150.0, ds0.GetNativeItem(1))
+    assert.Equal(300.0, ds0.GetNativeItem(2))
 
 
     Var bs1 As clBooleanDataSerie = ts.ChangeMask()
-    assert.Equal(False, bs1.GetNativeElement(0))
-    assert.Equal(True, bs1.GetNativeElement(1))
-    assert.Equal(False, bs1.GetNativeElement(2))
+    assert.Equal(False, bs1.GetNativeItem(0))
+    assert.Equal(True, bs1.GetNativeItem(1))
+    assert.Equal(False, bs1.GetNativeItem(2))
 
     End Sub
 End Class

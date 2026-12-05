@@ -56,7 +56,7 @@ Public Class clAbstractIntegerTransformation
 
     Return
     End Sub
-    ## Return the boolean data serie holding the flag marking updated elements
+    ## Return the boolean data serie holding the flag marking updated GetNativeItems
     Public Function ChangeMask() As clBooleanDataSerie
 
     Return Self.changeDataSerie
@@ -66,7 +66,7 @@ Public Class clAbstractIntegerTransformation
 
     For index As Integer = 0 To sourceDataSerie.LastIndex()
 
-      Var initialValue As Integer = sourceDataSerie.GetNativeElement(index)
+      Var initialValue As Integer = sourceDataSerie.GetNativeItem(index)
 
       Var newValue As Integer = Self.TransformElement(index, initialValue)
 

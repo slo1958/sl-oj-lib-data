@@ -72,7 +72,7 @@ Public Abstract Class clAbstractDataSerie
     Return Self.FieldDefinition
 
     End Function
-    Public Abstract Function GetElement(prmElementIndex As integer) As object
+    Public Abstract Function GetItem(prmElementIndex As integer) As object
     Public Abstract Sub SetElement(prmElementIndex As integer, prmValue As object)
     Public Function Name() As string
 
