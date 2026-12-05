@@ -1,4 +1,4 @@
-Public Class clBooleanDataSerie Inherits clAbstractDataSerie
+Public Class clBooleanAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
     Public Constructor(prmSerieName As string)
 

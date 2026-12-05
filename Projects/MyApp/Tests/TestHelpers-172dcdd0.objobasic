@@ -82,4 +82,42 @@ Module TestHelpers
 
 
     End Sub
+    Public Sub CheckSerie(Expected As clAbstractDataSerie, Actual As clAbstractDataSerie, message As string)
+
+    Var exp_rows As Integer = expected.Count()
+    Var act_rows As Integer = Actual.Count()
+    assert.Equal(exp_rows, act_rows, "Row count " + message)
+
+    Var exp_name As String = Expected.Name()
+    Var act_name As String = Actual.Name()
+    assert.Equal(exp_name, act_name, "Name " + message)
+
+    Var exp_type As String = Expected.GetDataType()
+    Var act_type As String = Actual.GetDataType()
+    assert.Equal(exp_type, act_type, "Type " + message)
+
+    If exp_rows = 0 Then Return
+
+    For rowIndex As Integer = 0 To exp_rows - 1
+      Var exp As Object = expected.GetElement(rowIndex)
+      Var act As Object = Actual.GetElement(rowIndex)
+      Var msg As String = "Value [" + rowIndex.ToString() + "]" + message
+
+      If (exp IsA Number And act IsA Number) Then
+        assert.AlmostEqual(number(exp) _
+          , number(act) _
+          , 0.000001 _
+          , msg)
+      Else
+        assert.Equal(exp _
+          , act _
+          , msg)
+
+      End If
+
+    Next
+
+    Return
+
+    End Sub
 End Module

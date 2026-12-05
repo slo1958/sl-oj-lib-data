@@ -6,16 +6,12 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
     Self.SetupFieldDefinition(0)
 
-    Self.FieldDefinition.SetDataType(clDataField.cstTypeBoolean)
-
     Self.ClearDataStore()
-
 
     Return
 
     End Constructor
     Public Sub SetDefaultValue(prmDefaultValue As integer)
-
 
     Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
 
@@ -45,7 +41,6 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
     Protected Sub SetupFieldDefinition(prmDefaultValue As object)
 
     Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
-
     Self.FieldDefinition.SetDataType(clDataField.cstTypeInteger)
 
     Return
@@ -130,7 +125,8 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem( (s1.GetNativeElement(i)) *  (s2.GetNativeElement(i)))
+        results.AppendItem((s1.GetNativeElement(i)) * (s2.GetNativeElement(i)))
+
       Else
         results.AppendDefaultItem()
 
@@ -144,7 +140,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Shared Function operator_divide(s1 As clIntegerDataSerie, s2 As double) As clIntegerDataSerie
+    Public Shared Function operator_divide(s1 As clIntegerDataSerie, s2 As integer) As clIntegerDataSerie
 
     Var results As New clIntegerDataSerie(s1.Name() + "/" + s2.ToString())
 
@@ -166,7 +162,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Shared Function operator_multiply(s1 As clIntegerDataSerie, s2 As double) As clIntegerDataSerie
+    Public Shared Function operator_multiply(s1 As clIntegerDataSerie, s2 As integer) As clIntegerDataSerie
 
     Var results As New clIntegerDataSerie(s1.Name() + "*" + s2.ToString())
 
@@ -197,9 +193,12 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem( (s1.GetNativeElement(i)) +  (s2.GetNativeElement(i)))
+        results.AppendItem((s1.GetNativeElement(i)) + (s2.GetNativeElement(i)))
+      ElseIf i <= limit1 Then
+        results.AppendItem(s1.GetNativeElement(i))
       Else
-        results.AppendDefaultItem()
+        results.AppendItem(s2.GetNativeElement(i))
+        #results.AppendDefaultItem()
 
       End If
 
@@ -220,9 +219,12 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem( (s1.GetNativeElement(i)) +  (s2.GetNativeElement(i)))
+        results.AppendItem((s1.GetNativeElement(i)) + (s2.GetNativeElement(i)))
+      ElseIf i <= limit1 Then
+        results.AppendItem(s1.GetNativeElement(i))
       Else
-        results.AppendDefaultItem()
+        results.AppendItem(s2.GetNativeElement(i))
+        #results.AppendDefaultItem()
 
       End If
 
@@ -234,7 +236,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Shared Function operator_add(s1 As clIntegerDataSerie, s2 As double) As clIntegerDataSerie
+    Public Shared Function operator_add(s1 As clIntegerDataSerie, s2 As integer) As clIntegerDataSerie
 
     Var results As New clIntegerDataSerie(s1.Name() + "+" + s2.ToString())
 
@@ -265,9 +267,12 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
+        results.AppendItem((s1.GetNativeElement(i)) - (s2.GetNativeElement(i)))
+      ElseIf i <= limit1 Then
+        results.AppendItem(s1.GetNativeElement(i))
       Else
-        results.AppendDefaultItem()
+        results.AppendItem(-s2.GetNativeElement(i))
+        #results.AppendDefaultItem()
 
       End If
 
@@ -288,9 +293,12 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem( (s1.GetNativeElement(i)) -  (s2.GetNativeElement(i)))
+        results.AppendItem((s1.GetNativeElement(i)) - (s2.GetNativeElement(i)))
+      ElseIf i <= limit1 Then
+        results.AppendItem(s1.GetNativeElement(i))
       Else
-        results.AppendDefaultItem()
+        results.AppendItem(-s2.GetNativeElement(i))
+        #results.AppendDefaultItem()
 
       End If
 
@@ -302,7 +310,7 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Shared Function operator_subtract(s1 As clIntegerDataSerie, s2 As double) As clIntegerDataSerie
+    Public Shared Function operator_subtract(s1 As clIntegerDataSerie, s2 As integer) As clIntegerDataSerie
 
     Var results As New clIntegerDataSerie(s1.Name() + "-" + s2.ToString())
 
@@ -330,22 +338,56 @@ Public Class clIntegerDataSerie Inherits clAbstractDataSerie
 
     Var v() As Integer
     For i As Integer = 0 To Self.DataStore.Count - 1
-      v.Append(Integer(Self.DataStore[i]))
+      v.Append(Self.DataStore[i])
+
     Next
 
     Return v
 
     End Function
-    Public Override Sub SetElement(prmElementIndex As integer, prmValue As object)
+    Public Function GetNativeElement(prmElementIndex As integer) As Integer
 
-    Super.SetElement(prmElementIndex, integer(prmValue))
+    Return Self.DataStore[prmElementIndex]
 
+    End Function
+    Public Property DataStore() As integer
+    Public Sub AppendItem(prmValue As object)
+    Self.DataStore.Append(integer(prmValue))
+
+    Return
+
+    End Sub
+    Public Sub ClearDataStore()
+
+    Self.DataStore.Clear()
+
+    Return
 
 
     End Sub
-    Public Function GetNativeElement(prmElementIndex As integer) As Integer
+    Public Function Count() As integer
 
-    Return Integer(Self.DataStore[prmElementIndex])
+    Return Self.DataStore.Count
+
+
+    End Function
+    Public Function GetElement(prmElementIndex As integer) As object
+
+    Return Self.DataStore[prmElementIndex]
+
+
+    End Function
+    Public Sub SetElement(prmElementIndex As integer, prmValue As object)
+    Self.DataStore[prmElementIndex] = Integer(prmValue)
+
+    Return
+
+
+    End Sub
+    Public Function LastIndex() As integer
+
+    If Self.DataStore.Count = 0 Then Return -1
+    Return Self.DataStore.LastIndex
 
     End Function
 End Class

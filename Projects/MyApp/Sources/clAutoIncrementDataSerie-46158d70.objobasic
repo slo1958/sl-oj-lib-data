@@ -89,4 +89,9 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
     Return Self.Count()
 
     End Function
+    Public Sub SetElement(prmElementIndex As integer, prmValue As object)
+    Pragma unused prmElementIndex, prmValue
+
+    Return
+    End Sub
 End Class

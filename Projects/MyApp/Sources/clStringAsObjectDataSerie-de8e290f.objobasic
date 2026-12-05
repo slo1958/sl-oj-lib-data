@@ -1,4 +1,4 @@
-Public Class clStringDataSerie Inherits clAbstractDataSerie
+Public Class clStringAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
     Public Constructor(prmSerieName As string)
 
@@ -43,7 +43,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
     Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
 
-    Self.FieldDefinition.SetDataType(clDataField.cstTypeNumber)
+    Self.FieldDefinition.SetDataType(clDataField.cstTypeString)
 
     Return
 

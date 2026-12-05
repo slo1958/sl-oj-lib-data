@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clStringDataSerie",
+  "Id": "7968be69-c0cb-4090-b117-b5afd0687afd",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "lib-data-core/data-series/Implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clStringDataSerie-7968be69.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -1,0 +1,108 @@
+Public Class clBooleanDataSerie Inherits clAbstractDataSerie
+
+    Public Constructor(prmSerieName As string)
+
+    Super.Constructor(prmSerieName)
+
+    Self.SetupFieldDefinition(True)
+
+    Self.ClearDataStore()
+
+    Return
+
+    End Constructor
+    Public Sub SetDefaultValue(prmDefaultValue As Boolean)
+
+    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+
+    Return
+
+    End Sub
+    Public Constructor(prmSourceDataSerie As clBooleanDataSerie)
+
+    Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
+
+    Self.SetupFieldDefinition(prmSourceDataSerie.FieldDefinition.DefaultValue())
+
+    Self.ClearDataStore()
+
+    Var items() As Boolean
+
+    items = prmSourceDataSerie.Elements()
+
+    For Each item As Boolean In items
+      Self.AppendItem(item)
+
+    Next
+
+    Return
+
+    End Constructor
+    Protected Sub SetupFieldDefinition(prmDefaultValue As object)
+
+    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+    Self.FieldDefinition.SetDataType(clDataField.cstTypeBoolean)
+
+    Return
+
+    End Sub
+
+
+
+    Public Function Elements() As boolean()
+
+    Var v() As boolean
+    For i As Integer = 0 To Self.DataStore.Count - 1
+      v.Append(Self.DataStore[i])
+
+    Next
+
+    Return v
+
+    End Function
+    Public Function GetNativeElement(prmElementIndex As integer) As boolean
+
+    Return Self.DataStore[prmElementIndex]
+
+    End Function
+    Public Property DataStore() As Boolean
+    Public Sub AppendItem(prmValue As object)
+    Self.DataStore.Append(Boolean(prmValue))
+
+    Return
+
+    End Sub
+    Public Sub ClearDataStore()
+
+    Self.DataStore.Clear()
+
+    Return
+
+
+    End Sub
+    Public Function Count() As integer
+
+    Return Self.DataStore.Count
+
+
+    End Function
+    Public Function GetElement(prmElementIndex As integer) As object
+
+    Return Self.DataStore[prmElementIndex]
+
+
+    End Function
+    Public Sub SetElement(prmElementIndex As integer, prmValue As object)
+    Self.DataStore[prmElementIndex] = Boolean(prmValue)
+
+    Return
+
+
+    End Sub
+    Public Function LastIndex() As integer
+
+    If Self.DataStore.Count = 0 Then Return -1
+    Return Self.DataStore.LastIndex
+
+    End Function
+End Class

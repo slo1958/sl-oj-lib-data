@@ -1,7 +1,7 @@
 {
   "Version": 8,
-  "Name": "clStringDataSerie",
-  "Id": "de8e290f-c30b-41c0-8e0a-fbfd1d2e5c96",
+  "Name": "clBooleanAsObjectDataSerie",
+  "Id": "699b7123-0fb5-4427-aae0-9d2bb6b3e922",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clStringDataSerie-de8e290f.objobasic",
+  "CodeFile": "clBooleanAsObjectDataSerie-699b7123.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

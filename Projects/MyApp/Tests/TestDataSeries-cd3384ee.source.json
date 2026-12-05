@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "TestDataSeries",
+  "Id": "cd3384ee-8b10-4fbd-a743-0d5fd85192c6",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "TestDataSeries-cd3384ee.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

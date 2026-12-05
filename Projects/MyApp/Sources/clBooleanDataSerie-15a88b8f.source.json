@@ -1,7 +1,7 @@
 {
   "Version": 8,
   "Name": "clBooleanDataSerie",
-  "Id": "699b7123-0fb5-4427-aae0-9d2bb6b3e922",
+  "Id": "15a88b8f-4a90-4852-830d-4b8e2d37832a",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clBooleanDataSerie-699b7123.objobasic",
+  "CodeFile": "clBooleanDataSerie-15a88b8f.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

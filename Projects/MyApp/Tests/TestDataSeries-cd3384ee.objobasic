@@ -1,0 +1,147 @@
+Public Class TestDataSeries Inherits TestCase
+      Sub TestExample()
+    Assert.True(True)
+      End Sub
+    Sub TestExample1()
+    # Var act1 As New clStringDataSerie("v1")
+    # Var act2 As clStringDataSerie
+
+    # act1.AppendItem("Belgium")
+    # act1.AppendItem("France")
+    # act1.AppendItem("Italy")
+
+
+    # act2 = act1 + " in Europe"
+
+
+    End Sub
+    Public Sub Test_clIntegerDataSerie_plus_Constant()
+    Var act1 As New clIntegerDataSerie("v1")
+    Var act2 As clIntegerDataSerie
+    Var exp As New clIntegerDataSerie("v1+5")
+
+    act1.AppendItem(10)
+    act1.AppendItem(20)
+    act1.AppendItem(30)
+
+    exp.AppendItem(15)
+    exp.AppendItem(25)
+    exp.AppendItem(35)
+
+    act2 = act1 + 5
+
+    TestHelpers.CheckSerie(exp, act2, "clIntegerDataSerie + constant")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clIntegerDataSerie_plus_clIntegerDataSerie()
+    Var act0 As New clIntegerDataSerie("v0")
+    Var act1 As New clIntegerDataSerie("v1")
+
+    Var act2 As clIntegerDataSerie
+    Var exp As New clIntegerDataSerie("v1+v0")
+
+    act0.AppendItem(7)
+    act0.AppendItem(5)
+    act0.AppendItem(3)
+
+    act1.AppendItem(10)
+    act1.AppendItem(20)
+    act1.AppendItem(30)
+    act1.AppendItem(40)
+
+    exp.AppendItem(17)
+    exp.AppendItem(25)
+    exp.AppendItem(33)
+    exp.AppendItem(40)
+
+    act2 = act1 + act0
+
+    TestHelpers.CheckSerie(exp, act2, "clIntegerDataSerie + clIntegerDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_plus_Constant()
+    Var act1 As New clDoubleDataSerie("v1")
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v1+5,1")
+
+    act1.AppendItem(10.1)
+    act1.AppendItem(20.2)
+    act1.AppendItem(30.3)
+
+    exp.AppendItem(15.2)
+    exp.AppendItem(25.3)
+    exp.AppendItem(35.4)
+
+    act2 = act1 + 5.1
+
+    TestHelpers.CheckSerie(exp, act2, "clDoubleDataSerie + constant")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_plus_clDoubleDataSerie()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v1+v0")
+
+    act0.AppendItem(7.1)
+    act0.AppendItem(5.2)
+    act0.AppendItem(3.3)
+
+    act1.AppendItem(10.3)
+    act1.AppendItem(20.4)
+    act1.AppendItem(30.5)
+    act1.AppendItem(40.9)
+
+    exp.AppendItem(17.4)
+    exp.AppendItem(25.6)
+    exp.AppendItem(33.8)
+    exp.AppendItem(40.9)
+
+    act2 = act1 + act0
+
+    TestHelpers.CheckSerie(exp, act2, "clIntegerDataSerie + clIntegerDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clIntegerDataSerie_plus_clDoubleDataSerie()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clIntegerDataSerie("v1")
+
+    Var act2 As clIntegerDataSerie
+    Var exp As New clIntegerDataSerie("v1+v0")
+
+    act0.AppendItem(7)
+    act0.AppendItem(5)
+    act0.AppendItem(3)
+
+    act1.AppendItem(10)
+    act1.AppendItem(20)
+    act1.AppendItem(30)
+    act1.AppendItem(40)
+
+    exp.AppendItem(17)
+    exp.AppendItem(25)
+    exp.AppendItem(33)
+    exp.AppendItem(40)
+
+    act2 = act1 + act0
+
+    TestHelpers.CheckSerie(exp, act2, "clIntegerDataSerie + clDoubleDataSerie")
+
+    Return
+
+
+    End Sub
+End Class
