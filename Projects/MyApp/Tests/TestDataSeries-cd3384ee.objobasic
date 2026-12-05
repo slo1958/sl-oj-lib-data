@@ -2,17 +2,32 @@ Public Class TestDataSeries Inherits TestCase
       Sub TestExample()
     Assert.True(True)
       End Sub
-    Sub TestExample1()
-    # Var act1 As New clStringDataSerie("v1")
-    # Var act2 As clStringDataSerie
+    Public Sub Test_CompressedString2()
+    Var tmp As New clStringCompressedDataSerie("S1")
 
-    # act1.AppendItem("Belgium")
-    # act1.AppendItem("France")
-    # act1.AppendItem("Italy")
+    Var st() As String
 
+    tmp.AppendItem("Alpha")
+    tmp.AppendItem("Beta")
+    tmp.AppendItem("Gamma")
+    tmp.AppendItem("Alpha")
 
-    # act2 = act1 + " in Europe"
+    assert.equal(4, tmp.Count(), "Nbr elements")
 
+    st = tmp.GetNativeItems()
+
+    Var act As New clStringDataSerie("S2")
+    act.AppendNativeItems(st)
+
+    act.SetElement(2, "Zeta")
+
+    Var exp As New clStringDataSerie("S2")
+    exp.AppendItem("Alpha")
+    exp.AppendItem("Beta")
+    exp.AppendItem("Zeta")
+    exp.AppendItem("Alpha")
+
+    TestHelpers.CheckSerie(exp, act, "Compressed string")
 
     End Sub
     Public Sub Test_clIntegerDataSerie_plus_Constant()
@@ -142,6 +157,60 @@ Public Class TestDataSeries Inherits TestCase
 
     Return
 
+
+    End Sub
+    Public Sub Test_CompressedString1()
+    Var tmp As New clStringCompressedDataSerie("S1")
+
+    Var st() As String
+
+    tmp.AppendItem("Alpha")
+    tmp.AppendItem("Beta")
+    tmp.AppendItem("Gamma")
+    tmp.AppendItem("Alpha")
+
+    assert.equal(4, tmp.Count(), "Nbr elements")
+
+    st = tmp.GetNativeItems()
+
+    Var act As New clStringDataSerie("S2")
+    act.AppendNativeItems(st)
+
+    Var exp As New clStringDataSerie("S2")
+    exp.AppendItem("Alpha")
+    exp.AppendItem("Beta")
+    exp.AppendItem("Gamma")
+    exp.AppendItem("Alpha")
+
+    TestHelpers.CheckSerie(exp, act, "Compressed string")
+
+    End Sub
+    Public Sub Test_CompressedString3()
+    Var tmp As New clStringCompressedDataSerie("S1")
+
+    Var st() As String
+
+    tmp.AppendItem("Alpha")
+    tmp.AppendItem("Beta")
+    tmp.AppendItem("Gamma")
+    tmp.AppendItem("Alpha")
+
+    assert.equal(4, tmp.Count(), "Nbr elements")
+
+    st = tmp.GetNativeItems()
+
+    Var act As New clStringDataSerie("S2")
+    act.AppendNativeItems(st)
+
+    act.SetElement(2, "Beta")
+
+    Var exp As New clStringDataSerie("S2")
+    exp.AppendItem("Alpha")
+    exp.AppendItem("Beta")
+    exp.AppendItem("Beta")
+    exp.AppendItem("Alpha")
+
+    TestHelpers.CheckSerie(exp, act, "Compressed string")
 
     End Sub
 End Class

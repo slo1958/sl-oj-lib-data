@@ -1,0 +1,182 @@
+Public Class clStringCompressedDataSerie Inherits clAbstractDataSerie
+
+    Public Constructor(prmSerieName As string)
+
+    Super.Constructor(prmSerieName)
+
+    Self.SetupFieldDefinition("")
+
+    Self.ClearDataStore()
+
+    Return
+
+    End Constructor
+    Public Sub SetDefaultValue(prmDefaultValue As string)
+
+    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+
+    Return
+
+    End Sub
+    Public Constructor(prmSourceDataSerie As clStringDataSerie)
+
+    Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
+
+    Self.SetupFieldDefinition(prmSourceDataSerie.FieldDefinition.DefaultValue())
+
+    Self.ClearDataStore()
+
+    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
+
+    Return
+
+    End Constructor
+    Protected Sub SetupFieldDefinition(prmDefaultValue As object)
+
+    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+    Self.FieldDefinition.SetDataType(clDataField.cstTypeString)
+
+    Return
+
+    End Sub
+
+    Public Shared Function operator_add(s1 As clStringDataSerie, s2 As clStringDataSerie) As clStringDataSerie
+
+    Var results As New clStringDataSerie(s1.Name() + "+" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem( (s1.GetNativeItem(i)) +  (s2.GetNativeItem(i)))
+      Else
+        results.AppendDefaultItem()
+
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_add(s1 As clStringDataSerie, s2 As string) As clStringDataSerie
+
+    Var results As New clStringDataSerie(s1.Name() + "+" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      results.AppendItem((s1.GetNativeItem(i)) + s2)
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+
+
+    Public Function GetNativeItems() As string()
+
+    Var v() As String
+
+    For i As Integer = 0 To Self.StringIndexStore.Count - 1
+      v.Append(Self.ValueList[Self.StringIndexStore[i]])
+
+    Next
+
+    Return v
+
+    End Function
+    Public Function GetNativeItem(prmElementIndex As integer) As string
+
+    Return Self.ValueList[Self.StringIndexStore[prmElementIndex]]
+    End Function
+    Public Property StringIndexStore() As integer
+    Public Sub AppendItem(prmValue As object)
+
+    Var x As Integer = Internal_GetValueIndex(String(prmValue), True)
+
+    Self.StringIndexStore.Append(x)
+
+    Return
+
+
+    End Sub
+    Public Sub ClearDataStore()
+
+    Self.ValueDict = New Dictionary
+
+    Self.StringIndexStore.Clear()
+
+    Self.ValueList.Clear()
+
+    Return
+
+
+    End Sub
+    Public Function Count() As integer
+
+    Return Self.StringIndexStore.Count
+
+
+    End Function
+    Public Function GetItem(prmElementIndex As integer) As object
+
+    Return Self.ValueList[Self.StringIndexStore[prmElementIndex]]
+
+    End Function
+    Public Sub SetElement(prmElementIndex As integer, prmValue As object)
+
+    Var x As Integer = Internal_GetValueIndex(String(prmValue), True)
+
+    Self.StringIndexStore[prmElementIndex] = x
+
+    Return
+
+
+    End Sub
+    Public Function LastIndex() As integer
+
+    If Self.StringIndexStore.Count = 0 Then Return -1
+    Return Self.StringIndexStore.LastIndex
+
+    End Function
+    Public Property ValueList() As String
+    Public Property ValueDict As Dictionary
+    Public Sub AppendNativeItems(items() As string)
+
+    For Each item As String In items
+      Self.AppendItem(item)
+
+    Next
+
+    End Sub
+    Private Function Internal_GetValueIndex(prmValue As string, prmAllowCreation As Boolean) As integer
+
+    Var s As String = prmValue
+    Var x As Integer
+
+    If Self.ValueDict.HasKey(s) Then
+      Return Self.ValueDict.Value(s)
+
+    ElseIf prmAllowCreation Then
+      ValueList.Append(s)
+      x = ValueList.LastIndex
+      Self.ValueDict.Value(s) = x
+
+      Return x
+
+    Else
+      Return -1
+
+    End If
+
+    End Function
+End Class
