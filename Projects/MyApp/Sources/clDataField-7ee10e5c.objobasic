@@ -123,4 +123,5 @@ Public Class clDataField
     Public Sub Rename(prmNewName As string)
     self.mName = prmNewName
     End Sub
+  Public Const cstTypeDate As String = "Date"
 End Class
