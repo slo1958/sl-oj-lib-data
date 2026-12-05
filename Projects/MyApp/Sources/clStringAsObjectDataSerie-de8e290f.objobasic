@@ -1,4 +1,4 @@
-Public Class clStringAsObjectDataSerie Inherits clDefaultStoreDataSerie
+Public Class clStringAsObjectDataSerie Inherits clObjectDataSerie
 
     Public Constructor(prmSerieName As string)
 

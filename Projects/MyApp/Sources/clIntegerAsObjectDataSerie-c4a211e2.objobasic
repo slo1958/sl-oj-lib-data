@@ -1,4 +1,4 @@
-Public Class clIntegerAsObjectDataSerie Inherits clDefaultStoreDataSerie
+Public Class clIntegerAsObjectDataSerie Inherits clObjectDataSerie
 
     Public Constructor(prmSerieName As string)
 
@@ -61,7 +61,7 @@ Public Class clIntegerAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(mdHelpers.NiceDivide( (s1.GetNativeItem(i)),  (s2.GetNativeItem(i))))
+        results.AppendItem(mdHelpers.SafeDivide( (s1.GetNativeItem(i)),  (s2.GetNativeItem(i))))
       Else
         results.AppendDefaultItem()
 
@@ -84,7 +84,7 @@ Public Class clIntegerAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem(mdHelpers.NiceDivide( (s1.GetNativeItem(i)),  (s2.GetNativeItem(i))))
+        results.AppendItem(mdHelpers.SafeDivide( (s1.GetNativeItem(i)),  (s2.GetNativeItem(i))))
       Else
         results.AppendDefaultItem()
 
@@ -152,7 +152,7 @@ Public Class clIntegerAsObjectDataSerie Inherits clDefaultStoreDataSerie
 
     For i As Integer = 0 To limit1
       If i <= limit1 Then
-        results.AppendItem(mdHelpers.NiceDivide( (s1.GetNativeItem(i)), s2))
+        results.AppendItem(mdHelpers.SafeDivide( (s1.GetNativeItem(i)), s2))
       Else
         results.AppendDefaultItem()
 

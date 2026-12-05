@@ -23,13 +23,13 @@ Public Module mdHelpers
 
   Return v2
   End Function
-  Public Function NiceDivide(v1 As double, v2 As double) As double
+  ## Safe division of double
+  Public Function SafeDivide(v1 As double, v2 As double) As double
   If v2.Abs() > 0.000000001 Then
     Return v1 / v2
 
   Else
     Return 0
-
 
   End If
 
@@ -38,5 +38,63 @@ Public Module mdHelpers
   If v1 <= v2 Then Return v1
 
   Return v2
+  End Function
+  ## Returns the list of unique integers appearing in s1 or s2
+  Public Function IntUnion(s1() As integer, s2() As integer) As integer()
+
+  Var results() As Integer
+
+  For Each v As Integer In s1
+    results.Append(v)
+
+  Next
+
+  For Each v As Integer In s2
+    If results.IndexOf(v) < 0 Then results.Append(v)
+
+  Next
+
+  Return results
+
+
+
+
+  End Function
+  ## Returns the list of unique integers appearing in s1 and s2
+  Public Function IntIntersect(s1() As integer, s2() As integer) As integer()
+
+  Var results() As Integer
+
+  For Each v As Integer In s1
+    If s2.IndexOf(v) >= 0 Then results.Append(v)
+
+  Next
+
+  Return results
+
+
+
+
+  End Function
+  ## Returns the list of unique integers appearing in s1 or s2 but not both
+  Public Function IntDistinct(s1() As integer, s2() As integer) As integer()
+
+  Var results() As Integer
+
+  For Each v As Integer In s1
+    If s2.IndexOf(v) < 0 Then results.Append(v)
+
+  Next
+
+  For Each v As Integer In s2
+    If s1.IndexOf(v) < 0 Then results.Append(v)
+
+  Next
+
+  Return results
+
+
+
+
   End Function
 End Module

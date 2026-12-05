@@ -1,4 +1,4 @@
-Public Abstract Class clDefaultStoreDataSerie Inherits clAbstractDataSerie
+Public Abstract Class clObjectDataSerie Inherits clAbstractDataSerie
 
     Public Constructor(prmSerieName As string)
 

@@ -71,7 +71,6 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   #
   Var results As New clDataTable(BuildFullTableName(cstTablenamePrefixGetGroupBy , s.Name))
 
-
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
     results.AppendDataSerie(cntSerie)
@@ -243,7 +242,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   Return tempIndex
 
   End Function
-  Public Sub AddKeyFields(prmTable As clDataTable, prmKeyFields() As string)
+  Private Sub AddKeyFields(prmTable As clDataTable, prmKeyFields() As string)
 
   #
   # Add data series matching key fields
@@ -256,7 +255,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   Return
 
   End Sub
-  Public Function AddCounterField(prmTable As clDataTable) As string
+  Private Function AddCounterField(prmTable As clDataTable) As string
   # Add a field to hold the row counter
   #
   Var cntFieldName As String = prmTable.GetUniqueFieldName(cstRowCountFieldName)
@@ -278,7 +277,6 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
     For colindex As Integer = 0 To s.CountDataSeries() - 1
       res.Append(s.GetDataSerie(colindex).Name() + "=" + s.GetDataSerie(colindex).GetItem(rowindex).ToString())
 
-
     Next
     print(res.Join("   "))
 
@@ -288,7 +286,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   End Sub
 Public Const cstTablenamePrefixGetDistinct As String = "Distincts from %0"
 Public Const cstTablenamePrefixGetGroupBy As string = "Groupby using %0"
-  Protected Function BuildFullTableName(prmTemplate As string, prmSourceName As string) As string
+  Private Function BuildFullTableName(prmTemplate As string, prmSourceName As string) As string
 
   Return prmTemplate.Replace("%0", prmSourceName)
 

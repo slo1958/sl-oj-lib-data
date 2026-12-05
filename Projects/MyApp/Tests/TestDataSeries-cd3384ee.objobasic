@@ -213,4 +213,294 @@ Public Class TestDataSeries Inherits TestCase
     TestHelpers.CheckSerie(exp, act, "Compressed string")
 
     End Sub
+    Public Sub Test_clInteger_Equals_clInteger()
+    Var act0 As New clIntegerDataSerie("v0")
+    Var act1 As New clIntegerDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1=v0")
+
+    act0.AppendItem(11)
+    act0.AppendItem(20)
+    act0.AppendItem(32)
+    act0.AppendItem(40)
+
+
+    act1.AppendItem(10)
+    act1.AppendItem(20)
+    act1.AppendItem(30)
+    act1.AppendItem(40)
+
+    act2 = act1.IsEqualTo(act0)
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+
+
+    TestHelpers.CheckSerie(exp, act2, "clIntegerDataSerie = clIntegerDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clInteger_Equals_integer()
+
+    Var act1 As New clIntegerDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1=20")
+
+
+
+    act1.AppendItem(10)
+    act1.AppendItem(20)
+    act1.AppendItem(30)
+    act1.AppendItem(20)
+
+    act2 = act1.IsEqualTo(20)
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+
+
+    TestHelpers.CheckSerie(exp, act2, "clIntegerDataSerie = integer")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clString_Equals_clString()
+    Var act0 As New clStringDataSerie("v0")
+    Var act1 As New clStringDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1=v0")
+
+    act0.AppendItem("Belgium")
+    act0.AppendItem("France")
+    act0.AppendItem("France")
+    act0.AppendItem("Italy")
+
+
+    act1.AppendItem("Belgique")
+    act1.AppendItem("France")
+    act1.AppendItem("Frankrijk")
+    act1.AppendItem("Italy")
+
+    act2 = act1.IsEqualTo(act0)
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+
+
+    TestHelpers.CheckSerie(exp, act2, "clStringDataSerie = clStringDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clString_Equals_String()
+
+    Var act1 As New clStringDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1='Belgium'")
+
+    act1.AppendItem("France")
+    act1.AppendItem("Belgium")
+    act1.AppendItem("Italy")
+    act1.AppendItem("Belgium")
+
+    act2 = act1.IsEqualTo("Belgium")
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+
+    TestHelpers.CheckSerie(exp, act2, "clStringDataSerie = string")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clCompString_Equals_clCompString()
+    Var act0 As New clStringCompressedDataSerie("v0")
+    Var act1 As New clStringCompressedDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1=v0")
+
+    act0.AppendItem("Belgium")
+    act0.AppendItem("France")
+    act0.AppendItem("France")
+    act0.AppendItem("Italy")
+
+
+    act1.AppendItem("Belgique")
+    act1.AppendItem("France")
+    act1.AppendItem("Frankrijk")
+    act1.AppendItem("Italy")
+
+    act2 = act1.IsEqualTo(act0)
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+
+
+    TestHelpers.CheckSerie(exp, act2, "clStringDataSerie = clStringDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clCompString_Equals_String()
+
+    Var act1 As New clStringCompressedDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1='Belgium'")
+
+    act1.AppendItem("France")
+    act1.AppendItem("Belgium")
+    act1.AppendItem("Italy")
+    act1.AppendItem("Belgium")
+
+    act2 = act1.IsEqualTo("Belgium")
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+
+    TestHelpers.CheckSerie(exp, act2, "clStringDataSerie = string")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_And()
+    Var act0 As New clBooleanDataSerie("v0")
+    Var act1 As New clBooleanDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1 and v0")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+
+    act2 = act1.BooleanAnd(act0)
+
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(false)
+
+
+    TestHelpers.CheckSerie(exp, act2, "clBooleanDataSerie and clBooleanDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_Or()
+    Var act0 As New clBooleanDataSerie("v0")
+    Var act1 As New clBooleanDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1 or v0")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+
+    act2 = act1.BooleanOr(act0)
+
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+
+    TestHelpers.CheckSerie(exp, act2, "clBooleanDataSerie or clBooleanDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_XOr()
+    Var act0 As New clBooleanDataSerie("v0")
+    Var act1 As New clBooleanDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1 xor v0")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+
+    act2 = act1.BooleanXOr(act0)
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+
+    TestHelpers.CheckSerie(exp, act2, "clBooleanDataSerie xor clBooleanDataSerie")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clCompString_Equals_String1()
+
+    Var act1 As New clStringCompressedDataSerie("v1")
+
+    Var act2 As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v1='Belgium'")
+
+    act1.AppendItem("France")
+    act1.AppendItem("Belgium")
+    act1.AppendItem("Italy")
+    act1.AppendItem("Belgium")
+
+    act2 = act1.IsEqualTo("Belgium")
+
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+
+    TestHelpers.CheckSerie(exp, act2, "clStringCompressedDataSerie = string")
+
+    Return
+
+
+    End Sub
 End Class

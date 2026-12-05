@@ -179,4 +179,74 @@ Public Class clStringCompressedDataSerie Inherits clAbstractDataSerie
     End If
 
     End Function
+    Public Function IsEqualTo(s2 As clStringDataSerie) As clBooleanDataSerie
+
+    Var s1 As clStringCompressedDataSerie = Self
+
+    Var results As New clBooleanDataSerie(s1.Name() + "=" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem((s1.GetNativeItem(i)) = (s2.GetNativeItem(i)))
+      Else
+        results.AppendItem(False)
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Function IsEqualTo(s2 As string) As clBooleanDataSerie
+
+    Var s1 As clStringCompressedDataSerie = Self
+
+    Var results As New clBooleanDataSerie(s1.Name() + "='" + s2 + "'")
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    Var x As Integer = Self.Internal_GetValueIndex(s2, False)
+
+    For i As Integer = 0 To limit1
+      results.AppendItem(Self.StringIndexStore[i] = x)
+
+    Next
+
+    Return results
+
+
+
+
+
+    End Function
+    Public Function IsEqualTo(s2 As clStringCompressedDataSerie) As clBooleanDataSerie
+
+    Var s1 As clStringCompressedDataSerie = Self
+
+    Var results As New clBooleanDataSerie(s1.Name() + "=" + s2.Name())
+
+    Var limit1 As Integer = s1.LastIndex()
+    Var limit2 As Integer = s2.LastIndex()
+
+    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
+      If i <= limit1 And i <= limit2 Then
+        results.AppendItem((s1.GetNativeItem(i)) = (s2.GetNativeItem(i)))
+      Else
+        results.AppendItem(False)
+      End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
 End Class

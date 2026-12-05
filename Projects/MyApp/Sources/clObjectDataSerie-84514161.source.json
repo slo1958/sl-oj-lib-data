@@ -1,6 +1,6 @@
 {
   "Version": 8,
-  "Name": "clDefaultStoreDataSerie",
+  "Name": "clObjectDataSerie",
   "Id": "84514161-40df-45ef-85ba-db31941ba02c",
   "Kind": "Class",
   "BuildScope": "Application",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clDefaultStoreDataSerie-84514161.objobasic",
+  "CodeFile": "clObjectDataSerie-84514161.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []
