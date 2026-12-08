@@ -5,7 +5,7 @@
   "Kind": "Module",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "lib-data-helpers",
+  "Folder": "sl-lib-data/lib-data-helpers",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,

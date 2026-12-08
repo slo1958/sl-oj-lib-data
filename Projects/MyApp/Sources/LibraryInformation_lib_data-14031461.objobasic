@@ -1,0 +1,7 @@
+Public Module LibraryInformation_lib_data
+
+Public Const LIBRARY_VERSION As String = "0.1"
+Public Const AUTHOR As String = "SLO1958"
+## This library manages data table as a collection of columns
+Public Const LIBRARY_INFORMATION As String = "Lib Data"
+End Module

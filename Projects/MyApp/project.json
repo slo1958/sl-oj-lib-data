@@ -117,19 +117,21 @@
     "SupportedLocales": []
   },
   "EmptyFolders": [
-    "lib-data-core",
-    "lib-data-core/data-series",
-    "lib-data-core/data-series-transformations",
-    "lib-data-core/data-series-transformations/Implementations",
-    "lib-data-core/data-series/Extensions",
-    "lib-data-core/data-series/Implementations",
-    "lib-data-core/data-series/Iterations",
-    "lib-data-core/data-structure",
-    "lib-data-core/data-table",
-    "lib-data-core/data-table/Extensions",
-    "lib-data-core/data-table/Iterations",
-    "lib-data-core/Indexes-and-grouping",
-    "lib-data-core/Misc",
-    "lib-data-helpers"
+    "sl-lib-data",
+    "sl-lib-data/lib-data-core",
+    "sl-lib-data/lib-data-core/data-series",
+    "sl-lib-data/lib-data-core/data-series-transformations",
+    "sl-lib-data/lib-data-core/data-series-transformations/Implementations",
+    "sl-lib-data/lib-data-core/data-series/Extensions",
+    "sl-lib-data/lib-data-core/data-series/Implementations",
+    "sl-lib-data/lib-data-core/data-series/Iterations",
+    "sl-lib-data/lib-data-core/data-structure",
+    "sl-lib-data/lib-data-core/data-table",
+    "sl-lib-data/lib-data-core/data-table/Extensions",
+    "sl-lib-data/lib-data-core/data-table/Iterations",
+    "sl-lib-data/lib-data-core/Indexes-and-grouping",
+    "sl-lib-data/lib-data-core/Misc",
+    "sl-lib-data/lib-data-helpers",
+    "sl-lib-data/lib-data-io"
   ]
 }

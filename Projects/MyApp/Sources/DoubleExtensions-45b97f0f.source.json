@@ -5,7 +5,7 @@
   "Kind": "Module",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "lib-data-core/data-series/Extensions",
+  "Folder": "sl-lib-data/lib-data-core/data-series/Extensions",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,

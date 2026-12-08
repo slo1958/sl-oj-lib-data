@@ -5,7 +5,7 @@
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "lib-data-core/data-series-transformations",
+  "Folder": "sl-lib-data/lib-data-core/data-series-transformations",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,

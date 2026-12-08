@@ -59,6 +59,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
 
     End Function
     Public Property DataStore() As DateTime
+    ## Expects the object to be a DateTime and resets the time part
     Public Sub AppendItem(prmValue As object)
     Self.DataStore.Append(DateTime(prmValue).Date)
 
@@ -85,6 +86,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
 
 
     End Function
+    ## Expects the object to be a DateTime and resets the time part
     Public Sub SetElement(prmElementIndex As integer, prmValue As object)
     Self.DataStore[prmElementIndex] = DateTime(prmValue).Date
 

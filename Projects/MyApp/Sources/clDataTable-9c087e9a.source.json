@@ -5,7 +5,7 @@
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "lib-data-core/data-table",
+  "Folder": "sl-lib-data/lib-data-core/data-table",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
