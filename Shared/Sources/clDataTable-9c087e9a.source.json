@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDataTable",
+  "Id": "9c087e9a-7f96-4bf8-bd5b-57a63d4f70f2",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDataTable-9c087e9a.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

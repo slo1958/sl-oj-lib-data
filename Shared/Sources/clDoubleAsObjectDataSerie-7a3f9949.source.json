@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDoubleAsObjectDataSerie",
+  "Id": "7a3f9949-8f6c-4de7-b735-b1622f3974af",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-series/implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDoubleAsObjectDataSerie-7a3f9949.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

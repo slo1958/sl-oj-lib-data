@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clLowBoundDoubleTransformation",
+  "Id": "1feff8a9-ad8e-4a8c-89a1-72daa4d7bab9",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/Transformations/Implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clLowBoundDoubleTransformation-1feff8a9.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

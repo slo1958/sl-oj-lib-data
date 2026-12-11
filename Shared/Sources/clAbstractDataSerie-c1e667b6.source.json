@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clAbstractDataSerie",
+  "Id": "c1e667b6-35db-49ec-864d-877fec60f365",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-series",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clAbstractDataSerie-c1e667b6.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

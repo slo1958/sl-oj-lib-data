@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clRangeDoubleTransformation",
+  "Id": "811cdfe7-de24-4fa9-8b79-1e2941548196",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/Transformations/Implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clRangeDoubleTransformation-811cdfe7.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

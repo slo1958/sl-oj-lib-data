@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clIndexOutputRow",
+  "Id": "1d9d6573-2cca-45e0-ab5d-6daafc2ad591",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/indexes-and-grouping",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clIndexOutputRow-1d9d6573.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

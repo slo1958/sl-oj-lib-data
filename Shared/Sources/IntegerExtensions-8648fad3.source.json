@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "IntegerExtensions",
+  "Id": "8648fad3-84ce-4cbe-9660-e9e307e005e5",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-series/Extensions",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "IntegerExtensions-8648fad3.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

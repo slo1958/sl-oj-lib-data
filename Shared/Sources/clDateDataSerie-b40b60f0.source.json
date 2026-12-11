@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDateDataSerie",
+  "Id": "b40b60f0-0cb8-4c23-bf84-adea0c164131",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-series/implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDateDataSerie-b40b60f0.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

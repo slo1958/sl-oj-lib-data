@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clIteratorByDataSeries",
+  "Id": "827f4248-8e80-40f5-b2d9-882925c47e4b",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clIteratorByDataSeries-827f4248.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

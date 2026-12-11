@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clIndexStoreLeaf",
+  "Id": "21f59eae-7dbf-452b-a955-fb4282c41148",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/indexes-and-grouping",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clIndexStoreLeaf-21f59eae.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

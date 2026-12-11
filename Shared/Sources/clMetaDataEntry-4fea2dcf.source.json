@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clMetaDataEntry",
+  "Id": "4fea2dcf-f3c1-4ce3-b1a9-eb8cc8af722d",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clMetaDataEntry-4fea2dcf.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

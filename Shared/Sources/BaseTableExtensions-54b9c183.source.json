@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "BaseTableExtensions",
+  "Id": "54b9c183-f5a7-4251-b891-c59e52581dc7",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables/Extensions",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "BaseTableExtensions-54b9c183.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

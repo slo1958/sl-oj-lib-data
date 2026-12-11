@@ -1,0 +1,22 @@
+{
+  "Version": 8,
+  "Name": "clByRowWithIndex",
+  "Id": "929f98e2-c131-4a09-99ec-c0c0f894306e",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clByRowWithIndex-929f98e2.objobasic",
+  "LayoutFile": "",
+  "Notes": [
+    {
+      "Name": "MyNote1",
+      "Content": "\nClass Countdown Implements Iterable\n    Property Start As Integer\n\n    Constructor(start As Integer)\n        Me.Start = start\n    End Constructor\n\n    Function GetIterator() As CountdownIterator\n        Return New CountdownIterator(Me.Start)\n    End Function\nEnd Class\n\n\n\nFor Each n As Integer In New Countdown(3)\n    Print(n)\nNext\n# Prints: 3, 2, 1, 0",
+      "IsPreviewMode": false
+    }
+  ],
+  "InspectorBehaviour": []
+}

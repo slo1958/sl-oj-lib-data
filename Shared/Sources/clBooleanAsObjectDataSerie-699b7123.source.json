@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clBooleanAsObjectDataSerie",
+  "Id": "699b7123-0fb5-4427-aae0-9d2bb6b3e922",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-series/implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clBooleanAsObjectDataSerie-699b7123.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

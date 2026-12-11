@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clIteratorByRows",
+  "Id": "26644b37-d1cd-4bee-81c9-a1c037c1435d",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clIteratorByRows-26644b37.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

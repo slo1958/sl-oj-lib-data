@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clHighBoundDoubleTransformation",
+  "Id": "4047d19c-8f19-4baa-be33-acbfea224212",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/Transformations/Implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clHighBoundDoubleTransformation-4047d19c.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

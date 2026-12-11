@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clStringAsObjectDataSerie",
+  "Id": "de8e290f-c30b-41c0-8e0a-fbfd1d2e5c96",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-series/implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clStringAsObjectDataSerie-de8e290f.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

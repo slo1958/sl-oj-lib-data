@@ -1,7 +1,7 @@
 {
   "Version": 8,
   "Id": "37846b2e-17a8-493a-b855-fbaf37ed61df",
-  "Name": "sl-oj-lib-data",
+  "Name": "lib-data",
   "LastSavedStudioVersion": "26.12.2",
   "ActiveProject": "MyApp",
   "ApplicationProjectId": "99610609-c831-4677-8bfc-e86f16f51147",
@@ -14,8 +14,23 @@
     }
   ],
   "EmptyFolders": [
-    "sl-lib-logging",
-    "sl-lib-logging/logWriters"
+    "sl-oj-lib-data",
+    "sl-oj-lib-data/lib-data-core",
+    "sl-oj-lib-data/lib-data-core/data-series",
+    "sl-oj-lib-data/lib-data-core/data-series/Extensions",
+    "sl-oj-lib-data/lib-data-core/data-series/implementations",
+    "sl-oj-lib-data/lib-data-core/data-structures",
+    "sl-oj-lib-data/lib-data-core/data-tables",
+    "sl-oj-lib-data/lib-data-core/data-tables/Extensions",
+    "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
+    "sl-oj-lib-data/lib-data-core/indexes-and-grouping",
+    "sl-oj-lib-data/lib-data-core/Transformations",
+    "sl-oj-lib-data/lib-data-core/Transformations/Implementations",
+    "sl-oj-lib-data/lib-data-helpers",
+    "sl-oj-lib-data/lib-data-io",
+    "Used-Libraries",
+    "Used-Libraries/sl-lib-logging",
+    "Used-Libraries/sl-lib-logging/logWriters"
   ],
   "AiCustomInstructions": ""
 }

@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "mdHelpers",
+  "Id": "f08dcc16-c118-4b44-abb0-e7311b6896dc",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-helpers",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "mdHelpers-f08dcc16.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDataField",
+  "Id": "7ee10e5c-68dd-4ea5-82c5-f6bd021c11fb",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-structures",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDataField-7ee10e5c.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}
