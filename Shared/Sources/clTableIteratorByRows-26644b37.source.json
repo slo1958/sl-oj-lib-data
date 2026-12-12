@@ -1,6 +1,6 @@
 {
   "Version": 8,
-  "Name": "clIteratorByRows",
+  "Name": "clTableIteratorByRows",
   "Id": "26644b37-d1cd-4bee-81c9-a1c037c1435d",
   "Kind": "Class",
   "BuildScope": "Application",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clIteratorByRows-26644b37.objobasic",
+  "CodeFile": "clTableIteratorByRows-26644b37.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

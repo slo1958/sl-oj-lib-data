@@ -120,4 +120,138 @@ Module TestHelpers
     Return
 
     End Sub
+    Public Function GetTable1() As clDataTable
+    Var table1 As New clDataTable("MyTable")
+
+    Var c1 As New clStringDataSerie("Country")
+    Var c2 As New clStringDataSerie("City")
+    Var c3 As New clDoubleDataSerie("Sales")
+
+    c1.AppendItem("Belgium")
+    c2.AppendItem("Brussels")
+    c3.AppendItem(100)
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(200)
+
+    c1.AppendItem("Belgium")
+    c2.AppendItem("Brussels")
+    c3.AppendItem(110)
+
+    c1.AppendItem("Belgium")
+    c2.AppendItem("Brussels")
+    c3.AppendItem(120)
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(230)
+
+    c1.AppendItem("Belgium")
+    c2.AppendItem("Brussels")
+    c3.AppendItem(130)
+
+    table1.AppendDataSerie(c1)
+    table1.AppendDataSerie(c2)
+    table1.AppendDataSerie(c3)
+
+    Return table1
+
+    End Function
+    Public Sub CheckRowTable(Expected As clRowDataTable, Actual As clRowDataTable, message As string)
+
+    CheckRowTableGeometryAndStructure(Expected, Actual, Message)
+
+    CheckRowTableContent(Expected, Actual, message)
+
+
+    End Sub
+    Public Sub CheckRowTableContent(Expected As clRowDataTable, Actual As clRowDataTable, message As string)
+    Var exp_rows As Integer
+    Var act_rows As Integer
+
+    Var exp_cols As Integer
+    Var act_cols As Integer
+
+    exp_rows = Expected.CountRows()
+    exp_cols = expected.CountFields()
+
+    act_rows = Actual.CountRows()
+    act_cols = Actual.CountFields()
+
+    # just in case we arrive here with invalid geometry
+    If (exp_rows <> act_rows) Or (exp_cols <> act_cols) Then Return
+
+    For rowIndex As Integer = 0 To exp_rows - 1
+      Var exp_row As clDataRow = Expected.DataRow(rowIndex, False)
+      Var act_row As clDataRow = Actual.DataRow(rowIndex, False)
+      Var row_msg As String = "Row " + exp_row.ToString()
+
+      For colIndex As Integer = 0 To exp_cols - 1
+        Var col_msg As String = "Col" + colIndex.ToString()
+
+        assert.Equal(exp_row.GetField(colIndex), act_row.GetField(colIndex), row_msg + " " + col_msg + " " + message)
+
+
+      Next # columns
+
+
+    Next # rows
+
+
+    Return
+
+    End Sub
+    Public Sub CheckRowTableGeometryAndStructure(Expected As clRowDataTable, Actual As clRowDataTable, message As string)
+
+    # checking geometry
+    Var exp_rows As Integer
+    Var act_rows As Integer
+
+    Var exp_cols As Integer
+    Var act_cols As Integer
+
+    exp_rows = Expected.CountRows()
+    exp_cols = expected.CountFields()
+
+    act_rows = Actual.CountRows()
+    act_cols = Actual.CountFields()
+
+    assert.Equal(exp_rows, act_rows, "Row count " + message)
+    assert.Equal(exp_cols, act_cols, "Column count " + message)
+
+    # structure
+    For i As Integer = 0 To act_cols - 1
+
+      Var exp_name As String = Expected.GetFieldName(i)
+      Var act_name As String = Actual.GetFieldName(i)
+
+      Var exp_type As String = Expected.GetFieldType(i)
+      Var act_type As String = Actual.GetFieldType(i)
+
+      assert.Equal(exp_name, act_name, "Column [" + i.ToString() + "] Name")
+      assert.Equal(exp_type, act_type, "Column [" + i.ToString() + "] Type")
+
+    Next
+    End Sub
+    Public Function GetRowTable1() As clRowDataTable
+    Var table1 As New clRowDataTable("MyTable")
+
+    table1.AddDataField(New clDataField("Country", clDataField.cstTypeString))
+    table1.AddDataField(New clDataField("City", clDataField.cstTypeString))
+
+    table1.AppendDataRow(["Belgium", "Brussels"])
+    table1.AppendDataRow(["France", "Paris"])
+    table1.AppendDataRow(["Belgium", "Brussels"])
+    table1.AppendDataRow(["Belgium", "Brussels"])
+    table1.AppendDataRow(["France", "Paris"])
+    table1.AppendDataRow(["Belgium", "Brussels"])
+
+    Return table1
+
+
+
+
+
+    End Function
 End Module

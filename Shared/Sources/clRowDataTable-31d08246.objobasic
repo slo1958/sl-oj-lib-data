@@ -1,0 +1,189 @@
+Public Class clRowDataTable
+
+    Public Property MetaData As clMetaData
+    ## Add an entry to the metadata associated with the dataSerie
+    Public Sub AppendMetaData(prmWho As string, prmWhat As string)
+
+    If Self.MetaData <> Nothing Then
+      Self.MetaData.Add(prmWho, prmWhat)
+
+    End If
+
+    Return
+
+    End Sub
+    Public Function TableStructure() As clDataStructure
+
+    Return New clDataStructure(Self.Structure)
+
+
+    End Function
+    Public Property Structure As clDataStructure
+    Public Constructor(prmTableName As string, prmStructure As clDataStructure)
+
+    Self.Name = prmTableName
+    Self.Structure = prmStructure
+
+
+
+    End Constructor
+    Public Constructor(prmTableName As string)
+
+    Self.Name = prmTableName
+    Self.Structure = Nothing
+
+
+    End Constructor
+    Public Property Name As String
+    ## Add fields from the data row to the table using field names
+    Public Sub AppendDataRow(prmRow As clDataRow)
+
+    If Self.Structure = Nothing Then
+      # cannot update
+      Return
+    End If
+
+    Var temprow() As String
+    temprow.Resize(Self.Structure.Count())
+
+    For i As Integer = 0 To Self.Structure.LastIndex()
+      Var fieldname As String = Self.Structure.GetFieldName(i)
+      Var srcFieldIndex As Integer = prmRow.FieldIndex(fieldname)
+
+      If srcFieldIndex >= 0 Then
+        temprow[i] = String(prmRow.GetField(srcFieldIndex))
+
+      End If
+
+    Next
+
+    Data.Append(temprow)
+
+    Return
+
+    End Sub
+    Public Property Data As array(of array(of string))
+    Public Function CountRows() As integer
+
+    Return Self.Data.Count
+
+
+    End Function
+    Public Function DataRow(prmRowIndex As integer, prmWithIndex As Boolean) As clDataRow
+
+
+    Var results As clDataRow
+
+    Var fieldIndexOffset As Integer = 0
+
+    If prmWithIndex Then
+      # Create a datarow, keep datastructure unlocked, copy the structure, since we will change it
+      results = New clDataRow(New clDataStructure(Self.TableStructure()), True)
+
+      Var indexField As New clDataField(cstIndexSerieName, clDataField.cstTypeInteger)
+
+      results.InsertFieldDefinition(0, indexField)
+      fieldIndexOffset = 1
+      results.SetField(0, prmRowIndex)
+
+      results.LockStructure()
+
+    Else
+      # no intention to update the structure, use as is and lock
+      results = New clDataRow(Self.TableStructure(), False)
+
+    End If
+
+    Var tempRow() As String = Self.Data[prmRowIndex]
+
+    For i As Integer = 0 To tempRow.LastIndex
+      Var fieldValue As Object = tempRow[i]
+
+      results.SetField(fieldIndexOffset + i, fieldValue)
+
+    Next
+
+    Return results
+
+
+    End Function
+    Public Const cstIndexSerieName As string = "SYS$Index"
+    Public Function LastRowIndex() As integer
+
+    If Self.CountRows() = 0 Then Return -1
+
+    Return Self.Data.LastIndex
+
+    End Function
+    Public Function CountFields() As integer
+
+    If Self.Structure = Nothing Then Return 0
+    Return Self.Structure.Count()
+    End Function
+    Public Function GetFieldName(prmFieldIndex As integer) As string
+    Var temp As clDataField = Self.Structure.GetFieldDefinition(prmFieldIndex)
+
+    If temp = Nothing Then Return ""
+
+    Return temp.Name()
+
+
+    End Function
+    Public Function GetFieldType(prmFieldIndex As integer) As string
+    Var temp As clDataField = Self.Structure.GetFieldDefinition(prmFieldIndex)
+
+    If temp = Nothing Then Return ""
+
+    Return temp.DataType()
+
+
+
+    End Function
+    ## Add values to the table using field index
+    Public Sub AppendDataRow(values() As Object)
+
+    Var valuesLastIndex As Integer = values.LastIndex
+    Var storageLastIndex As Integer = Self.Structure.LastIndex()
+    Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
+
+
+    Var temprow() As String
+    temprow.Resize(Self.Structure.Count())
+
+    For i As Integer = 0 To minimumlastIndex
+      temprow[i] = String(values[i])
+
+    Next
+
+    Data.Append(temprow)
+
+    Return
+
+    End Sub
+    Public Sub AddDataField(prmFieldDefinition As clDataField)
+
+    If Self.Structure = Nothing Then
+      Self.Structure = New clDataStructure()
+
+    End If
+
+    Var tempName As String = prmFieldDefinition.Name()
+
+    If Self.Structure.HasField(tempName) Then
+      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+        , cstErrFieldAlreadyDefined _
+        , tempName _
+        , Self.Name _
+        )
+
+      Return
+    End If
+
+    Self.Structure.AppendFieldDefinition(prmFieldDefinition)
+
+    Return
+
+
+    End Sub
+    Public Const cstErrFieldAlreadyDefined As string = "Field [%0] already defined in [%1]"
+End Class

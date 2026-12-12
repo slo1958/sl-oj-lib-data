@@ -1,7 +1,4 @@
 Public Class TestDataTable Inherits TestCase
-      Sub TestExample()
-    Assert.True(True)
-      End Sub
     Public Sub TestGroupBy_001()
 
     Var t As New clDataTable("MyTable")
@@ -166,6 +163,26 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["France", "", 2, 430.0, 200.0, 230.0])
 
     TestHelpers.CheckTable(exp, act, "004")
+
+
+    End Sub
+    Public Sub TestUpdateTable_001()
+    Var exp As clDataTable = TestHelpers.GetTable1()
+
+    Var act As New clDataTable("MyTable")
+
+    act.AppendDataSerie(New clStringDataSerie("Country"))
+    act.AppendDataSerie(New clStringDataSerie("City"))
+    act.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    act.AppendDataRow(["Belgium", "Brussels", 100])
+    act.AppendDataRow(["France", "Paris", 200])
+    act.AppendDataRow(["Belgium", "Brussels", 110])
+    act.AppendDataRow(["Belgium", "Brussels", 120])
+    act.AppendDataRow(["France", "Paris", 230])
+    act.AppendDataRow(["Belgium", "Brussels", 130])
+
+    TestHelpers.CheckTable(exp, act, "001")
 
 
     End Sub

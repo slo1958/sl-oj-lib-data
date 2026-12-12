@@ -1,14 +1,19 @@
 Public Class clByRow Implements Iterable 
 
     Public Constructor(prmTable As clDataTable)
-    Self.DataTable = prmTable
+    Self.ColumnDataTable = prmTable
 
     Return
 
     End Constructor
-    Public Property DataTable As clDataTable
-    Public Function GetIterator() As clIteratorByRows
-    Return New clIteratorByRows(DataTable, False)
+    Public Property ColumnDataTable As clDataTable
+    Public Function GetIterator() As clTableIteratorByRows
+    Return New clTableIteratorByRows(ColumnDataTable, False)
 
     End Function
+    Public Constructor(prmTable As clRowDataTable)
+    Self.RowDataTable = prmTable
+
+    End Constructor
+    Public Property RowDataTable As clRowDataTable
 End Class

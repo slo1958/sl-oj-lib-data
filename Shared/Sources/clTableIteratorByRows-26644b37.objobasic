@@ -1,0 +1,72 @@
+Public Class clTableIteratorByRows Implements Iterator
+
+    Public Constructor(prmTable As clDataTable, prmIncludeIndex As Boolean)
+    Self.DataTableBySeries = prmTable
+    Self.WithIndex = prmIncludeIndex
+
+    Self.CurrentRow = 0
+
+    End Constructor
+    Private Property DataTableBySeries As clDataTable
+    Public Function MoveNext() As Boolean
+
+    If Self.DataTableBySeries <> Nothing Then Return MoveNextTableBySeries()
+    If Self.DataTableByRows <> Nothing Then Return MoveNextTableByRows()
+
+    Return False
+
+    End Function
+    Public Property Current As clDataRow
+    Private Property CurrentRow As integer
+    Private Property WithIndex As Boolean
+    Public Function MoveNextTableBySeries() As Boolean
+
+    Var lastRowIndex As Integer = Self.DataTableBySeries.LastRowIndex()
+
+    If CurrentRow > lastRowIndex Then
+      Current = Nothing
+      Return False
+
+    Else
+
+      # Skip masked rows
+      While DataTableBySeries.RowIsHidden(currentRow) And currentrow <= lastRowIndex
+        currentrow += 1
+
+      Wend
+
+      Current = DataTableBySeries.DataRow(CurrentRow, WithIndex)
+      CurrentRow += 1
+
+      Return True
+
+    End If
+
+    End Function
+    Public Function MoveNextTableByRows() As Boolean
+
+    Var lastRowIndex As Integer = Self.DataTableByRows.LastRowIndex()
+
+    If CurrentRow > lastRowIndex Then
+      Current = Nothing
+      Return False
+
+    Else
+      Current = DataTableByRows.DataRow(CurrentRow, WithIndex)
+      CurrentRow += 1
+
+      Return True
+
+    End If
+
+    End Function
+    Public Constructor(prmTable As clRowDataTable)
+    Self.DataTableBySeries = Nothing
+    Self.DataTableByRows = prmTable
+    Self.WithIndex = False
+
+    Self.CurrentRow = 0
+
+    End Constructor
+    Private Property DataTableByRows As clRowDataTable
+End Class

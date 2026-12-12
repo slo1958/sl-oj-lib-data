@@ -35,7 +35,7 @@ Public Class clDataRow
         Return
 
       Else
-        Var fld As clDataField = clDataField.BuildFieldDefinition(prmFieldValue)
+        Var fld As clDataField = clDataField.BuildFieldDefinition(prmFieldValue, prmFieldName)
 
         Self.DataStructure.AppendFieldDefinition(fld)
         Self.FieldsValue.Append(prmFieldValue)
@@ -211,4 +211,8 @@ Public Class clDataRow
     Return results.Join(" - ")
 
     End Function
+    Public Sub SetField(prmFieldName As string, prmFieldType As string, prmFieldValue As object)
+    # to be implemented
+
+    End Sub
 End Class

@@ -1,0 +1,22 @@
+{
+  "Version": 8,
+  "Name": "clRowDataTable",
+  "Id": "31d08246-521e-45af-a9e6-2d33be92c00f",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clRowDataTable-31d08246.objobasic",
+  "LayoutFile": "",
+  "Notes": [
+    {
+      "Name": "About...",
+      "Content": "A clRowDataTable stores values as rows. ",
+      "IsPreviewMode": false
+    }
+  ],
+  "InspectorBehaviour": []
+}

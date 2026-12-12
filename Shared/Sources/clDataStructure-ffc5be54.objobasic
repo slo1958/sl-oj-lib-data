@@ -107,4 +107,42 @@ Public Class clDataStructure
 
 
     End Function
+    Public Function GetFieldName(prmFieldIndex As integer) As string
+    Var temp As clDataField = Self.GetFieldDefinition(prmFieldIndex)
+
+    If temp = Nothing Then Return ""
+
+    Return temp.Name()
+
+
+    End Function
+    Public Function GetFieldType(prmFieldIndex As integer) As string
+    Var temp As clDataField = Self.GetFieldDefinition(prmFieldIndex)
+
+    If temp = Nothing Then Return ""
+
+    Return temp.DataType()
+
+
+
+    End Function
+    Public Function GetFieldDefinitions() As clDataField()
+
+    Var temp() As clDataField
+
+    For Each field As clDataField In Self.FieldsDefinition
+      temp.Append(New clDataField(field))
+
+    Next
+
+    Return temp
+
+
+
+    End Function
+    Public Function HasField(prmFieldName As string) As Boolean
+
+    Return Self.GetFieldDefinition(prmFieldName, False) <> Nothing
+
+    End Function
 End Class
