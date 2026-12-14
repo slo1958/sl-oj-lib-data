@@ -13,7 +13,7 @@ Public Class clDataField
 
     return self.mName
     End Function
-    Public Shared Function BuildFieldDefinition(prmFieldValue As Object, Optional prmFieldName As string = "") As clDataField
+    Public Shared Function BuildFieldDefinition(prmFieldValue As Object, Optional prmColumnName As string = "") As clDataField
 
     Var tempType As String
     Var tempName As String
@@ -39,12 +39,12 @@ Public Class clDataField
 
     End Select
 
-    If prmFieldName = "" Then
+    If prmColumnName = "" Then
       tempName = "Unnamed" + FieldCounter.ToString()
       FieldCounter += 1
 
     Else
-      tempName = prmFieldName
+      tempName = prmColumnName
 
     End If
 
@@ -74,29 +74,29 @@ Public Class clDataField
     Return
 
     End Constructor
-    Public Constructor(prmFieldName As string, prmFieldType As string)
+    Public Constructor(prmColumnName As string, prmColumnType As string)
 
-    Self.mName = prmFieldName
+    Self.mName = prmColumnName
     Self.mDisplayName = ""
-    Self.mDataType = CleanType(prmFieldType)
+    Self.mDataType = CleanType(prmColumnType)
     Self.mDefaultValue = GetStandardDefaultValue(Self.mDataType)
     Return
 
 
     End Constructor
-    Public Function CleanType(prmFieldType As string) As string
+    Public Function CleanType(prmColumnType As string) As string
 
-    If prmFieldType = cstTypeBoolean Then Return prmFieldType
-    If prmFieldType = cstTypeInteger Then Return prmFieldType
-    If prmFieldType = cstTypeDouble Then Return prmFieldType
-    If prmFieldType = cstTypeString Then Return prmFieldType
+    If prmColumnType = cstTypeBoolean Then Return prmColumnType
+    If prmColumnType = cstTypeInteger Then Return prmColumnType
+    If prmColumnType = cstTypeDouble Then Return prmColumnType
+    If prmColumnType = cstTypeString Then Return prmColumnType
 
     Return cstTypeUndefined
 
     End Function
-    Public Sub SetDataType(prmFieldType As string)
+    Public Sub SetDataType(prmColumnType As string)
 
-    Self.mDataType = CleanType(prmFieldType)
+    Self.mDataType = CleanType(prmColumnType)
     Self.ResetDefaultValue()
 
     End Sub

@@ -18,10 +18,10 @@ Module TestHelpers
     Var act_cols As Integer
 
     exp_rows = Expected.CountRows()
-    exp_cols = expected.CountDataSeries()
+    exp_cols = expected.CountColumns()
 
     act_rows = Actual.CountRows()
-    act_cols = Actual.CountDataSeries()
+    act_cols = Actual.CountColumns()
 
     assert.Equal(exp_rows, act_rows, "Row count " + message)
     assert.Equal(exp_cols, act_cols, "Column count " + message)
@@ -54,10 +54,10 @@ Module TestHelpers
     Var act_cols As Integer
 
     exp_rows = Expected.CountRows()
-    exp_cols = expected.CountDataSeries()
+    exp_cols = expected.CountColumns()
 
     act_rows = Actual.CountRows()
-    act_cols = Actual.CountDataSeries()
+    act_cols = Actual.CountColumns()
 
     # just in case we arrive here with invalid geometry
     If (exp_rows <> act_rows) Or (exp_cols <> act_cols) Then Return
@@ -99,8 +99,8 @@ Module TestHelpers
     If exp_rows = 0 Then Return
 
     For rowIndex As Integer = 0 To exp_rows - 1
-      Var exp As Object = expected.GetItem(rowIndex)
-      Var act As Object = Actual.GetItem(rowIndex)
+      Var exp As Object = expected.Item(rowIndex)
+      Var act As Object = Actual.Item(rowIndex)
       Var msg As String = "Value [" + rowIndex.ToString() + "]" + message
 
       If (exp IsA Number And act IsA Number) Then
@@ -174,10 +174,10 @@ Module TestHelpers
     Var act_cols As Integer
 
     exp_rows = Expected.CountRows()
-    exp_cols = expected.CountFields()
+    exp_cols = expected.CountColumns()
 
     act_rows = Actual.CountRows()
-    act_cols = Actual.CountFields()
+    act_cols = Actual.CountColumns()
 
     # just in case we arrive here with invalid geometry
     If (exp_rows <> act_rows) Or (exp_cols <> act_cols) Then Return
@@ -212,10 +212,10 @@ Module TestHelpers
     Var act_cols As Integer
 
     exp_rows = Expected.CountRows()
-    exp_cols = expected.CountFields()
+    exp_cols = expected.CountColumns()
 
     act_rows = Actual.CountRows()
-    act_cols = Actual.CountFields()
+    act_cols = Actual.CountColumns()
 
     assert.Equal(exp_rows, act_rows, "Row count " + message)
     assert.Equal(exp_cols, act_cols, "Column count " + message)
@@ -223,11 +223,11 @@ Module TestHelpers
     # structure
     For i As Integer = 0 To act_cols - 1
 
-      Var exp_name As String = Expected.FieldName(i)
-      Var act_name As String = Actual.FieldName(i)
+      Var exp_name As String = Expected.ColumnName(i)
+      Var act_name As String = Actual.ColumnName(i)
 
-      Var exp_type As String = Expected.FieldType(i)
-      Var act_type As String = Actual.FieldType(i)
+      Var exp_type As String = Expected.ColumnType(i)
+      Var act_type As String = Actual.ColumnType(i)
 
       assert.Equal(exp_name, act_name, "Column [" + i.ToString() + "] Name")
       assert.Equal(exp_type, act_type, "Column [" + i.ToString() + "] Type")
@@ -237,8 +237,8 @@ Module TestHelpers
     Public Function GetRowTable1() As clRowDataTable
     Var table1 As New clRowDataTable("MyTable")
 
-    table1.AppendField(New clDataField("Country", clDataField.cstTypeString))
-    table1.AppendField(New clDataField("City", clDataField.cstTypeString))
+    table1.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    table1.AppendColumn(New clDataField("City", clDataField.cstTypeString))
 
     table1.AppendDataRow(["Belgium", "Brussels"])
     table1.AppendDataRow(["France", "Paris"])

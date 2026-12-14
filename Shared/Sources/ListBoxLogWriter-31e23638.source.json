@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "ListBoxLogWriter",
-  "Id": "b51ae738-975e-4303-8f18-d21c2dd95950",
+  "Id": "31e23638-11c1-4657-8d4d-8a388f43b4f4",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "Used-Libraries/sl-lib-logging/logWriters",
+  "Folder": "Used-Libraries/sl-oj-lib-logging/logWriters",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "ListBoxLogWriter-b51ae738.objobasic",
+  "CodeFile": "ListBoxLogWriter-31e23638.objobasic",
   "LayoutFile": "",
   "Notes": [
     {

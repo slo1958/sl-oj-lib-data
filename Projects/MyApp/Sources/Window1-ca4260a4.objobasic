@@ -70,7 +70,7 @@ Class Window1 Inherits Window
 
 
     # we include the index in the output, hence + 1
-    Listbox1.ColumnCount = tbl.CountDataSeries() + 1
+    Listbox1.ColumnCount = tbl.CountColumns() + 1
     listbox1.SetHeaderText(0, "Index")
 
     Var colIndex As Integer = 0

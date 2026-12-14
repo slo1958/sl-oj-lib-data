@@ -17,19 +17,19 @@ Public Class clDataRow
 
 
     End Constructor
-    Public Sub SetField(prmFieldName As string, prmFieldValue As object)
+    Public Sub SetField(prmColumnName As string, prmFieldValue As object)
 
     # the called method will derive the field type from the value
-    Self.internal_setField(prmFieldName, "", prmFieldValue)
+    Self.internal_setField(prmColumnName, "", prmFieldValue)
 
     Return
 
     End Sub
     Protected Property DataStructure As clDataStructure
-    Public Function Field(prmFieldName As string) As object
+    Public Function Field(prmColumnName As string) As object
 
     Try
-      Return Self.FieldsValue[Self.FieldIndex(prmFieldname)]
+      Return Self.FieldsValue[Self.ColumnIndex(prmColumnName)]
 
     Catch dummy As RuntimeException
       pragma unused dummy
@@ -39,16 +39,16 @@ Public Class clDataRow
 
 
     End Function
-    Public Sub SetField(prmFieldIndex As integer, prmFieldValue As object)
+    Public Sub SetField(prmColumnIndex As integer, prmFieldValue As object)
 
     Try
-      Self.FieldsValue[prmFieldIndex] = prmFieldValue
+      Self.FieldsValue[prmColumnIndex] = prmFieldValue
 
     Catch dummy As RuntimeException
 
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
         , cstErrIndexOutOfRange _
-        , prmFieldIndex.ToString() _
+        , prmColumnIndex.ToString() _
         , dummy.Message _
         )
 
@@ -57,9 +57,9 @@ Public Class clDataRow
     Return
 
     End Sub
-    Public Function Field(prmFieldIndex As integer) As object
+    Public Function Field(prmColumnIndex As integer) As object
     Try
-      Return Self.FieldsValue[prmFieldIndex]
+      Return Self.FieldsValue[prmColumnIndex]
 
     Catch dummy As RuntimeException
       pragma unused dummy
@@ -69,9 +69,9 @@ Public Class clDataRow
 
     End Function
     ## Return the index of the field
-    Public Function FieldIndex(prmFieldName As string) As integer
+    Public Function ColumnIndex(prmColumnName As string) As integer
 
-    Return Self.DataStructure.FieldIndex(prmFieldName)
+    Return Self.DataStructure.ColumnIndex(prmColumnName)
 
     End Function
     Public Function LastIndex() As integer
@@ -82,9 +82,9 @@ Public Class clDataRow
 
     End Function
     Private Property LockedStructure As Boolean
-    Public Function FieldName(prmFieldIndex As integer) As string
+    Public Function ColumnName(prmColumnIndex As integer) As string
 
-    Return Self.DataStructure.FieldName(prmFieldIndex)
+    Return Self.DataStructure.ColumnName(prmColumnIndex)
     End Function
     Public Sub LockStructure()
 
@@ -132,7 +132,7 @@ Public Class clDataRow
     Return
 
     End Sub
-    Public Sub InsertFieldDefinition(prmFieldIndex As integer, prmFieldDefinition As clDataField)
+    Public Sub InsertFieldDefinition(prmColumnIndex As integer, prmFieldDefinition As clDataField)
 
 
     If Self.LockedStructure Then
@@ -146,7 +146,7 @@ Public Class clDataRow
 
     End If
 
-    Self.DataStructure.InsertFieldDefinition(prmFieldIndex, prmFieldDefinition)
+    Self.DataStructure.InsertFieldDefinition(prmColumnIndex, prmFieldDefinition)
 
     Self.AdjustDataSize(False)
 
@@ -177,16 +177,16 @@ Public Class clDataRow
     Return results.Join(" - ")
 
     End Function
-    Public Sub SetField(prmFieldName As string, prmFieldType As string, prmFieldValue As object)
+    Public Sub SetField(prmColumnName As string, prmColumnType As string, prmFieldValue As object)
 
-    Self.internal_setField(prmFieldName, prmFieldType, prmFieldValue)
+    Self.internal_setField(prmColumnName, prmColumnType, prmFieldValue)
 
     Return
 
     End Sub
-    Protected Sub internal_setField(prmFieldName As string, prmFieldType As string, prmFieldValue As object)
+    Protected Sub internal_setField(prmColumnName As string, prmColumnType As string, prmFieldValue As object)
 
-    Var tmpIndex As Integer = Self.FieldIndex(prmFieldname)
+    Var tmpIndex As Integer = Self.ColumnIndex(prmColumnName)
 
     If tmpIndex < 0 Then
 
@@ -196,7 +196,7 @@ Public Class clDataRow
 
         mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
           , cstErrCannotAddFieldToLocked _
-          , prmFieldName _
+          , prmColumnName _
           )
 
         Return
@@ -205,11 +205,11 @@ Public Class clDataRow
         # If the field does not exist in the structure, and the lock is off, we can add the field
         Var fld As clDataField
 
-        If prmFieldType.Length = 0 Then
-          fld = clDataField.BuildFieldDefinition(prmFieldValue, prmFieldName)
+        If prmColumnType.Length = 0 Then
+          fld = clDataField.BuildFieldDefinition(prmFieldValue, prmColumnName)
 
         Else
-          fld = New clDataField(prmFieldName, prmFieldType)
+          fld = New clDataField(prmColumnName, prmColumnType)
 
         End If
 
@@ -229,9 +229,9 @@ Public Class clDataRow
     Return
 
     End Sub
-    Public Function FieldType(prmFieldIndex As integer) As string
+    Public Function ColumnType(prmColumnIndex As integer) As string
 
-    Return Self.DataStructure.FieldType(prmFieldIndex)
+    Return Self.DataStructure.ColumnType(prmColumnIndex)
     End Function
     Public Function Count() As integer
 

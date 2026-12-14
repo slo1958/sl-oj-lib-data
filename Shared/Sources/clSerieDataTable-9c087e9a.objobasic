@@ -118,11 +118,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Var unusedFields As Integer = prmRow.Count()
 
     For i As Integer = 0 To Self.mDataSeries.LastIndex
-      Var tmpfieldname As String = Self.mDataSeries[i].Name()
-      Var srcFieldIndex As Integer = prmRow.FieldIndex(tmpfieldname)
+      Var tmpColumnName As String = Self.mDataSeries[i].Name()
+      Var srcColumnIndex As Integer = prmRow.ColumnIndex(tmpColumnName)
 
-      If srcFieldIndex >= 0 Then
-        Self.mDataSeries[i].AppendItem(prmRow.Field(srcFieldIndex))
+      If srcColumnIndex >= 0 Then
+        Self.mDataSeries[i].AppendItem(prmRow.Field(srcColumnIndex))
         unusedFields -= 1
 
       Else
@@ -151,7 +151,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End Sub
     Public Function DataSerie(prmSerieName As string) As clAbstractDataSerie
 
-    Var tempIndex As Integer = Self.FieldIndex(prmSerieName)
+    Var tempIndex As Integer = Self.ColumnIndex(prmSerieName)
 
     Return self.mDataSeries[tempIndex]
 
@@ -174,14 +174,14 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     If Not ValidSerieName(tempName) Then
 
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
-        , cstErrInvalidFieldName _
+        , cstErrInvalidColumnName _
         , tempName _
         )
       Return False
 
     End If
 
-    If Self.FieldIndex(tempName) >= 0 Then
+    If Self.ColumnIndex(tempName) >= 0 Then
 
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
         , cstErrFieldAlreadyDefined _
@@ -203,7 +203,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return
 
     End Function
-  Public Const cstErrInvalidFieldName As string = "Invalid field name [%0]"
+  Public Const cstErrInvalidColumnName As string = "Invalid field name [%0]"
   Public Const cstErrFieldAlreadyDefined As string = "Field [%0] already defined in [%1]"
     ## Add values to the table using field index
     Public Sub AppendDataRow(values() As Object)
@@ -282,18 +282,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Sub
-    Public Function LastDataSerieIndex() As integer
+    Public Function LastColumnIndex() As integer
 
     Return self.mDataSeries.LastIndex
-
-    End Function
-    ## Get the number of items in the datatable. It is the number of items in the largest data serie
-    ##
-    Public Function CountDataSeries() As integer
-
-    Return self.mDataSeries.Count
-
-
 
     End Function
   Public Const cstIndexSerieIndex As integer = -1
@@ -306,7 +297,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     If Self.MainMaskDataSerie <> Nothing Then
       Var tmp As Boolean
 
-      tmp = Self.MainMaskDataSerie.GetNativeItem(prmRowIndex)
+      tmp = Self.MainMaskDataSerie.NativeItem(prmRowIndex)
 
       If Not tmp Then Return True
 
@@ -320,7 +311,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
         Var Serie As clBooleanDataSerie = Self.mUserMaskDataSeries[i]
         Var tmp As Boolean
 
-        tmp = Serie.GetNativeItem(prmRowIndex)
+        tmp = Serie.NativeItem(prmRowIndex)
         If Not tmp Then Return True
       End If
 
@@ -366,15 +357,15 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Var results As clDataRow
 
 
-    Var fieldIndexOffset As Integer = 0
+    Var ColumnIndexOffset As Integer = 0
 
     If prmWithIndex Then
       # Create a datarow, keep datastructure unlocked, copy the structure, since we will change it
       results = New clDataRow(New clDataStructure(Self.TableStructure()), True)
 
       results.InsertFieldDefinition(0, Self.IndexDataSerie.FieldDefinition())
-      fieldIndexOffset = 1
-      results.SetField(0, Self.IndexDataSerie.GetNativeItem(prmRowIndex))
+      ColumnIndexOffset = 1
+      results.SetField(0, Self.IndexDataSerie.NativeItem(prmRowIndex))
 
 
       results.LockStructure()
@@ -387,9 +378,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     For i As Integer = 0 To self.mDataSeries.LastIndex
-      Var fieldValue As Object = self.mDataSeries[i].GetItem(prmRowIndex)
+      Var fieldValue As Object = self.mDataSeries[i].Item(prmRowIndex)
 
-      results.SetField(fieldIndexOffset + i, fieldValue)
+      results.SetField(ColumnIndexOffset + i, fieldValue)
 
     Next
 
@@ -397,20 +388,20 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Public Function BuildUniqueFieldName(prmBaseFieldName As string) As string
+    Public Function BuildUniqueColumnName(prmBaseColumnName As string) As string
 
-    Var tempFieldName As String = prmBaseFieldName
+    Var tempColumnName As String = prmBaseColumnName
     Var cntFieldCount As Integer = 1
     #
     # Make unique
     #
-    While Self.FieldIndex(tempFieldName) >= 0
-      tempFieldName = prmBaseFieldName + "_" + cntFieldCount.ToString()
+    While Self.ColumnIndex(tempColumnName) >= 0
+      tempColumnName = prmBaseColumnName + "_" + cntFieldCount.ToString()
       cntFieldCount += 1
 
     Wend
 
-    Return tempFieldName
+    Return tempColumnName
 
 
     End Function
@@ -466,15 +457,14 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return errCount = 0
 
     End Function
-    Public Sub AppendField(prmFieldDefinition As clDataField)
-    Pragma unused prmFieldDefinition
+    Public Sub AppendColumn(prmFieldDefinition As clDataField)
 
-    mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
-      , cstUnimplementedMethod _
-      , CurrentMethodName() _
-      )
+    Var tempDataSerie As clAbstractDataSerie = mdHelpers.DataSerieFactory(prmFieldDefinition)
+
+    Self.AppendDataSerie_Internal(tempDataSerie)
 
     Return
+
     End Sub
     Public Function UserMaskDataSerie(prmMaskSerieName As string) As clBooleanDataSerie
 
@@ -488,23 +478,36 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return Nothing
 
     End Function
-    Public Function FieldIndex(prmFieldName As string) As integer
+    Public Function ColumnIndex(prmColumnName As string) As integer
 
     If self.mDataSeries.Count = 0 Then Return -1
 
     For i As Integer = 0 To self.mDataSeries.LastIndex
       Var tempName As String = self.mDataSeries[i].Name()
 
-      If tempName = prmFieldName Then Return i
+      If tempName = prmColumnName Then Return i
 
     Next
 
     Return -1
 
     End Function
-    Public Function FieldName(prmFieldIndex As integer) As string
+    Public Function ColumnName(prmColumnIndex As integer) As string
 
-    Return Self.mDataSeries[prmFieldIndex].Name()
+    Return Self.mDataSeries[prmColumnIndex].Name()
 
+    End Function
+    ## Get the number of items in the datatable. It is the number of items in the largest data serie
+    ##
+    Public Function CountColumns() As integer
+
+    Return self.mDataSeries.Count
+
+
+
+    End Function
+    Public Function ColumnDisplayName(prmColumnIndex As integer) As string
+
+    Return Self.mDataSeries[prmColumnIndex].DisplayName()
     End Function
 End Class

@@ -14,7 +14,7 @@ Public Class TestDataSeries Inherits TestCase
 
     assert.equal(4, tmp.Count(), "Nbr elements")
 
-    st = tmp.GetNativeItems()
+    st = tmp.NativeItems()
 
     Var act As New clStringDataSerie("S2")
     act.AppendNativeItems(st)
@@ -171,7 +171,7 @@ Public Class TestDataSeries Inherits TestCase
 
     assert.equal(4, tmp.Count(), "Nbr elements")
 
-    st = tmp.GetNativeItems()
+    st = tmp.NativeItems()
 
     Var act As New clStringDataSerie("S2")
     act.AppendNativeItems(st)
@@ -197,7 +197,7 @@ Public Class TestDataSeries Inherits TestCase
 
     assert.equal(4, tmp.Count(), "Nbr elements")
 
-    st = tmp.GetNativeItems()
+    st = tmp.NativeItems()
 
     Var act As New clStringDataSerie("S2")
     act.AppendNativeItems(st)

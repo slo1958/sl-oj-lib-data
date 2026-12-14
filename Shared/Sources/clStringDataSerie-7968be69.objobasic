@@ -26,7 +26,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
     Self.ClearDataStore()
 
-    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
+    Self.AppendNativeItems(prmSourceDataSerie.NativeItems())
 
     Return
 
@@ -49,7 +49,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem( (s1.GetNativeItem(i)) +  (s2.GetNativeItem(i)))
+        results.AppendItem( (s1.NativeItem(i)) +  (s2.NativeItem(i)))
       Else
         results.AppendDefaultItem()
 
@@ -70,7 +70,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      results.AppendItem((s1.GetNativeItem(i)) + s2)
+      results.AppendItem((s1.NativeItem(i)) + s2)
 
     Next
 
@@ -82,7 +82,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     End Function
 
 
-    Public Function GetNativeItems() As string()
+    Public Function NativeItems() As string()
 
     Var v() As String
     For i As Integer = 0 To Self.DataStore.Count - 1
@@ -93,7 +93,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     Return v
 
     End Function
-    Public Function GetNativeItem(prmElementIndex As integer) As string
+    Public Function NativeItem(prmElementIndex As integer) As string
 
     Return Self.DataStore[prmElementIndex]
 
@@ -138,7 +138,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function GetItem(prmElementIndex As integer) As object
+    Public Function Item(prmElementIndex As integer) As object
 
     Return Self.DataStore[prmElementIndex]
 
@@ -159,8 +159,8 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     End Function
     Public Sub AppendNativeItems(prmItems() As string)
 
-    For Each item As String In prmItems
-      Self.AppendItem(item)
+    For Each tempitem As String In prmItems
+      Self.AppendItem(tempitem)
 
     Next
 
@@ -178,7 +178,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem((s1.GetNativeItem(i)) = (s2.GetNativeItem(i)))
+        results.AppendItem((s1.NativeItem(i)) = (s2.NativeItem(i)))
       Else
         results.AppendItem(False)
       End If
@@ -200,7 +200,7 @@ Public Class clStringDataSerie Inherits clAbstractDataSerie
     Var limit1 As Integer = s1.LastIndex()
 
     For i As Integer = 0 To limit1
-      results.AppendItem(s1.GetNativeItem(i) = s2)
+      results.AppendItem(s1.NativeItem(i) = s2)
 
     Next
 

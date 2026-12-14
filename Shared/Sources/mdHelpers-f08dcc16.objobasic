@@ -97,4 +97,50 @@ Public Module mdHelpers
 
 
   End Function
+  Public Function DataSerieFactory(prmColumnName As string, prmColumnType As string) As clAbstractDataSerie
+
+  Select Case prmColumnType
+
+    Case clDataField.cstTypeDouble
+      Return New clDoubleDataSerie(prmColumnName)
+
+    Case clDataField.cstTypeString
+      Return New clStringDataSerie(prmColumnName)
+
+    Case clDataField.cstTypeInteger
+      Return New clIntegerDataSerie(prmColumnName)
+
+    Case clDataField.cstTypeBoolean
+      Return New clBooleanDataSerie(prmColumnName)
+
+    Case clDataField.cstTypeUndefined
+      Return Nothing
+
+    Case clDataField.cstTypeDate
+      Return New clDateDataSerie(prmColumnName)
+
+    Else
+      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+        , cstUnrecognonizeColumnType _
+        , prmColumnType _
+        , prmColumnName _
+        )
+      Return Nothing
+
+  End Select
+
+  Return Nothing
+
+
+  End Function
+Public Const cstUnrecognonizeColumnType As string = "Unrecognized type [%0] for column [%1]"
+  Public Function DataSerieFactory(prmFieldDefinition As clDataField) As clAbstractDataSerie
+
+
+  Var col As clAbstractDataSerie = DataSerieFactory(prmFieldDefinition.Name(), prmFieldDefinition.DataType())
+  col.UpdateFromFieldDefinition(prmFieldDefinition)
+
+  Return col
+
+  End Function
 End Module

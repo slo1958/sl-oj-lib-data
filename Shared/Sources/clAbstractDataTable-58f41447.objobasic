@@ -25,7 +25,7 @@ Public Abstract Class clAbstractDataTable
     Return Self.mName
 
     End Function
-    Public Abstract Sub AppendField(prmFieldDefinition As clDataField)
+    Public Abstract Sub AppendColumn(prmFieldDefinition As clDataField)
   Public Const cstUnimplementedMethod As string = "Method [%0] is not implemented."
     Public Abstract Function RowIsHidden(prmRowIndex As integer) As Boolean
     Public Constructor(prmTableName As string)
@@ -52,7 +52,7 @@ Public Abstract Class clAbstractDataTable
 
 
     End Sub
-    Public Abstract Sub FieldIndex(prmFieldName As string)
+    Public Abstract Sub ColumnIndex(prmColumnName As string)
     Public Sub AppendFromTable(prmSourceTable As clAbstractDataTable)
     # 
     # This method get datarows from the source table, 
@@ -65,7 +65,7 @@ Public Abstract Class clAbstractDataTable
     Var tempSourceStructure As clDataStructure = prmSourceTable.TableStructure()
 
     For Each f As clDataField In tempTargetStructure
-      TargetToSourceIndex.Append(tempSourceStructure.FieldIndex(f.Name()))
+      TargetToSourceIndex.Append(tempSourceStructure.ColumnIndex(f.Name()))
 
     Next
 
@@ -108,5 +108,8 @@ Public Abstract Class clAbstractDataTable
     End Sub
   Public Const cstValuesIgnoredDuringAppend As string = "%0 value(s) ignored during append"
     Public Abstract Function CountRows() As integer
-    Public Abstract Function FieldName(prmFieldIndex As integer) As string
+    Public Abstract Function ColumnName(prmColumnIndex As integer) As string
+    Public Abstract Function CountColumns() As integer
+    Public Abstract Function LastColumnIndex() As integer
+    Public Abstract Function ColumnDisplayName(prmColumnIndex As integer) As string
 End Class

@@ -1,15 +1,15 @@
 {
   "Version": 8,
-  "Name": "clExternalListboxLogWriter",
-  "Id": "d56e74af-e23e-4fef-9500-364a910c6996",
+  "Name": "clExternalListboxPerfWriter",
+  "Id": "f44eaff0-c564-4b1b-b115-5e01e73eb34f",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "Used-Libraries/sl-lib-logging/logWriters",
+  "Folder": "Used-Libraries/sl-oj-lib-logging/logWriters",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clExternalListboxLogWriter-d56e74af.objobasic",
+  "CodeFile": "clExternalListboxPerfWriter-f44eaff0.objobasic",
   "LayoutFile": "",
   "Notes": [
     {

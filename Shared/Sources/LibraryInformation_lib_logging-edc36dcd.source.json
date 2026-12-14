@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "LibraryInformation_lib_logging",
-  "Id": "fb1dfbc1-225d-46c3-9f20-46898ada71cc",
+  "Id": "edc36dcd-a887-4ba1-8d5c-d24904b885ec",
   "Kind": "Module",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "Used-Libraries/sl-lib-logging",
+  "Folder": "Used-Libraries/sl-oj-lib-logging",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "LibraryInformation_lib_logging-fb1dfbc1.objobasic",
+  "CodeFile": "LibraryInformation_lib_logging-edc36dcd.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

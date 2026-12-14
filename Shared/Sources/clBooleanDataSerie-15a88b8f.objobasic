@@ -26,7 +26,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     Self.ClearDataStore()
 
-    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
+    Self.AppendNativeItems(prmSourceDataSerie.NativeItems())
 
     Return
 
@@ -42,7 +42,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
 
-    Public Function GetNativeItems() As boolean()
+    Public Function NativeItems() As boolean()
 
     Var v() As boolean
     For i As Integer = 0 To Self.DataStore.Count - 1
@@ -53,7 +53,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     Return v
 
     End Function
-    Public Function GetNativeItem(prmElementIndex As integer) As boolean
+    Public Function NativeItem(prmElementIndex As integer) As boolean
 
     Return Self.DataStore[prmElementIndex]
 
@@ -90,7 +90,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function GetItem(prmElementIndex As integer) As object
+    Public Function Item(prmElementIndex As integer) As object
 
     Return Self.DataStore[prmElementIndex]
 
@@ -117,15 +117,15 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     Self.ClearDataStore()
 
-    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
+    Self.AppendNativeItems(prmSourceDataSerie.NativeItems())
 
     Return
 
     End Constructor
     Public Sub AppendNativeItems(prmItems() As boolean)
 
-    For Each item As Boolean In prmItems
-      Self.AppendItem(item)
+    For Each tempitem As Boolean In prmItems
+      Self.AppendItem(tempitem)
 
     Next
 
@@ -139,7 +139,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem((s1.GetNativeItem(i)) = (s2.GetNativeItem(i)))
+        results.AppendItem((s1.NativeItem(i)) = (s2.NativeItem(i)))
       Else
         results.AppendItem(False)
       End If
@@ -160,7 +160,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
     For i As Integer = 0 To limit1
-      results.AppendItem((s1.GetNativeItem(i)) = s2)
+      results.AppendItem((s1.NativeItem(i)) = s2)
 
     Next
 
@@ -181,7 +181,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem((s1.GetNativeItem(i)) And (s2.GetNativeItem(i)))
+        results.AppendItem((s1.NativeItem(i)) And (s2.NativeItem(i)))
       Else
         results.AppendItem(False)
       End If
@@ -205,7 +205,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem((s1.GetNativeItem(i)) Or (s2.GetNativeItem(i)))
+        results.AppendItem((s1.NativeItem(i)) Or (s2.NativeItem(i)))
       Else
         results.AppendItem(False)
       End If
@@ -229,7 +229,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
     For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
       If i <= limit1 And i <= limit2 Then
-        results.AppendItem((s1.GetNativeItem(i)) Xor (s2.GetNativeItem(i)))
+        results.AppendItem((s1.NativeItem(i)) Xor (s2.NativeItem(i)))
       Else
         results.AppendItem(False)
       End If

@@ -50,7 +50,7 @@ Public Class clLowBoundDoubleTransformation Inherits clAbstractDoubleTransformat
       Return prmFixed
 
     Else
-      Return prmSerie.GetNativeItem(prmElementIndex)
+      Return prmSerie.NativeItem(prmElementIndex)
 
     End If
     End Function

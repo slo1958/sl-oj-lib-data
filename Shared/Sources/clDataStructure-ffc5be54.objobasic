@@ -47,16 +47,16 @@ Public Class clDataStructure Implements Iterable
 
 
     End Function
-    Public Function FieldDefinition(prmFieldIndex As integer) As clDataField
+    Public Function FieldDefinition(prmColumnIndex As integer) As clDataField
 
     Try
-      Return Self.mFieldsDefinition[prmFieldIndex]
+      Return Self.mFieldsDefinition[prmColumnIndex]
 
     Catch dummy As RuntimeException
 
       mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
-        , cstWngFieldIndexOutOfBound _
-        , prmFieldIndex.ToString() _
+        , cstWngColumnIndexOutOfBound _
+        , prmColumnIndex.ToString() _
         , self.mFieldsDefinition.LastIndex.ToString() _
         , dummy.Message _
         )
@@ -67,9 +67,9 @@ Public Class clDataStructure Implements Iterable
 
     End Function
     ## Return the field definition object of the field matching the name passed as parameter
-    Public Function FieldDefinition(prmFieldName As String, WarningIfMissing As Boolean) As clDataField
+    Public Function FieldDefinition(prmColumnName As String, WarningIfMissing As Boolean) As clDataField
 
-    Var tmpIndex As Integer = Self.FieldIndex(prmFieldName)
+    Var tmpIndex As Integer = Self.ColumnIndex(prmColumnName)
 
     If tmpIndex >= 0 Then
       Return Self.mFieldsDefinition[tmpIndex]
@@ -79,7 +79,7 @@ Public Class clDataStructure Implements Iterable
     If WarningIfMissing Then
       mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
         , cstWngCannotFindFieldDefinition _
-        , prmFieldName _
+        , prmColumnName _
         )
 
     End If
@@ -88,7 +88,7 @@ Public Class clDataStructure Implements Iterable
 
     End Function
   Public Const cstErrFieldAlreadyExists As string = "Field %0 already exists in data structure definition"
-  Public Const cstWngFieldIndexOutOfBound As string = "Field index out of bound, value %0, limit %1"
+  Public Const cstWngColumnIndexOutOfBound As string = "Field index out of bound, value %0, limit %1"
   Public Const cstWngCannotFindFieldDefinition As String = "Cannot find definition of field [%0]"
     Public Function InsertFieldDefinition(prmIndex As integer, prmFieldDefinition As clDataField) As Boolean
 
@@ -107,8 +107,8 @@ Public Class clDataStructure Implements Iterable
 
 
     End Function
-    Public Function FieldName(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.FieldDefinition(prmFieldIndex)
+    Public Function ColumnName(prmColumnIndex As integer) As string
+    Var temp As clDataField = Self.FieldDefinition(prmColumnIndex)
 
     If temp = Nothing Then Return ""
 
@@ -116,8 +116,8 @@ Public Class clDataStructure Implements Iterable
 
 
     End Function
-    Public Function FieldType(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.FieldDefinition(prmFieldIndex)
+    Public Function ColumnType(prmColumnIndex As integer) As string
+    Var temp As clDataField = Self.FieldDefinition(prmColumnIndex)
 
     If temp = Nothing Then Return ""
 
@@ -126,17 +126,17 @@ Public Class clDataStructure Implements Iterable
 
 
     End Function
-    Public Function HasField(prmFieldName As string) As Boolean
+    Public Function HasField(prmColumnName As string) As Boolean
 
-    Return Self.FieldDefinition(prmFieldName, False) <> Nothing
+    Return Self.FieldDefinition(prmColumnName, False) <> Nothing
 
     End Function
-    Public Function FieldIndex(prmFieldName As string) As integer
+    Public Function ColumnIndex(prmColumnName As string) As integer
 
     If Self.mFieldsDefinition.Count > 0 Then
 
       For i As Integer = 0 To Self.mFieldsDefinition.LastIndex
-        If Self.mFieldsDefinition[i].Name() = prmFieldName Then Return i
+        If Self.mFieldsDefinition[i].Name() = prmColumnName Then Return i
 
       Next
 
@@ -150,8 +150,8 @@ Public Class clDataStructure Implements Iterable
     Return New clDataStructureIterator(Self)
 
     End Function
-    Public Function DefaultValue(prmFieldIndex As integer) As object
-    Var temp As clDataField = Self.FieldDefinition(prmFieldIndex)
+    Public Function DefaultValue(prmColumnIndex As integer) As object
+    Var temp As clDataField = Self.FieldDefinition(prmColumnIndex)
 
     If temp = Nothing Then Return ""
 

@@ -61,7 +61,7 @@ Public Abstract Class clAbstractDataSerie
     Return Self.mFieldDefinition
 
     End Function
-    Public Abstract Function GetItem(prmElementIndex As integer) As object
+    Public Abstract Function Item(prmElementIndex As integer) As object
     Public Abstract Sub SetElement(prmElementIndex As integer, prmValue As object)
     Public Function Name() As string
 
@@ -104,4 +104,16 @@ Public Abstract Class clAbstractDataSerie
     Return Self.mFieldDefinition.DefaultValue()
 
     End Function
+    Public Sub UpdateFromFieldDefinition(prmFieldDefinition As clDataField)
+
+    If Self.mFieldDefinition.DataType() = prmFieldDefinition.DataType() Then
+      Self.mFieldDefinition.SetDefaultValue(prmFieldDefinition.DefaultValue())
+
+    End If
+
+    Self.mFieldDefinition.SetDisplayName(prmFieldDefinition.DisplayName())
+
+    Return
+
+    End Sub
 End Class

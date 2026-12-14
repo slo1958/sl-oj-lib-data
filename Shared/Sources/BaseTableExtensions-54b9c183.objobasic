@@ -9,7 +9,7 @@ Public Module BaseTableExtensions
   Var results As New clSerieDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct , s.Name()))
 
   If prmKeyFields.Count = 0 Then
-    Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
+    Var cntSerie As New clIntegerDataSerie(cstRowCountColumnName)
     results.AppendDataSerie(cntSerie)
     results.AppendDataRow([s.CountRows()])
 
@@ -32,7 +32,7 @@ Public Module BaseTableExtensions
   #
   # Add a field to hold the row counter
   #
-  Var cntFieldName As String = AddCounterField(results)
+  Var cntColumnName As String = AddCounterField(results)
 
 
   Var outrow As New clDataRow(results.TableStructure())
@@ -52,7 +52,7 @@ Public Module BaseTableExtensions
 
     Var nbSourceRows As Integer = indexRow.GetAllIndexes().Count
 
-    outrow.SetField(cntFieldName, nbSourceRows)
+    outrow.SetField(cntColumnName, nbSourceRows)
 
     results.AppendDataRow(outrow)
 
@@ -63,7 +63,7 @@ Public Module BaseTableExtensions
 
 
   End Function
-Public Const cstRowCountFieldName As string = "SYS$Count"
+Public Const cstRowCountColumnName As string = "SYS$Count"
   Public Function GetGroupBy(Extends s As clSerieDataTable, prmKeyFields() As string, prmAggregExpressions() As string) As clSerieDataTable
 
   #
@@ -72,7 +72,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   Var results As New clSerieDataTable(BuildFullTableName(cstTablenamePrefixGetGroupBy , s.Name()))
 
   If prmKeyFields.Count = 0 Then
-    Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
+    Var cntSerie As New clIntegerDataSerie(cstRowCountColumnName)
     results.AppendDataSerie(cntSerie)
     results.AppendDataRow([s.CountRows()])
 
@@ -118,14 +118,14 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   #
   # Add a field to hold the row counter
   #
-  Var cntFieldName As String = AddCounterField(results)
+  Var cntColumnName As String = AddCounterField(results)
   #
   # Add data field for each aggregation
   #
   For Each v As Array(Of String) In tempAggrExpr
     # v[0] is output field name
-    Var tempFieldName As String = results.BuildUniqueFieldName(v[0])
-    results.AppendDataSerie(New clDoubleDataSerie(tempFieldName))
+    Var tempColumnName As String = results.BuildUniqueColumnName(v[0])
+    results.AppendDataSerie(New clDoubleDataSerie(tempColumnName))
 
   Next
 
@@ -151,7 +151,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
     #
     Var nbSourceRows As Integer = indexRow.GetAllIndexes().Count
 
-    outrow.SetField(cntFieldName, nbSourceRows)
+    outrow.SetField(cntColumnName, nbSourceRows)
 
     #
     # Extract measure arrays
@@ -196,12 +196,12 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   Var valueSerieIndexes() As Integer
 
   For Each f As String In prmKeyFields
-    keySerieIndexes.Append(prmTbl.FieldIndex(f))
+    keySerieIndexes.Append(prmTbl.ColumnIndex(f))
 
   Next
 
   For Each f As String In prmAggregFields
-    valueSerieIndexes.Append(prmTbl.FieldIndex(f))
+    valueSerieIndexes.Append(prmTbl.ColumnIndex(f))
 
   Next
 
@@ -258,13 +258,13 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   Private Function AddCounterField(prmTable As clSerieDataTable) As string
   # Add a field to hold the row counter
   #
-  Var cntFieldName As String = prmTable.BuildUniqueFieldName(cstRowCountFieldName)
+  Var cntColumnName As String = prmTable.BuildUniqueColumnName(cstRowCountColumnName)
 
-  Var cntSerie As New clIntegerDataSerie(cntFieldName)
+  Var cntSerie As New clIntegerDataSerie(cntColumnName)
 
   prmTable.AppendDataSerie(cntSerie)
 
-  Return cntFieldName
+  Return cntColumnName
 
   End Function
   Public Sub Dump(Extends s As clSerieDataTable)
@@ -274,8 +274,8 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
     Var res() As String
     res.Append(rowindex.ToString())
 
-    For colindex As Integer = 0 To s.CountDataSeries() - 1
-      res.Append(s.DataSerie(colindex).Name() + "=" + s.DataSerie(colindex).GetItem(rowindex).ToString())
+    For colindex As Integer = 0 To s.CountColumns() - 1
+      res.Append(s.DataSerie(colindex).Name() + "=" + s.DataSerie(colindex).Item(rowindex).ToString())
 
     Next
     print(res.Join("   "))

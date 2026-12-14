@@ -30,8 +30,8 @@
     "sl-oj-lib-data/lib-data-helpers",
     "sl-oj-lib-data/lib-data-io",
     "Used-Libraries",
-    "Used-Libraries/sl-lib-logging",
-    "Used-Libraries/sl-lib-logging/logWriters"
+    "Used-Libraries/sl-oj-lib-logging",
+    "Used-Libraries/sl-oj-lib-logging/logWriters"
   ],
   "AiCustomInstructions": ""
 }

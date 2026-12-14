@@ -2,36 +2,36 @@ Public Module IntegerExtensions
 
   Public Function Minimum(Extends s As clIntegerDataSerie) As integer
 
-  Return mdAggregate.CalcMinimum(s.GetNativeItems())
+  Return mdAggregate.CalcMinimum(s.NativeItems())
   End Function
   Public Function Maximum(Extends s As clIntegerDataSerie) As integer
 
-  Return mdAggregate.CalcMaximum(s.GetNativeItems())
+  Return mdAggregate.CalcMaximum(s.NativeItems())
   End Function
   Public Function MinimumNonZero(Extends s As clIntegerDataSerie) As integer
 
-  Return mdAggregate.CalcMinimumNonZero(s.GetNativeItems())
+  Return mdAggregate.CalcMinimumNonZero(s.NativeItems())
   End Function
   Public Function Average(Extends s As clIntegerDataSerie) As double
 
-  Return mdAggregate.CalcAverage(s.GetNativeItems())
+  Return mdAggregate.CalcAverage(s.NativeItems())
 
   End Function
   Public Function AverageNonZero(Extends s As clIntegerDataSerie) As double
-  Return mdAggregate.CalcAverageNonZero(s.GetNativeItems())
+  Return mdAggregate.CalcAverageNonZero(s.NativeItems())
   End Function
   Public Function CountNonZero(Extends s As clIntegerDataSerie) As integer
 
-  Return mdAggregate.CalcCountNonZero(s.GetNativeItems())
+  Return mdAggregate.CalcCountNonZero(s.NativeItems())
 
   End Function
   Public Function MaximumNonZero(Extends s As clIntegerDataSerie) As integer
 
-  Return mdAggregate.CalcMaximumNonZero(s.GetNativeItems())
+  Return mdAggregate.CalcMaximumNonZero(s.NativeItems())
   End Function
   Public Function CountDistinct(Extends s As clIntegerDataSerie) As integer
 
-  Return mdAggregate.CalcCountDistinct(s.GetNativeItems())
+  Return mdAggregate.CalcCountDistinct(s.NativeItems())
 
   End Function
 End Module

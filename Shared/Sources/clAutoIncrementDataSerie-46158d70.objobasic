@@ -31,7 +31,7 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
 
     return
     End Sub
-    Public Override Function GetItem(prmElementIndex As integer) As Object
+    Public Override Function Item(prmElementIndex As integer) As Object
 
     Return prmElementIndex
 
@@ -73,7 +73,7 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
     Return
 
     End Sub
-    Public Function GetNativeItem(prmElementIndex As integer) As Integer
+    Public Function NativeItem(prmElementIndex As integer) As Integer
 
     Return prmElementIndex
 

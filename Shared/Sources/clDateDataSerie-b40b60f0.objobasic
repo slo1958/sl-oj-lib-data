@@ -26,7 +26,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
 
     Self.ClearDataStore()
 
-    Self.AppendNativeItems(prmSourceDataSerie.GetNativeItems())
+    Self.AppendNativeItems(prmSourceDataSerie.NativeItems())
 
     Return
 
@@ -42,7 +42,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
 
 
 
-    Public Function GetNativeItems() As DateTime()
+    Public Function NativeItems() As DateTime()
 
     Var v() As DateTime
     For i As Integer = 0 To Self.DataStore.Count - 1
@@ -53,7 +53,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
     Return v
 
     End Function
-    Public Function GetNativeItem(prmElementIndex As integer) As DateTime
+    Public Function NativeItem(prmElementIndex As integer) As DateTime
 
     Return Self.DataStore[prmElementIndex]
 
@@ -92,7 +92,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function GetItem(prmElementIndex As integer) As object
+    Public Function Item(prmElementIndex As integer) As object
 
     Return Self.DataStore[prmElementIndex]
 
@@ -114,8 +114,8 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
     End Function
     Public Sub AppendNativeItems(prmItems() As DateTime)
 
-    For Each item As DateTime In prmItems
-      Self.AppendItem(item)
+    For Each tempitem As DateTime In prmItems
+      Self.AppendItem(tempitem)
 
     Next
 

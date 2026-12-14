@@ -8,7 +8,7 @@ Public Class clIteratorByDataSeries Implements Iterator
     Private Property DataTable As clSerieDataTable
     Public Function MoveNext() As Boolean
 
-    If CurrentDataSerie > Self.DataTable.LastDataSerieIndex() Then
+    If CurrentDataSerie > Self.DataTable.LastColumnIndex() Then
       Current = Nothing
       Return False
 

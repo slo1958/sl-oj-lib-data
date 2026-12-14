@@ -2,16 +2,16 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     Public Function TableStructure() As clDataStructure
 
-    Return New clDataStructure(Self.Structure)
+    Return New clDataStructure(Self.mStructure)
 
 
     End Function
-    Public Property Structure As clDataStructure
+    Protected Property mStructure As clDataStructure
     Public Constructor(prmTableName As string, prmStructure As clDataStructure)
 
     Super.Constructor(prmTableName)
 
-    Self.Structure = prmStructure
+    Self.mStructure = prmStructure
 
     Return
 
@@ -21,41 +21,41 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     Super.Constructor(prmTableName)
 
-    Self.Structure = Nothing
+    Self.mStructure = Nothing
 
 
     End Constructor
     ## Add fields from the data row to the table using field names
     Public Sub AppendDataRow(prmRow As clDataRow)
 
-    If Self.Structure = Nothing Then
+    If Self.mStructure = Nothing Then
       # cannot update
       Return
     End If
 
     Var temprow() As object
-    temprow.Resize(Self.Structure.Count())
+    temprow.Resize(Self.mStructure.Count())
 
-    For i As Integer = 0 To Self.Structure.LastIndex()
-      Var tmpfieldname As String = Self.Structure.FieldName(i)
-      Var srcFieldIndex As Integer = prmRow.FieldIndex(tmpfieldname)
+    For i As Integer = 0 To Self.mStructure.LastIndex()
+      Var tmpColumnName As String = Self.mStructure.ColumnName(i)
+      Var srcColumnIndex As Integer = prmRow.ColumnIndex(tmpColumnName)
 
-      If srcFieldIndex >= 0 Then
-        temprow[i] = prmRow.Field(srcFieldIndex)
+      If srcColumnIndex >= 0 Then
+        temprow[i] = prmRow.Field(srcColumnIndex)
 
       End If
 
     Next
 
-    Data.Append(temprow)
+    self.mData.Append(temprow)
 
     Return
 
     End Sub
-    Public Property Data As array(of array(of object))
+    Protected Property mData As array(of array(of object))
     Public Function CountRows() As integer
 
-    Return Self.Data.Count
+    Return Self.mData.Count
 
 
     End Function
@@ -64,7 +64,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     Var results As clDataRow
 
-    Var fieldIndexOffset As Integer = 0
+    Var ColumnIndexOffset As Integer = 0
 
     If prmWithIndex Then
       # Create a datarow, keep datastructure unlocked, copy the structure, since we will change it
@@ -73,7 +73,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
       Var indexField As New clDataField(cstIndexSerieName, clDataField.cstTypeInteger)
 
       results.InsertFieldDefinition(0, indexField)
-      fieldIndexOffset = 1
+      ColumnIndexOffset = 1
       results.SetField(0, prmRowIndex)
 
       results.LockStructure()
@@ -84,12 +84,12 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     End If
 
-    Var tempRow() As Object = Self.Data[prmRowIndex]
+    Var tempRow() As Object = Self.mData[prmRowIndex]
 
     For i As Integer = 0 To tempRow.LastIndex
       Var fieldValue As Object = tempRow[i]
 
-      results.SetField(fieldIndexOffset + i, fieldValue)
+      results.SetField(ColumnIndexOffset + i, fieldValue)
 
     Next
 
@@ -102,16 +102,16 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     If Self.CountRows() = 0 Then Return -1
 
-    Return Self.Data.LastIndex
+    Return Self.mData.LastIndex
 
     End Function
-    Public Function CountFields() As integer
+    Public Function CountColumns() As integer
 
-    If Self.Structure = Nothing Then Return 0
-    Return Self.Structure.Count()
+    If Self.mStructure = Nothing Then Return 0
+    Return Self.mStructure.Count()
     End Function
-    Public Function FieldName(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.Structure.FieldDefinition(prmFieldIndex)
+    Public Function ColumnName(prmColumnIndex As integer) As string
+    Var temp As clDataField = Self.mStructure.FieldDefinition(prmColumnIndex)
 
     If temp = Nothing Then Return ""
 
@@ -119,8 +119,8 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Public Function FieldType(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.Structure.FieldDefinition(prmFieldIndex)
+    Public Function ColumnType(prmColumnIndex As integer) As string
+    Var temp As clDataField = Self.mStructure.FieldDefinition(prmColumnIndex)
 
     If temp = Nothing Then Return ""
 
@@ -133,11 +133,11 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Public Sub AppendDataRow(values() As Object)
 
     Var valuesLastIndex As Integer = values.LastIndex
-    Var storageLastIndex As Integer = Self.Structure.LastIndex()
+    Var storageLastIndex As Integer = Self.mStructure.LastIndex()
     Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
 
     Var temprow() As Object
-    temprow.Resize(Self.Structure.Count())
+    temprow.Resize(Self.mStructure.Count())
 
     For i As Integer = 0 To minimumlastIndex
       temprow[i] = values[i]
@@ -145,25 +145,25 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Next
 
     For i As Integer = minimumlastIndex + 1 To storageLastIndex
-      temprow.Append(Self.Structure.DefaultValue(i))
+      temprow.Append(Self.mStructure.DefaultValue(i))
 
     Next
 
-    Data.Append(temprow)
+    Self.mData.Append(temprow)
 
     Return
 
     End Sub
-    Public Sub AppendField(prmFieldDefinition As clDataField)
+    Public Sub AppendColumn(prmFieldDefinition As clDataField)
 
-    If Self.Structure = Nothing Then
-      Self.Structure = New clDataStructure()
+    If Self.mStructure = Nothing Then
+      Self.mStructure = New clDataStructure()
 
     End If
 
     Var tempName As String = prmFieldDefinition.Name()
 
-    If Self.Structure.HasField(tempName) Then
+    If Self.mStructure.HasField(tempName) Then
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
         , cstErrFieldAlreadyDefined _
         , tempName _
@@ -173,7 +173,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
       Return
     End If
 
-    Self.Structure.AppendFieldDefinition(prmFieldDefinition)
+    Self.mStructure.AppendFieldDefinition(prmFieldDefinition)
 
     Return
 
@@ -185,9 +185,24 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Return False
 
     End Function
-    Public Function FieldIndex(prmFieldName As string) As integer
+    Public Function ColumnIndex(prmColumnName As string) As integer
 
-    Return Self.Structure.FieldIndex(prmfieldname)
+    Return Self.mStructure.ColumnIndex(prmColumnName)
+
+    End Function
+    Public Function LastColumnIndex() As integer
+
+    Return Self.mStructure.LastIndex()
+
+    End Function
+    Public Function ColumnDisplayName(prmColumnIndex As integer) As string
+    Var temp As clDataField = Self.mStructure.FieldDefinition(prmColumnIndex)
+
+    If temp = Nothing Then Return ""
+
+    Return temp.DisplayName()
+
+
 
     End Function
 End Class
