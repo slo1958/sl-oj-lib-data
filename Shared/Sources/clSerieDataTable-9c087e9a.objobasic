@@ -83,7 +83,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Protected Property MainMaskDataSerie As clBooleanDataSerie
   Public Const cstIndexSerieName As string = "SYS$Index"
   Public Const cstMaskSerieName As string = "SYS$RowMask"
-    Public Function GetDataSerie(prmSerieIndex As integer) As clAbstractDataSerie
+    Public Function DataSerie(prmSerieIndex As integer) As clAbstractDataSerie
 
     If prmSerieIndex = cstIndexSerieIndex Then Return Self.IndexDataSerie
     If prmSerieIndex = cstMaskSerieIndex Then Return Self.MainMaskDataSerie
@@ -118,8 +118,8 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Var unusedFields As Integer = prmRow.Count()
 
     For i As Integer = 0 To Self.mDataSeries.LastIndex
-      Var fieldname As String = Self.mDataSeries[i].Name()
-      Var srcFieldIndex As Integer = prmRow.FieldIndex(fieldname)
+      Var tmpfieldname As String = Self.mDataSeries[i].Name()
+      Var srcFieldIndex As Integer = prmRow.FieldIndex(tmpfieldname)
 
       If srcFieldIndex >= 0 Then
         Self.mDataSeries[i].AppendItem(prmRow.Field(srcFieldIndex))
@@ -149,7 +149,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return
 
     End Sub
-    Public Function GetDataSerie(prmSerieName As string) As clAbstractDataSerie
+    Public Function DataSerie(prmSerieName As string) As clAbstractDataSerie
 
     Var tempIndex As Integer = Self.FieldIndex(prmSerieName)
 
@@ -246,7 +246,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End Function
     Public Sub EnableFilter(prmMaskSerieName As string)
 
-    Var tmpSerieIndex As Integer = Self.GetUserMaskDataSerieIndex(prmMaskSerieName)
+    Var tmpSerieIndex As Integer = Self.UserMaskDataSerieIndex(prmMaskSerieName)
 
     If tmpSerieIndex < 0 Then
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
@@ -265,7 +265,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End Sub
     Public Sub DisableFilter(prmMaskSerieName As string)
 
-    Var tmpSerieIndex As Integer = Self.GetUserMaskDataSerieIndex(prmMaskSerieName)
+    Var tmpSerieIndex As Integer = Self.UserMaskDataSerieIndex(prmMaskSerieName)
 
     If tmpSerieIndex < 0 Then
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
@@ -397,26 +397,26 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Public Function GetUniqueFieldName(prmBaseFieldName As string) As string
+    Public Function BuildUniqueFieldName(prmBaseFieldName As string) As string
 
-    Var FieldName As String = prmBaseFieldName
+    Var tempFieldName As String = prmBaseFieldName
     Var cntFieldCount As Integer = 1
     #
     # Make unique
     #
-    While Self.FieldIndex(FieldName) >= 0
-      FieldName = prmBaseFieldName + "_" + cntFieldCount.ToString()
+    While Self.FieldIndex(tempFieldName) >= 0
+      tempFieldName = prmBaseFieldName + "_" + cntFieldCount.ToString()
       cntFieldCount += 1
 
     Wend
 
-    Return FieldName
+    Return tempFieldName
 
 
     End Function
     Protected Property mUserMaskMode() As Boolean
   Public Const cstCannotFindMask As String = "Cannot find user mask data serie [%0] in table [%1]"
-    Public Function GetUserMaskDataSerieIndex(prmMaskSerieName As string) As integer
+    Public Function UserMaskDataSerieIndex(prmMaskSerieName As string) As integer
 
     If Self.mUserMaskMode.Count = 0 Then Return -1
 
@@ -476,7 +476,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Return
     End Sub
-    Public Function GetUserMaskDataSerie(prmMaskSerieName As string) As clBooleanDataSerie
+    Public Function UserMaskDataSerie(prmMaskSerieName As string) As clBooleanDataSerie
 
     If Self.mUserMaskMode.Count = 0 Then Return Nothing
 
@@ -500,6 +500,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Next
 
     Return -1
+
+    End Function
+    Public Function FieldName(prmFieldIndex As integer) As string
+
+    Return Self.mDataSeries[prmFieldIndex].Name()
 
     End Function
 End Class

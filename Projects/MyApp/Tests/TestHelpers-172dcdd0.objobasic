@@ -29,11 +29,11 @@ Module TestHelpers
     # structure
     For i As Integer = 0 To act_cols - 1
 
-      Var exp_name As String = Expected.GetDataSerie(i).Name()
-      Var act_name As String = Actual.GetDataSerie(i).Name()
+      Var exp_name As String = Expected.DataSerie(i).Name()
+      Var act_name As String = Actual.DataSerie(i).Name()
 
-      Var exp_type As String = Expected.GetDataSerie(i).DataType()
-      Var act_type As String = Actual.GetDataSerie(i).DataType()
+      Var exp_type As String = Expected.DataSerie(i).DataType()
+      Var act_type As String = Actual.DataSerie(i).DataType()
 
       assert.Equal(exp_name, act_name, "Column [" + i.ToString() + "] Name")
       assert.Equal(exp_type, act_type, "Column [" + i.ToString() + "] Type")
@@ -223,11 +223,11 @@ Module TestHelpers
     # structure
     For i As Integer = 0 To act_cols - 1
 
-      Var exp_name As String = Expected.GetFieldName(i)
-      Var act_name As String = Actual.GetFieldName(i)
+      Var exp_name As String = Expected.FieldName(i)
+      Var act_name As String = Actual.FieldName(i)
 
-      Var exp_type As String = Expected.GetFieldType(i)
-      Var act_type As String = Actual.GetFieldType(i)
+      Var exp_type As String = Expected.FieldType(i)
+      Var act_type As String = Actual.FieldType(i)
 
       assert.Equal(exp_name, act_name, "Column [" + i.ToString() + "] Name")
       assert.Equal(exp_type, act_type, "Column [" + i.ToString() + "] Type")

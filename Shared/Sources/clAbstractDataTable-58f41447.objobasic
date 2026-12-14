@@ -107,4 +107,6 @@ Public Abstract Class clAbstractDataTable
 
     End Sub
   Public Const cstValuesIgnoredDuringAppend As string = "%0 value(s) ignored during append"
+    Public Abstract Function CountRows() As integer
+    Public Abstract Function FieldName(prmFieldIndex As integer) As string
 End Class

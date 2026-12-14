@@ -13,7 +13,7 @@ Public Class clIteratorByDataSeries Implements Iterator
       Return False
 
     Else
-      Current = DataTable.GetDataSerie(CurrentDataSerie)
+      Current = DataTable.DataSerie(CurrentDataSerie)
       CurrentDataSerie = CurrentDataSerie + 1
 
       Return True

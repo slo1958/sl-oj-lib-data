@@ -37,8 +37,8 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     temprow.Resize(Self.Structure.Count())
 
     For i As Integer = 0 To Self.Structure.LastIndex()
-      Var fieldname As String = Self.Structure.FieldName(i)
-      Var srcFieldIndex As Integer = prmRow.FieldIndex(fieldname)
+      Var tmpfieldname As String = Self.Structure.FieldName(i)
+      Var srcFieldIndex As Integer = prmRow.FieldIndex(tmpfieldname)
 
       If srcFieldIndex >= 0 Then
         temprow[i] = prmRow.Field(srcFieldIndex)
@@ -110,7 +110,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     If Self.Structure = Nothing Then Return 0
     Return Self.Structure.Count()
     End Function
-    Public Function GetFieldName(prmFieldIndex As integer) As string
+    Public Function FieldName(prmFieldIndex As integer) As string
     Var temp As clDataField = Self.Structure.FieldDefinition(prmFieldIndex)
 
     If temp = Nothing Then Return ""
@@ -119,7 +119,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Public Function GetFieldType(prmFieldIndex As integer) As string
+    Public Function FieldType(prmFieldIndex As integer) As string
     Var temp As clDataField = Self.Structure.FieldDefinition(prmFieldIndex)
 
     If temp = Nothing Then Return ""

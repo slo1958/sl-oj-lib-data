@@ -100,7 +100,7 @@ Class Window1 Inherits Window
 
     Next
 
-    Var myserie As clAbstractDataSerie = tbl.GetDataSerie(clSerieDataTable.cstIndexSerieIndex)
+    Var myserie As clAbstractDataSerie = tbl.DataSerie(clSerieDataTable.cstIndexSerieIndex)
     Label1.Text = myserie.LastIndex().ToString()
 
 
