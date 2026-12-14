@@ -116,4 +116,16 @@ Public Abstract Class clAbstractDataSerie
     Return
 
     End Sub
+    Public Function Tag() As string
+    Return Self.mTag
+
+    End Function
+    Protected Property mTag As String
+    Public Sub SetTag(prmTagValue As string)
+
+    Self.mTag = prmTagValue
+
+    Return
+
+    End Sub
 End Class

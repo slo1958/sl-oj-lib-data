@@ -1,0 +1,23 @@
+Public Class clRowDataRow
+
+    Public Property mDataCell() As object
+    Public Constructor(prmCount As integer)
+
+    Self.mDataCell.Resize(prmCount)
+
+    End Constructor
+    Public Sub SetCell(prmIndex As integer, prmValue As Object)
+    Self.mDataCell[prmIndex] = prmValue
+
+    Return
+
+    End Sub
+    Public Function Cell(prmIndex As integer) As object
+    Return Self.mDataCell[prmIndex]
+
+    End Function
+    Public Function LastIndex() As integer
+    Return mDataCell.LastIndex
+
+    End Function
+End Class

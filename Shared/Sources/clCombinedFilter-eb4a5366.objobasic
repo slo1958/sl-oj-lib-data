@@ -1,0 +1,134 @@
+Public Class clCombinedFilter
+
+    Public Sub AddMaskDataSerie(prmSource As clBooleanDataSerie)
+
+    Self.internal_AddMask(prmSource)
+
+    End Sub
+    Public Sub AddMaskDataSerie(prmSourceData As clAbstractDataSerie, prmValue As object, prmUseExclusion As Boolean)
+    Var tmpName As String = Self.BuildName(prmSourceData.Name(), prmValue, prmUseExclusion)
+
+    Var tmpSerie As New clBooleanDataSerie(tmpName)
+
+    For i As Integer = 0 To prmSourceData.LastIndex()
+      Var tmpCompare As Boolean = ((prmSourceData.Item(i) = prmValue) Xor prmUseExclusion)
+
+      tmpSerie.AppendItem(tmpCompare)
+
+    Next
+
+    Self.internal_AddMask(tmpSerie)
+    End Sub
+    Protected Property mResults As clIntegerDataSerie
+    Constructor()
+    Self.mResults = New clIntegerDataSerie("Results")
+    Self.mResults.SetDefaultValue(0)
+
+    End Constructor
+    Protected Property mIndividualFilters() As clBooleanDataSerie
+    Private Sub internal_AddMask(prmMask As clBooleanDataSerie)
+
+    If Self.mResults.Count() = 0 Then
+      # first time we add a mask, need to create the rows in the results DataSerie
+      # all values will be set to default
+      Self.mResults.ResizeTo(prmMask.Count())
+
+    ElseIf Self.HasMatchingSerie(prmMask.Name()) Then
+      mdHelpers.DataLibLogs().WriteWarning(CurrentMethodname() _
+        , cstSerieAlreadyDefine _
+        , prmMask.name() )
+      Return
+
+    End If
+
+    For i As Integer = 0 To prmMask.LastIndex()
+      If prmMask.NativeItem(i) Then
+        Self.mResults.SetElement(i, Self.mResults.NativeItem(i) + 1)
+
+      End If
+
+    Next
+
+    Self.mIndividualFilters.Append(prmMask)
+
+    End Sub
+    Public Function IsHidden(prmRowIndex As integer) As Boolean
+
+    Return Self.mResults.NativeItem(prmrowindex) = Self.mIndividualFilters.Count
+
+    End Function
+    Private Sub internal_DeleteMaskFromResults(prmMask As clBooleanDataSerie)
+
+    For i As Integer = 0 To prmMask.LastIndex()
+      If prmMask.NativeItem(i) Then
+        Self.mResults.SetElement(i, Self.mResults.NativeItem(i) - 1)
+
+      End If
+
+    Next
+
+    End Sub
+    Public Sub RemoveMaskDataSerie(prmSerieName As string)
+    Var tmp() As clBooleanDataSerie = FindMatchingSeries(prmSerieName, True)
+
+    For i As Integer = 0 To tmp.LastIndex
+      Self.internal_DeleteMaskFromResults(tmp[i])
+
+    Next
+
+
+    End Sub
+    Protected Function FindMatchingSeries(prmSerieName As string, prmRemoveFromCollection As Boolean) As clBooleanDataSerie()
+    Var results() As clBooleanDataSerie
+    Var indexes() As Integer
+
+    For i As Integer = 0 To Self.mIndividualFilters.LastIndex
+      If Self.mIndividualFilters[i].Name() = prmSerieName Then
+        indexes.Append(i)
+        results.Append(Self.mIndividualFilters[i])
+      End If
+
+    Next
+
+    If prmRemoveFromCollection Then
+      For i As Integer = indexes.LastIndex DownTo 0
+        Self.mIndividualFilters.RemoveAt(indexes[i])
+
+      Next
+
+    End If
+
+
+    Return results
+
+
+    End Function
+    Public Sub RemoveMaskDataSerie(prmSourceDataName As string, prmValue As object, prmUseExclusion As Boolean)
+    Var tmpName As String = Self.BuildName(prmSourceDataName, prmValue, prmUseExclusion)
+
+    Var tmp() As clBooleanDataSerie = FindMatchingSeries(tmpName, True)
+
+    For i As Integer = 0 To tmp.LastIndex
+      Self.internal_DeleteMaskFromResults(tmp[i])
+
+    Next
+
+
+    End Sub
+    Private Function BuildName(prmSourceDataName As string, prmValue As object, prmUseExclusion As Boolean) As string
+    Return prmSourceDataName + If(prmUseExclusion, "<>", "=") + prmValue.ToString()
+
+    End Function
+    Public Function HasMatchingSerie(prmSerieName As string) As Boolean
+
+    For i As Integer = 0 To Self.mIndividualFilters.LastIndex
+      If Self.mIndividualFilters[i].Name() = prmSerieName Then Return True
+
+    Next
+
+    Return false
+
+
+    End Function
+  Public Const cstSerieAlreadyDefine As string = "Filter serie [%0] already defined."
+End Class

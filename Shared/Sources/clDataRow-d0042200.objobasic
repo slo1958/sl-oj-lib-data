@@ -17,7 +17,7 @@ Public Class clDataRow
 
 
     End Constructor
-    Public Sub SetField(prmColumnName As string, prmFieldValue As object)
+    Public Sub SetFieldValue(prmColumnName As string, prmFieldValue As object)
 
     # the called method will derive the field type from the value
     Self.internal_setField(prmColumnName, "", prmFieldValue)
@@ -26,7 +26,7 @@ Public Class clDataRow
 
     End Sub
     Protected Property DataStructure As clDataStructure
-    Public Function Field(prmColumnName As string) As object
+    Public Function FieldValue(prmColumnName As string) As object
 
     Try
       Return Self.FieldsValue[Self.ColumnIndex(prmColumnName)]
@@ -39,7 +39,7 @@ Public Class clDataRow
 
 
     End Function
-    Public Sub SetField(prmColumnIndex As integer, prmFieldValue As object)
+    Public Sub SetFieldValue(prmColumnIndex As integer, prmFieldValue As object)
 
     Try
       Self.FieldsValue[prmColumnIndex] = prmFieldValue
@@ -57,7 +57,7 @@ Public Class clDataRow
     Return
 
     End Sub
-    Public Function Field(prmColumnIndex As integer) As object
+    Public Function FieldValue(prmColumnIndex As integer) As object
     Try
       Return Self.FieldsValue[prmColumnIndex]
 
@@ -177,7 +177,7 @@ Public Class clDataRow
     Return results.Join(" - ")
 
     End Function
-    Public Sub SetField(prmColumnName As string, prmColumnType As string, prmFieldValue As object)
+    Public Sub SetFieldValue(prmColumnName As string, prmColumnType As string, prmFieldValue As object)
 
     Self.internal_setField(prmColumnName, prmColumnType, prmFieldValue)
 
@@ -237,6 +237,11 @@ Public Class clDataRow
 
     Return Self.FieldsValue.Count
 
+
+    End Function
+    Public Function ColumnDisplayName(prmColumnIndex As integer) As string
+
+    Return Self.DataStructure.ColumnDisplayName(prmColumnIndex)
 
     End Function
 End Class

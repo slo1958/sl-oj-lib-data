@@ -122,7 +122,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
       Var srcColumnIndex As Integer = prmRow.ColumnIndex(tmpColumnName)
 
       If srcColumnIndex >= 0 Then
-        Self.mDataSeries[i].AppendItem(prmRow.Field(srcColumnIndex))
+        Self.mDataSeries[i].AppendItem(prmRow.FieldValue(srcColumnIndex))
         unusedFields -= 1
 
       Else
@@ -365,7 +365,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
       results.InsertFieldDefinition(0, Self.IndexDataSerie.FieldDefinition())
       ColumnIndexOffset = 1
-      results.SetField(0, Self.IndexDataSerie.NativeItem(prmRowIndex))
+      results.SetFieldValue(0, Self.IndexDataSerie.NativeItem(prmRowIndex))
 
 
       results.LockStructure()
@@ -380,7 +380,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     For i As Integer = 0 To self.mDataSeries.LastIndex
       Var fieldValue As Object = self.mDataSeries[i].Item(prmRowIndex)
 
-      results.SetField(ColumnIndexOffset + i, fieldValue)
+      results.SetFieldValue(ColumnIndexOffset + i, fieldValue)
 
     Next
 

@@ -88,7 +88,7 @@ Class Window1 Inherits Window
       Var idxRow As Integer = Listbox1.AddRow()
 
       For idxCol As Integer = 0 To dr.LastIndex()
-        listbox1.SetCellText(idxRow, idxCol, dr.Field(idxCol).ToString())
+        listbox1.SetCellText(idxRow, idxCol, dr.FieldValue(idxCol).ToString())
 
       Next
 

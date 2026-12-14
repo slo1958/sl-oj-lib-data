@@ -33,34 +33,32 @@ Public Class clRowDataTable Inherits clAbstractDataTable
       Return
     End If
 
-    Var temprow() As object
-    temprow.Resize(Self.mStructure.Count())
+    Var temprow As New clRowDataRow(Self.mStructure.Count())
 
     For i As Integer = 0 To Self.mStructure.LastIndex()
       Var tmpColumnName As String = Self.mStructure.ColumnName(i)
       Var srcColumnIndex As Integer = prmRow.ColumnIndex(tmpColumnName)
 
       If srcColumnIndex >= 0 Then
-        temprow[i] = prmRow.Field(srcColumnIndex)
+        temprow.SetCell(i, prmRow.FieldValue(srcColumnIndex))
 
       End If
 
     Next
 
-    self.mData.Append(temprow)
+    Self.mDataRows.Append(temprow)
 
     Return
 
     End Sub
-    Protected Property mData As array(of array(of object))
+    Protected Property mDataRows() As clRowDataRow
     Public Function CountRows() As integer
 
-    Return Self.mData.Count
+    Return Self.mDataRows.Count
 
 
     End Function
     Public Function DataRow(prmRowIndex As integer, prmWithIndex As Boolean) As clDataRow
-
 
     Var results As clDataRow
 
@@ -74,7 +72,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
       results.InsertFieldDefinition(0, indexField)
       ColumnIndexOffset = 1
-      results.SetField(0, prmRowIndex)
+      results.SetFieldValue(0, prmRowIndex)
 
       results.LockStructure()
 
@@ -84,12 +82,12 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     End If
 
-    Var tempRow() As Object = Self.mData[prmRowIndex]
+    Var tempRow As clRowDataRow = Self.mDataRows[prmRowIndex]
 
-    For i As Integer = 0 To tempRow.LastIndex
-      Var fieldValue As Object = tempRow[i]
+    For i As Integer = 0 To tempRow.LastIndex()
+      Var fieldValue As Object = tempRow.Cell(i)
 
-      results.SetField(ColumnIndexOffset + i, fieldValue)
+      results.SetFieldValue(ColumnIndexOffset + i, fieldValue)
 
     Next
 
@@ -102,7 +100,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     If Self.CountRows() = 0 Then Return -1
 
-    Return Self.mData.LastIndex
+    Return Self.mDataRows.LastIndex
 
     End Function
     Public Function CountColumns() As integer
@@ -136,20 +134,19 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Var storageLastIndex As Integer = Self.mStructure.LastIndex()
     Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
 
-    Var temprow() As Object
-    temprow.Resize(Self.mStructure.Count())
+    Var temprow As New clRowDataRow(Self.mStructure.Count())
 
     For i As Integer = 0 To minimumlastIndex
-      temprow[i] = values[i]
+      temprow.SetCell(i, values[i])
 
     Next
 
     For i As Integer = minimumlastIndex + 1 To storageLastIndex
-      temprow.Append(Self.mStructure.DefaultValue(i))
+      temprow.SetCell(i, Self.mStructure.DefaultValue(i))
 
     Next
 
-    Self.mData.Append(temprow)
+    Self.mDataRows.Append(temprow)
 
     Return
 
@@ -174,6 +171,8 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     End If
 
     Self.mStructure.AppendFieldDefinition(prmFieldDefinition)
+
+    Self.UpdateDataStore()
 
     Return
 
@@ -205,4 +204,6 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
 
     End Function
+    Private Sub UpdateDataStore()
+    End Sub
 End Class

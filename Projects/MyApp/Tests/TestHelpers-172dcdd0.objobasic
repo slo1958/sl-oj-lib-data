@@ -70,7 +70,7 @@ Module TestHelpers
       For colIndex As Integer = 0 To exp_cols - 1
         Var col_msg As String = "Col" + colIndex.ToString()
 
-        assert.Equal(exp_row.Field(colIndex), act_row.Field(colIndex), row_msg + " " + col_msg + " " + message)
+        assert.Equal(exp_row.FieldValue(colIndex), act_row.FieldValue(colIndex), row_msg + " " + col_msg + " " + message)
 
 
       Next # columns
@@ -190,7 +190,7 @@ Module TestHelpers
       For colIndex As Integer = 0 To exp_cols - 1
         Var col_msg As String = "Col" + colIndex.ToString()
 
-        assert.Equal(exp_row.Field(colIndex), act_row.Field(colIndex), row_msg + " " + col_msg + " " + message)
+        assert.Equal(exp_row.FieldValue(colIndex), act_row.FieldValue(colIndex), row_msg + " " + col_msg + " " + message)
 
 
       Next # columns

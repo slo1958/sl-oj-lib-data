@@ -158,4 +158,13 @@ Public Class clDataStructure Implements Iterable
     Return temp.DefaultValue()
 
     End Function
+    Public Function ColumnDisplayName(prmColumnIndex As integer) As string
+    Var temp As clDataField = Self.FieldDefinition(prmColumnIndex)
+
+    If temp = Nothing Then Return ""
+
+    Return temp.DisplayName()
+
+
+    End Function
 End Class

@@ -44,7 +44,7 @@ Public Module BaseTableExtensions
     For x As Integer = 0 To prmKeyFields.LastIndex
       # For Each x As Integer In serieIndexes
       If x >= 0 Then
-        outrow.SetField(x, indexRow.GetKey(x))
+        outrow.SetFieldValue(x, indexRow.GetKey(x))
 
       End If
 
@@ -52,7 +52,7 @@ Public Module BaseTableExtensions
 
     Var nbSourceRows As Integer = indexRow.GetAllIndexes().Count
 
-    outrow.SetField(cntColumnName, nbSourceRows)
+    outrow.SetFieldValue(cntColumnName, nbSourceRows)
 
     results.AppendDataRow(outrow)
 
@@ -140,7 +140,7 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
     #
     For x As Integer = 0 To prmKeyFields.LastIndex
       If x >= 0 Then
-        outrow.SetField(x, indexRow.GetKey(x))
+        outrow.SetFieldValue(x, indexRow.GetKey(x))
 
       End If
 
@@ -151,7 +151,7 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
     #
     Var nbSourceRows As Integer = indexRow.GetAllIndexes().Count
 
-    outrow.SetField(cntColumnName, nbSourceRows)
+    outrow.SetFieldValue(cntColumnName, nbSourceRows)
 
     #
     # Extract measure arrays
@@ -178,7 +178,7 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
         Var idxout As Integer = prmKeyFields.Count + x + 1
 
         # put the results in the output row
-        outrow.SetField(idxout, res)
+        outrow.SetFieldValue(idxout, res)
 
       Next
 
@@ -218,7 +218,7 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
         indexkeys.Append("")
 
       Else
-        indexkeys.Append(r.Field(x + 1).ToString())
+        indexkeys.Append(r.FieldValue(x + 1).ToString())
 
       End If
 
@@ -229,13 +229,13 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
         values.Append(0)
 
       Else
-        values.Append(Double(r.Field(x + 1)))
+        values.Append(Double(r.FieldValue(x + 1)))
 
       End If
 
     Next
 
-    tempIndex.AddIndexEntry(indexkeys, Integer(r.Field(0)), values)
+    tempIndex.AddIndexEntry(indexkeys, Integer(r.FieldValue(0)), values)
 
   Next
 

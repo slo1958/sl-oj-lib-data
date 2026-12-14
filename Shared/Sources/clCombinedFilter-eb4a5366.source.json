@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clCombinedFilter",
+  "Id": "eb4a5366-706b-48a8-b8ad-68ece1fa0fd0",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/combinedColumnFiltering",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clCombinedFilter-eb4a5366.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

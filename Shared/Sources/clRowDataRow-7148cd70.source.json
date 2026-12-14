@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clRowDataRow",
+  "Id": "7148cd70-682c-445f-9088-53346ae775b7",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables/Implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clRowDataRow-7148cd70.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

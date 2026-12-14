@@ -21,6 +21,7 @@
     "sl-oj-lib-data/lib-data-core/data-series/Implementations",
     "sl-oj-lib-data/lib-data-core/data-structures",
     "sl-oj-lib-data/lib-data-core/data-tables",
+    "sl-oj-lib-data/lib-data-core/data-tables/combinedColumnFiltering",
     "sl-oj-lib-data/lib-data-core/data-tables/Extensions",
     "sl-oj-lib-data/lib-data-core/data-tables/Implementations",
     "sl-oj-lib-data/lib-data-core/data-tables/Iterations",

@@ -78,7 +78,7 @@ Public Abstract Class clAbstractDataTable
         Var srcIndex As Integer = TargetToSourceIndex[destIndex]
 
         If srcIndex >= 0 Then
-          destRow.SetField(destIndex, sourceRow.Field(srcIndex))
+          destRow.SetFieldValue(destIndex, sourceRow.FieldValue(srcIndex))
         End If
 
       Next
