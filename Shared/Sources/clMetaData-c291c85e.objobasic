@@ -2,9 +2,17 @@ Public Class clMetaData
 
     Public Property History() As clMetaDataEntry
     Public Sub Add(prmWho As string, prmWhat As string)
-    History.Append(new clMetaDataEntry(prmWho, prmWhat))
+    Self.History.Append(new clMetaDataEntry(prmWho, prmWhat))
     End Sub
     Public Function Count() As integer
     return History.Count
     End Function
+    Public Sub AddWithTemplate(prmWho As string, prmWhatTemplate As string, prmValues() As string)
+
+    Var tempMessage As String = mdHelpers.ReplaceItems(prmWhatTemplate, prmValues)
+
+    self.History.Append(New clMetaDataEntry(prmWho, tempMessage))
+
+    Return
+    End Sub
 End Class

@@ -1,12 +1,12 @@
 Public Module BaseTableExtensions
 
   ## Return the list of distinct combinations of selected fields
-  Public Function GetDistinct(Extends s As clDataTable, prmKeyFields() As string) As clDataTable
+  Public Function GetDistinct(Extends s As clSerieDataTable, prmKeyFields() As string) As clSerieDataTable
 
   #
   # Create output data table
   #
-  Var results As New clDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct , s.Name))
+  Var results As New clSerieDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct , s.Name()))
 
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
@@ -64,12 +64,12 @@ Public Module BaseTableExtensions
 
   End Function
 Public Const cstRowCountFieldName As string = "SYS$Count"
-  Public Function GetGroupBy(Extends s As clDataTable, prmKeyFields() As string, prmAggregExpressions() As string) As clDataTable
+  Public Function GetGroupBy(Extends s As clSerieDataTable, prmKeyFields() As string, prmAggregExpressions() As string) As clSerieDataTable
 
   #
   # Create output data table
   #
-  Var results As New clDataTable(BuildFullTableName(cstTablenamePrefixGetGroupBy , s.Name))
+  Var results As New clSerieDataTable(BuildFullTableName(cstTablenamePrefixGetGroupBy , s.Name()))
 
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountFieldName)
@@ -159,26 +159,26 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
     If tempAggrFields.Count > 0 Then
       For x As Integer = 0 To tempAggrExpr.LastIndex
 
-        # get the aggrgation information
-        Var s() As String = tempAggrExpr[x]
+        # get the aggregation information
+        Var aginf() As String = tempAggrExpr[x]
 
         # get the index of the field to aggregate in the indexstore output
-        Var y As Integer = Integer.Parse(s[3])
+        Var y As Integer = Integer.Parse(aginf[3])
 
         # get the mode of aggregration
-        Var m As mdAggregate.AggrMode = mdAggregate.GetAggrMode(s[1])
+        Var agmode As mdAggregate.AggrMode = mdAggregate.GetAggrMode(aginf[1])
 
         # get the values to aggregate
-        Var a() As Double = indexRow.GetAccumulator(y)
+        Var agval() As Double = indexRow.GetAccumulator(y)
 
         # aggregate the values
-        Var res As Double = mdAggregate.Aggregate(m, a)
+        Var res As Double = mdAggregate.Aggregate(agmode, agval)
 
         # index of the field in the output row
-        Var z As Integer = prmKeyFields.Count + x + 1
+        Var idxout As Integer = prmKeyFields.Count + x + 1
 
         # put the results in the output row
-        outrow.SetField(z, res)
+        outrow.SetField(idxout, res)
 
       Next
 
@@ -190,18 +190,18 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
 
   Return results
   End Function
-  Private Function BuildIndexStore(prmTbl As clDataTable, prmKeyFields() As string, prmAggregFields() As string) As clIndexStore
+  Private Function BuildIndexStore(prmTbl As clSerieDataTable, prmKeyFields() As string, prmAggregFields() As string) As clIndexStore
 
   Var keySerieIndexes() As Integer
   Var valueSerieIndexes() As Integer
 
   For Each f As String In prmKeyFields
-    keySerieIndexes.Append(prmTbl.SerieIndex(f))
+    keySerieIndexes.Append(prmTbl.FieldIndex(f))
 
   Next
 
   For Each f As String In prmAggregFields
-    valueSerieIndexes.Append(prmTbl.SerieIndex(f))
+    valueSerieIndexes.Append(prmTbl.FieldIndex(f))
 
   Next
 
@@ -218,7 +218,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
         indexkeys.Append("")
 
       Else
-        indexkeys.Append(r.GetField(x + 1).ToString())
+        indexkeys.Append(r.Field(x + 1).ToString())
 
       End If
 
@@ -229,20 +229,20 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
         values.Append(0)
 
       Else
-        values.Append(Double(r.GetField(x + 1)))
+        values.Append(Double(r.Field(x + 1)))
 
       End If
 
     Next
 
-    tempIndex.AddIndexEntry(indexkeys, Integer(r.GetField(0)), values)
+    tempIndex.AddIndexEntry(indexkeys, Integer(r.Field(0)), values)
 
   Next
 
   Return tempIndex
 
   End Function
-  Private Sub AddKeyFields(prmTable As clDataTable, prmKeyFields() As string)
+  Private Sub AddKeyFields(prmTable As clSerieDataTable, prmKeyFields() As string)
 
   #
   # Add data series matching key fields
@@ -255,7 +255,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   Return
 
   End Sub
-  Private Function AddCounterField(prmTable As clDataTable) As string
+  Private Function AddCounterField(prmTable As clSerieDataTable) As string
   # Add a field to hold the row counter
   #
   Var cntFieldName As String = prmTable.GetUniqueFieldName(cstRowCountFieldName)
@@ -267,7 +267,7 @@ Public Const cstRowCountFieldName As string = "SYS$Count"
   Return cntFieldName
 
   End Function
-  Public Sub Dump(Extends s As clDataTable)
+  Public Sub Dump(Extends s As clSerieDataTable)
 
   For rowindex As Integer = 0 To s.CountRows() - 1
 

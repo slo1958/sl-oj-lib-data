@@ -1,7 +1,7 @@
 Public Class TestDataTable Inherits TestCase
     Public Sub TestGroupBy_001()
 
-    Var t As New clDataTable("MyTable")
+    Var t As New clSerieDataTable("MyTable")
 
     t.AppendDataSerie(New clStringDataSerie("Country"))
     t.AppendDataSerie(New clStringDataSerie("City"))
@@ -14,9 +14,9 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataRow(["France", "Paris", 234])
     t.AppendDataRow(["Belgium", "Brussels", 123])
 
-    Var z As clDataTable = t.GetDistinct(["Country", "City"])
+    Var z As clSerieDataTable = t.GetDistinct(["Country", "City"])
 
-    Var exp As New clDataTable("Exp Mytable")
+    Var exp As New clSerieDataTable("Exp Mytable")
     exp.AppendDataSerie(New clStringDataSerie("Country"))
     exp.AppendDataSerie(New clStringDataSerie("City"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
@@ -24,13 +24,13 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "Brussels", 4])
     exp.AppendDataRow(["France", "Paris", 2])
 
-    TestHelpers.CheckTable(exp, z, "001")
+    TestHelpers.CheckTable(exp, z, "TestGroupBy_001")
 
     Return
     End Sub
     Public Sub TestGroupBy_002()
 
-    Var t As New clDataTable("MyTable")
+    Var t As New clSerieDataTable("MyTable")
 
     t.AppendDataSerie(New clStringDataSerie("Country"))
     t.AppendDataSerie(New clStringDataSerie("City"))
@@ -47,11 +47,11 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataRow(["France", "Lyon", 234])
     t.AppendDataRow(["Belgium", "Brussels", 123])
 
-    Var act As clDataTable
-    Var exp As clDataTable
+    Var act As clSerieDataTable
+    Var exp As clSerieDataTable
 
     act = t.GetDistinct(["Country"])
-    exp = New clDataTable("Exp Mytable")
+    exp = New clSerieDataTable("Exp Mytable")
 
     exp.AppendDataSerie(New clStringDataSerie("Country"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
@@ -59,11 +59,11 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", 7])
     exp.AppendDataRow(["France", 3])
 
-    TestHelpers.CheckTable(exp, act, "002A")
+    TestHelpers.CheckTable(exp, act, "TestGroupBy_002A")
 
     act = t.GetDistinct(["Country", "City"])
 
-    exp = New clDataTable("Exp Mytable")
+    exp = New clSerieDataTable("Exp Mytable")
     exp.AppendDataSerie(New clStringDataSerie("Country"))
     exp.AppendDataSerie(New clStringDataSerie("City"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
@@ -74,7 +74,7 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["France", "Paris", 2])
     exp.AppendDataRow(["France", "Lyon", 1])
 
-    TestHelpers.CheckTable(exp, act, "002B")
+    TestHelpers.CheckTable(exp, act, "TestGroupBy_002B")
 
 
 
@@ -82,7 +82,7 @@ Public Class TestDataTable Inherits TestCase
     End Sub
     Public Sub TestGroupBy_003()
 
-    Var t As New clDataTable("MyTable")
+    Var t As New clSerieDataTable("MyTable")
 
     t.AppendDataSerie(New clStringDataSerie("Country"))
     t.AppendDataSerie(New clStringDataSerie("City"))
@@ -99,11 +99,11 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataRow(["France", "Lyon", 234])
     t.AppendDataRow(["Belgium", "Brussels", 123])
 
-    Var act As clDataTable
-    Var exp As clDataTable
+    Var act As clSerieDataTable
+    Var exp As clSerieDataTable
 
     act = t.GetDistinct(["Country", "SomethingElse"])
-    exp = New clDataTable("Exp Mytable")
+    exp = New clSerieDataTable("Exp Mytable")
 
     exp.AppendDataSerie(New clStringDataSerie("Country"))
     exp.AppendDataSerie(New clStringDataSerie("SomethingElse"))
@@ -112,11 +112,11 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "", 7])
     exp.AppendDataRow(["France", "", 3])
 
-    TestHelpers.CheckTable(exp, act, "003A")
+    TestHelpers.CheckTable(exp, act, "TestGroupBy_003A")
 
     act = t.GetDistinct(["Country", "Something", "City"])
 
-    exp = New clDataTable("Exp Mytable")
+    exp = New clSerieDataTable("Exp Mytable")
     exp.AppendDataSerie(New clStringDataSerie("Country"))
     exp.AppendDataSerie(New clStringDataSerie("Something"))
     exp.AppendDataSerie(New clStringDataSerie("City"))
@@ -128,7 +128,7 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["France", "", "Paris", 2])
     exp.AppendDataRow(["France", "", "Lyon", 1])
 
-    TestHelpers.CheckTable(exp, act, "003B")
+    TestHelpers.CheckTable(exp, act, "TestGroupBy_003B")
 
 
 
@@ -136,7 +136,7 @@ Public Class TestDataTable Inherits TestCase
     End Sub
     Public Sub TestGroupBy_004()
 
-    Var t As New clDataTable("MyTable")
+    Var t As New clSerieDataTable("MyTable")
 
     t.AppendDataSerie(New clStringDataSerie("Country"))
     t.AppendDataSerie(New clStringDataSerie("City"))
@@ -149,9 +149,9 @@ Public Class TestDataTable Inherits TestCase
     t.AppendDataRow(["France", "Paris", 230])
     t.AppendDataRow(["Belgium", "Brussels", 130])
 
-    Var act As clDataTable = t.GetGroupBy(["Country", "Something"], ["sum:Sales", "Minimum:Sales", "Top=Maximum:Sales"])
+    Var act As clSerieDataTable = t.GetGroupBy(["Country", "Something"], ["sum:Sales", "Minimum:Sales", "Top=Maximum:Sales"])
 
-    Var exp As New clDataTable("expected")
+    Var exp As New clSerieDataTable("expected")
     exp.AppendDataSerie(New clStringDataSerie("Country"))
     exp.AppendDataSerie(New clStringDataSerie("Something"))
     exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
@@ -162,14 +162,14 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "", 4, 460.0, 100.0, 130.0])
     exp.AppendDataRow(["France", "", 2, 430.0, 200.0, 230.0])
 
-    TestHelpers.CheckTable(exp, act, "004")
+    TestHelpers.CheckTable(exp, act, "TestGroupBy_004")
 
 
     End Sub
     Public Sub TestUpdateTable_001()
-    Var exp As clDataTable = TestHelpers.GetTable1()
+    Var exp As clSerieDataTable = TestHelpers.GetTable1()
 
-    Var act As New clDataTable("MyTable")
+    Var act As New clSerieDataTable("MyTable")
 
     act.AppendDataSerie(New clStringDataSerie("Country"))
     act.AppendDataSerie(New clStringDataSerie("City"))
@@ -182,8 +182,360 @@ Public Class TestDataTable Inherits TestCase
     act.AppendDataRow(["France", "Paris", 230])
     act.AppendDataRow(["Belgium", "Brussels", 130])
 
-    TestHelpers.CheckTable(exp, act, "001")
+    TestHelpers.CheckTable(exp, act, "TestUpdateTable_001")
 
 
+    End Sub
+    Public Sub TestTableTransfer_001()
+
+    #
+    # Test witn identical and aligned structure
+    #
+
+    Var t1 As New clSerieDataTable("MyTable")
+
+    t1.AppendDataSerie(New clStringDataSerie("Country"))
+    t1.AppendDataSerie(New clStringDataSerie("City"))
+    t1.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Liege", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["France", "Lyon", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var ts1 As clDataStructure = t1.TableStructure()
+
+    Var ts2 As clDataStructure = ts1
+
+    Var t2 As New clRowDataTable("MyTable", ts2)
+
+    t2.AppendFromTable(t1)
+
+    Var t3 As New clSerieDataTable("MyTable")
+
+    t3.AppendDataSerie(New clStringDataSerie("Country"))
+    t3.AppendDataSerie(New clStringDataSerie("City"))
+    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t3.AppendFromTable(t2)
+
+    TestHelpers.CheckTable(t1, t3, "TestTableTransfer_001")
+    End Sub
+    Public Sub TestTableTransfer_002()
+
+    #
+    # Test witn identical but mis-aligned structure
+    #
+
+    Var t1 As New clSerieDataTable("MyTable")
+
+    t1.AppendDataSerie(New clStringDataSerie("Country"))
+    t1.AppendDataSerie(New clStringDataSerie("City"))
+    t1.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Liege", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["France", "Lyon", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var ts1 As clDataStructure = t1.TableStructure()
+
+    Var ts2 As New clDataStructure
+
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(0))
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(2))
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(1))
+
+    Var t2 As New clRowDataTable("MyTable", ts2)
+
+    t2.AppendFromTable(t1)
+
+    Var t3 As New clSerieDataTable("MyTable")
+
+    t3.AppendDataSerie(New clStringDataSerie("Country"))
+    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    t3.AppendDataSerie(New clStringDataSerie("City"))
+
+    t3.AppendFromTable(t2)
+
+    # build expected table
+    Var t4 As New clSerieDataTable("MyTable")
+
+    t4.AppendDataSerie(New clStringDataSerie("Country"))
+    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    t4.AppendDataSerie(New clStringDataSerie("City"))
+
+    t4.AppendDataRow(["Belgium", 123, "Brussels"])
+    t4.AppendDataRow(["Belgium", 123, "Liege"])
+    t4.AppendDataRow(["France", 234, "Paris"])
+    t4.AppendDataRow(["Belgium", 123, "Brussels"])
+    t4.AppendDataRow(["Belgium", 123, "Nivelles"])
+    t4.AppendDataRow(["Belgium", 123, "Brussels"])
+    t4.AppendDataRow(["France", 234, "Paris"])
+    t4.AppendDataRow(["Belgium", 123, "Nivelles"])
+    t4.AppendDataRow(["France", 234, "Lyon"])
+    t4.AppendDataRow(["Belgium", 123, "Brussels"])
+
+    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    End Sub
+    Public Sub TestTableTransfer_003()
+
+    #
+    # Test with different structure : test for string in target
+    #
+
+    Var t1 As New clSerieDataTable("MyTable")
+
+    t1.AppendDataSerie(New clStringDataSerie("Country"))
+    t1.AppendDataSerie(New clStringDataSerie("City"))
+    t1.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Liege", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["France", "Lyon", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var ts1 As clDataStructure = t1.TableStructure()
+
+    Var ts2 As New clDataStructure
+
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(0))
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(2))
+
+    Var t2 As New clRowDataTable("MyTable", ts2)
+
+    t2.AppendFromTable(t1)
+
+    Var t3 As New clSerieDataTable("MyTable")
+
+    t3.AppendDataSerie(New clStringDataSerie("Country"))
+    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+
+    t3.AppendFromTable(t2)
+
+    # build expected table
+    Var t4 As New clSerieDataTable("MyTable")
+
+    t4.AppendDataSerie(New clStringDataSerie("Country"))
+    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["France", 234, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["France", 234, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["France", 234, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+
+    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    End Sub
+    Public Sub TestTableTransfer_004()
+
+    #
+    # Test with different structure : test for string in target
+    #
+
+    Var t1 As New clSerieDataTable("MyTable")
+
+    t1.AppendDataSerie(New clStringDataSerie("Country"))
+    t1.AppendDataSerie(New clStringDataSerie("City"))
+    t1.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Liege", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["France", "Lyon", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var ts1 As clDataStructure = t1.TableStructure()
+
+    Var ts2 As New clDataStructure
+
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(0))
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(2))
+
+    Var t2 As New clRowDataTable("MyTable", ts2)
+
+    t2.AppendFromTable(t1)
+
+    Var t3 As New clSerieDataTable("MyTable")
+
+    t3.AppendDataSerie(New clStringDataSerie("Country"))
+    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    t3.AppendDataSerie(New clStringDataSerie("City"))
+
+    t3.AppendFromTable(t2)
+
+    # build expected table
+    Var t4 As New clSerieDataTable("MyTable")
+
+    t4.AppendDataSerie(New clStringDataSerie("Country"))
+    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    t4.AppendDataSerie(New clStringDataSerie("City"))
+
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["France", 234, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["France", 234, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+    t4.AppendDataRow(["France", 234, ""])
+    t4.AppendDataRow(["Belgium", 123, ""])
+
+    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    End Sub
+    Public Sub TestTableTransfer_005()
+
+    #
+    # Test with different structure : test for double in target
+    #
+
+    Var t1 As New clSerieDataTable("MyTable")
+
+    t1.AppendDataSerie(New clStringDataSerie("Country"))
+    t1.AppendDataSerie(New clStringDataSerie("City"))
+    t1.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Liege", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["France", "Lyon", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var ts1 As clDataStructure = t1.TableStructure()
+
+    Var ts2 As New clDataStructure
+
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(1))
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(0))
+
+    Var t2 As New clRowDataTable("MyTable", ts2)
+
+    t2.AppendFromTable(t1)
+
+    Var t3 As New clSerieDataTable("MyTable")
+
+    t3.AppendDataSerie(New clStringDataSerie("Country"))
+    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    t3.AppendDataSerie(New clStringDataSerie("City"))
+
+    t3.AppendFromTable(t2)
+
+    # build expected table
+    Var t4 As New clSerieDataTable("MyTable")
+
+    t4.AppendDataSerie(New clStringDataSerie("Country"))
+    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    t4.AppendDataSerie(New clStringDataSerie("City"))
+
+    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
+    t4.AppendDataRow(["Belgium", 0.0, "Liege"])
+    t4.AppendDataRow(["France", 0.0, "Paris"])
+    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
+    t4.AppendDataRow(["Belgium", 0.0, "Nivelles"])
+    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
+    t4.AppendDataRow(["France", 0.0, "Paris"])
+    t4.AppendDataRow(["Belgium", 0.0, "Nivelles"])
+    t4.AppendDataRow(["France", 0.0, "Lyon"])
+    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
+
+    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    End Sub
+    Public Sub TestTableTransfer_006()
+
+    #
+    # Test with different structure : test for integer in target
+    #
+
+    Var t1 As New clSerieDataTable("MyTable")
+
+    t1.AppendDataSerie(New clStringDataSerie("Country"))
+    t1.AppendDataSerie(New clStringDataSerie("City"))
+    t1.AppendDataSerie(New clIntegerDataSerie("Sales"))
+
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Liege", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["France", "Lyon", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var ts1 As clDataStructure = t1.TableStructure()
+
+    Var ts2 As New clDataStructure
+
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(1))
+    ts2.AppendFieldDefinition(ts1.FieldDefinition(0))
+
+    Var t2 As New clRowDataTable("MyTable", ts2)
+
+    t2.AppendFromTable(t1)
+
+    Var t3 As New clSerieDataTable("MyTable")
+
+    t3.AppendDataSerie(New clStringDataSerie("Country"))
+    t3.AppendDataSerie(New clIntegerDataSerie("Sales"))
+    t3.AppendDataSerie(New clStringDataSerie("City"))
+
+    t3.AppendFromTable(t2)
+
+    # build expected table
+    Var t4 As New clSerieDataTable("MyTable")
+
+    t4.AppendDataSerie(New clStringDataSerie("Country"))
+    t4.AppendDataSerie(New clIntegerDataSerie("Sales"))
+    t4.AppendDataSerie(New clStringDataSerie("City"))
+
+    t4.AppendDataRow(["Belgium", 0, "Brussels"])
+    t4.AppendDataRow(["Belgium", 0, "Liege"])
+    t4.AppendDataRow(["France", 0, "Paris"])
+    t4.AppendDataRow(["Belgium", 0, "Brussels"])
+    t4.AppendDataRow(["Belgium", 0, "Nivelles"])
+    t4.AppendDataRow(["Belgium", 0, "Brussels"])
+    t4.AppendDataRow(["France", 0, "Paris"])
+    t4.AppendDataRow(["Belgium", 0, "Nivelles"])
+    t4.AppendDataRow(["France", 0, "Lyon"])
+    t4.AppendDataRow(["Belgium", 0, "Brussels"])
+
+    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
     End Sub
 End Class

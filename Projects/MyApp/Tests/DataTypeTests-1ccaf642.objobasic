@@ -1,7 +1,4 @@
-Class NewTests Inherits TestCase
-      Sub TestExample()
-    Assert.True(True)
-      End Sub
+Public Class DataTypeTests Inherits TestCase
     Public Sub TestDataType()
 
     CheckType(New clAutoIncrementDataSerie("AutoIncrement"), clDataField.cstTypeInteger)
@@ -23,7 +20,7 @@ Class NewTests Inherits TestCase
     Var cur As String
     Var nam As String
 
-    cur = cl.GetDataType()
+    cur = cl.DataType()
     nam = cl.Name()
 
     assert.equal(exp, cur, nam)

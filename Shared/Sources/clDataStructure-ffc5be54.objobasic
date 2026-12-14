@@ -1,6 +1,6 @@
-Public Class clDataStructure
+Public Class clDataStructure Implements Iterable
 
-    Private Property FieldsDefinition() As clDataField
+    Private Property mFieldsDefinition() As clDataField
     Constructor()
 
     Return
@@ -8,9 +8,9 @@ Public Class clDataStructure
     End Constructor
     Public Function AppendFieldDefinition(prmFieldDefinition As clDataField) As Boolean
 
-    If Self.GetFieldDefinition(prmFieldDefinition.Name(), false) = Nothing Then
+    If Self.FieldDefinition(prmFieldDefinition.Name(), false) = Nothing Then
 
-      Self.FieldsDefinition.Append(prmFieldDefinition)
+      Self.mFieldsDefinition.Append(prmFieldDefinition)
 
       Return True
 
@@ -25,10 +25,10 @@ Public Class clDataStructure
     End Function
     Public Constructor(prmSourceStructure As clDataStructure)
 
-    Self.FieldsDefinition.Clear()
+    Self.mFieldsDefinition.Clear()
 
     For i As Integer = 0 To prmSourceStructure.LastIndex()
-      Self.AppendFieldDefinition(new clDataField(prmSourceStructure.GetFieldDefinition(i)))
+      Self.AppendFieldDefinition(new clDataField(prmSourceStructure.FieldDefinition(i)))
 
     Next
 
@@ -37,25 +37,27 @@ Public Class clDataStructure
     End Constructor
     Public Function Count() As integer
 
-    Return Self.FieldsDefinition.Count
+    Return   Self.mFieldsDefinition.Count
 
     End Function
     Public Function LastIndex() As integer
 
-    Return Self.FieldsDefinition.LastIndex
+    If Self.mFieldsDefinition.Count = 0 Then Return -1
+    Return Self.mFieldsDefinition.LastIndex
+
 
     End Function
-    Public Function GetFieldDefinition(prmFieldIndex As integer) As clDataField
+    Public Function FieldDefinition(prmFieldIndex As integer) As clDataField
 
     Try
-      Return Self.FieldsDefinition[prmFieldIndex]
+      Return Self.mFieldsDefinition[prmFieldIndex]
 
     Catch dummy As RuntimeException
 
       mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
         , cstWngFieldIndexOutOfBound _
         , prmFieldIndex.ToString() _
-        , FieldsDefinition.LastIndex.ToString() _
+        , self.mFieldsDefinition.LastIndex.ToString() _
         , dummy.Message _
         )
 
@@ -65,14 +67,12 @@ Public Class clDataStructure
 
     End Function
     ## Return the field definition object of the field matching the name passed as parameter
-    Public Function GetFieldDefinition(prmFieldName As String, WarningIfMissing As Boolean) As clDataField
+    Public Function FieldDefinition(prmFieldName As String, WarningIfMissing As Boolean) As clDataField
 
-    If FieldsDefinition.Count > 0 Then
+    Var tmpIndex As Integer = Self.FieldIndex(prmFieldName)
 
-      For i As Integer = 0 To FieldsDefinition.LastIndex
-        If Self.FieldsDefinition[i].Name() = prmFieldName Then Return Self.FieldsDefinition[i]
-
-      Next
+    If tmpIndex >= 0 Then
+      Return Self.mFieldsDefinition[tmpIndex]
 
     End If
 
@@ -92,9 +92,9 @@ Public Class clDataStructure
   Public Const cstWngCannotFindFieldDefinition As String = "Cannot find definition of field [%0]"
     Public Function InsertFieldDefinition(prmIndex As integer, prmFieldDefinition As clDataField) As Boolean
 
-    If Self.GetFieldDefinition(prmFieldDefinition.Name(), False) = Nothing Then
+    If Self.FieldDefinition(prmFieldDefinition.Name(), False) = Nothing Then
 
-      Self.FieldsDefinition.Insert(prmIndex, prmFieldDefinition)
+      Self.mFieldsDefinition.Insert(prmIndex, prmFieldDefinition)
 
       Return True
 
@@ -107,8 +107,8 @@ Public Class clDataStructure
 
 
     End Function
-    Public Function GetFieldName(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.GetFieldDefinition(prmFieldIndex)
+    Public Function FieldName(prmFieldIndex As integer) As string
+    Var temp As clDataField = Self.FieldDefinition(prmFieldIndex)
 
     If temp = Nothing Then Return ""
 
@@ -116,8 +116,8 @@ Public Class clDataStructure
 
 
     End Function
-    Public Function GetFieldType(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.GetFieldDefinition(prmFieldIndex)
+    Public Function FieldType(prmFieldIndex As integer) As string
+    Var temp As clDataField = Self.FieldDefinition(prmFieldIndex)
 
     If temp = Nothing Then Return ""
 
@@ -126,23 +126,36 @@ Public Class clDataStructure
 
 
     End Function
-    Public Function GetFieldDefinitions() As clDataField()
-
-    Var temp() As clDataField
-
-    For Each field As clDataField In Self.FieldsDefinition
-      temp.Append(New clDataField(field))
-
-    Next
-
-    Return temp
-
-
-
-    End Function
     Public Function HasField(prmFieldName As string) As Boolean
 
-    Return Self.GetFieldDefinition(prmFieldName, False) <> Nothing
+    Return Self.FieldDefinition(prmFieldName, False) <> Nothing
+
+    End Function
+    Public Function FieldIndex(prmFieldName As string) As integer
+
+    If Self.mFieldsDefinition.Count > 0 Then
+
+      For i As Integer = 0 To Self.mFieldsDefinition.LastIndex
+        If Self.mFieldsDefinition[i].Name() = prmFieldName Then Return i
+
+      Next
+
+    End If
+
+
+    Return -1
+
+    End Function
+    Public Function GetIterator() As clDataStructureIterator
+    Return New clDataStructureIterator(Self)
+
+    End Function
+    Public Function DefaultValue(prmFieldIndex As integer) As object
+    Var temp As clDataField = Self.FieldDefinition(prmFieldIndex)
+
+    If temp = Nothing Then Return ""
+
+    Return temp.DefaultValue()
 
     End Function
 End Class

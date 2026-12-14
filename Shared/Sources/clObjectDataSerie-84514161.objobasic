@@ -4,7 +4,7 @@ Public Abstract Class clObjectDataSerie Inherits clAbstractDataSerie
 
     Self.MetaData = New clMetaData
 
-    Self.FieldDefinition = New clDataField(prmSerieName, clDataField.cstTypeUndefined)
+    Self.mFieldDefinition = New clDataField(prmSerieName, clDataField.cstTypeUndefined)
 
     Return
 

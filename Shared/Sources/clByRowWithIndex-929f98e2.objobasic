@@ -1,10 +1,10 @@
 Public Class clByRowWithIndex Implements Iterable
 
-    Public Constructor(prmTable As clDataTable)
+    Public Constructor(prmTable As clSerieDataTable)
     Self.DataTable = prmTable
 
     End Constructor
-    Public Property DataTable As clDataTable
+    Public Property DataTable As clSerieDataTable
     Public Function GetIterator() As clTableIteratorByRows
     Return New clTableIteratorByRows(DataTable, True)
 

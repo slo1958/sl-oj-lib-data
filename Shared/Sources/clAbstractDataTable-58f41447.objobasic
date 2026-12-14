@@ -1,0 +1,110 @@
+Public Abstract Class clAbstractDataTable
+
+    Protected Property MetaData As clMetaData
+    ## Add an entry to the metadata associated with the datatable
+    Public Sub AppendMetaData(prmWho As string, prmWhat As string)
+
+    If Self.MetaData <> Nothing Then
+      Self.MetaData.Add(prmWho, prmWhat)
+
+    End If
+
+    Return
+
+    End Sub
+    Protected Property mName As String
+    Protected Property mDisplayName As String
+    Public Function Name() As string
+    Return Self.mName
+
+    End Function
+    Public Function DisplayName() As string
+
+    If Self.mDisplayName.Length > 0 Then Return Self.mDisplayName
+
+    Return Self.mName
+
+    End Function
+    Public Abstract Sub AppendField(prmFieldDefinition As clDataField)
+  Public Const cstUnimplementedMethod As string = "Method [%0] is not implemented."
+    Public Abstract Function RowIsHidden(prmRowIndex As integer) As Boolean
+    Public Constructor(prmTableName As string)
+
+    Self.mName = prmTableName
+    Self.mDisplayName = ""
+
+    Return
+
+
+    End Constructor
+    Public Abstract Function LastRowindex() As integer
+    Public Abstract Function DataRow(prmRowIndex As integer, prmWithIndex As Boolean) As clDataRow
+    Public Abstract Function TableStructure() As clDataStructure
+    Public Abstract Sub AppendDataRow(prmRow As clDataRow)
+    Public Abstract Sub AppendDataRow(values() As Object)
+    Public Sub SetDisplayName(prmDisplayName As string)
+
+    Self.mDisplayName = prmDisplayName
+
+    Self.AppendMetadata(CurrentMethodName(), cstUpdateDisplayName, Self.mName, prmDisplayName)
+
+    Return
+
+
+    End Sub
+    Public Abstract Sub FieldIndex(prmFieldName As string)
+    Public Sub AppendFromTable(prmSourceTable As clAbstractDataTable)
+    # 
+    # This method get datarows from the source table, 
+    # create a datarow For the destination table,
+    # appends the data row
+    #
+    Var TargetToSourceIndex() As Integer
+
+    Var tempTargetStructure As clDataStructure = Self.TableStructure()
+    Var tempSourceStructure As clDataStructure = prmSourceTable.TableStructure()
+
+    For Each f As clDataField In tempTargetStructure
+      TargetToSourceIndex.Append(tempSourceStructure.FieldIndex(f.Name()))
+
+    Next
+
+    Var rowCount As Integer
+
+    For Each sourceRow As clDataRow In New clByRow(prmSourceTable)
+      Var destRow As New clDataRow(Self.TableStructure())
+
+      For destIndex As Integer = 0 To TargetToSourceIndex.LastIndex
+        Var srcIndex As Integer = TargetToSourceIndex[destIndex]
+
+        If srcIndex >= 0 Then
+          destRow.SetField(destIndex, sourceRow.Field(srcIndex))
+        End If
+
+      Next
+
+      Self.AppendDataRow(destRow)
+      rowCount += 1
+
+    Next
+
+    Self.AppendMetaData(CurrentMethodName(), cstMetaMsgAppendTable, rowCount.ToString(), prmSourceTable.Name())
+
+    Return
+
+    End Sub
+  Public Const cstMetaMsgAppendTable As string = "cstMetaAppend %0 row(s) from table [%1]"
+    Public Const cstUpdateDisplayName As string = "Update display name of [%0] to [%1]"
+    ## Add an entry to the metadata associated with the dataSerie
+    Public Sub AppendMetadata(prmWho As string, prmWhatTemplate As string, ParamArray prmValues As string)
+
+    If Self.MetaData <> Nothing Then
+      Self.MetaData.AddWithTemplate(prmWho, prmWhatTemplate, prmValues)
+
+    End If
+
+    Return
+
+    End Sub
+  Public Const cstValuesIgnoredDuringAppend As string = "%0 value(s) ignored during append"
+End Class

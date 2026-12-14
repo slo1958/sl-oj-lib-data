@@ -1,6 +1,6 @@
 Module TestHelpers
 
-    Public Sub CheckTable(Expected As clDataTable, Actual As clDataTable, message As string)
+    Public Sub CheckTable(Expected As clSerieDataTable, Actual As clSerieDataTable, message As string)
 
     CheckTableGeometryAndStructure(Expected, Actual, Message)
 
@@ -8,7 +8,7 @@ Module TestHelpers
 
 
     End Sub
-    Public Sub CheckTableGeometryAndStructure(Expected As clDataTable, Actual As clDataTable, message As string)
+    Public Sub CheckTableGeometryAndStructure(Expected As clSerieDataTable, Actual As clSerieDataTable, message As string)
 
     # checking geometry
     Var exp_rows As Integer
@@ -32,8 +32,8 @@ Module TestHelpers
       Var exp_name As String = Expected.GetDataSerie(i).Name()
       Var act_name As String = Actual.GetDataSerie(i).Name()
 
-      Var exp_type As String = Expected.GetDataSerie(i).GetDataType()
-      Var act_type As String = Actual.GetDataSerie(i).GetDataType()
+      Var exp_type As String = Expected.GetDataSerie(i).DataType()
+      Var act_type As String = Actual.GetDataSerie(i).DataType()
 
       assert.Equal(exp_name, act_name, "Column [" + i.ToString() + "] Name")
       assert.Equal(exp_type, act_type, "Column [" + i.ToString() + "] Type")
@@ -46,7 +46,7 @@ Module TestHelpers
 
 
     End Sub
-    Public Sub CheckTableContent(Expected As clDataTable, Actual As clDataTable, message As string)
+    Public Sub CheckTableContent(Expected As clSerieDataTable, Actual As clSerieDataTable, message As string)
     Var exp_rows As Integer
     Var act_rows As Integer
 
@@ -70,7 +70,7 @@ Module TestHelpers
       For colIndex As Integer = 0 To exp_cols - 1
         Var col_msg As String = "Col" + colIndex.ToString()
 
-        assert.Equal(exp_row.GetField(colIndex), act_row.GetField(colIndex), row_msg + " " + col_msg + " " + message)
+        assert.Equal(exp_row.Field(colIndex), act_row.Field(colIndex), row_msg + " " + col_msg + " " + message)
 
 
       Next # columns
@@ -92,8 +92,8 @@ Module TestHelpers
     Var act_name As String = Actual.Name()
     assert.Equal(exp_name, act_name, "Name " + message)
 
-    Var exp_type As String = Expected.GetDataType()
-    Var act_type As String = Actual.GetDataType()
+    Var exp_type As String = Expected.DataType()
+    Var act_type As String = Actual.DataType()
     assert.Equal(exp_type, act_type, "Type " + message)
 
     If exp_rows = 0 Then Return
@@ -120,8 +120,8 @@ Module TestHelpers
     Return
 
     End Sub
-    Public Function GetTable1() As clDataTable
-    Var table1 As New clDataTable("MyTable")
+    Public Function GetTable1() As clSerieDataTable
+    Var table1 As New clSerieDataTable("MyTable")
 
     Var c1 As New clStringDataSerie("Country")
     Var c2 As New clStringDataSerie("City")
@@ -190,7 +190,7 @@ Module TestHelpers
       For colIndex As Integer = 0 To exp_cols - 1
         Var col_msg As String = "Col" + colIndex.ToString()
 
-        assert.Equal(exp_row.GetField(colIndex), act_row.GetField(colIndex), row_msg + " " + col_msg + " " + message)
+        assert.Equal(exp_row.Field(colIndex), act_row.Field(colIndex), row_msg + " " + col_msg + " " + message)
 
 
       Next # columns
@@ -237,8 +237,8 @@ Module TestHelpers
     Public Function GetRowTable1() As clRowDataTable
     Var table1 As New clRowDataTable("MyTable")
 
-    table1.AddDataField(New clDataField("Country", clDataField.cstTypeString))
-    table1.AddDataField(New clDataField("City", clDataField.cstTypeString))
+    table1.AppendField(New clDataField("Country", clDataField.cstTypeString))
+    table1.AppendField(New clDataField("City", clDataField.cstTypeString))
 
     table1.AppendDataRow(["Belgium", "Brussels"])
     table1.AppendDataRow(["France", "Paris"])

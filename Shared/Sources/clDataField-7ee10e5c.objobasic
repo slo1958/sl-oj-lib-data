@@ -61,12 +61,16 @@ Public Class clDataField
     Public Sub SetDisplayName(prmName As string)
 
     Self.mDisplayName = prmName
+
+    Return
+
     End Sub
     Constructor()
+
     Self.mName = "Unnamed"
     Self.mDisplayName = ""
     Self.mDataType = cstTypeUndefined
-    self.mDefaultValue = Nothing
+    Self.mDefaultValue = GetStandardDefaultValue(self.mDataType)
     Return
 
     End Constructor
@@ -75,7 +79,7 @@ Public Class clDataField
     Self.mName = prmFieldName
     Self.mDisplayName = ""
     Self.mDataType = CleanType(prmFieldType)
-
+    Self.mDefaultValue = GetStandardDefaultValue(Self.mDataType)
     Return
 
 
@@ -93,9 +97,11 @@ Public Class clDataField
     Public Sub SetDataType(prmFieldType As string)
 
     Self.mDataType = CleanType(prmFieldType)
+    Self.ResetDefaultValue()
 
     End Sub
     Public Function DataType() As string
+
     Return Self.mDataType
 
     End Function
@@ -113,15 +119,50 @@ Public Class clDataField
     End Function
     Public Constructor(prmSourceFieldDefinition As clDataField)
 
+    Self.mName = prmSourceFieldDefinition.mName
+    Self.mDisplayName = prmSourceFieldDefinition.mDisplayName
     Self.mDataType = prmSourceFieldDefinition.mDataType
     Self.mDefaultValue = prmSourceFieldDefinition.mDefaultValue
-    Self.mDisplayName = prmSourceFieldDefinition.mDisplayName
-    Self.mName = prmSourceFieldDefinition.mName
 
     Return
     End Constructor
     Public Sub Rename(prmNewName As string)
-    self.mName = prmNewName
+
+    Self.mName = prmNewName
+    Return
+
     End Sub
   Public Const cstTypeDate As String = "Date"
+    Public Shared Function GetStandardDefaultValue(prmStandardType As string) As object
+
+    Select Case prmStandardType
+      Case cstTypeDouble
+        Return 0.0
+
+      Case cstTypeString
+        Return ""
+
+      Case cstTypeInteger
+        Return 0
+
+      Case cstTypeBoolean
+        Return True
+
+      Case cstTypeUndefined
+        Return Nothing
+
+      Case cstTypeDate
+        Return Nothing
+
+    End Select
+
+    Return Nothing
+
+    End Function
+    Public Sub ResetDefaultValue()
+
+    Self.mDefaultValue = GetStandardDefaultValue(Self.mDataType)
+    Return
+
+    End Sub
 End Class

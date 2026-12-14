@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDataStructureIterator",
+  "Id": "f321f3c3-d4bd-40a9-ad06-3b6411cb2598",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-structures",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDataStructureIterator-f321f3c3.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

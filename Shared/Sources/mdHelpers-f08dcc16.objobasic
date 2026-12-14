@@ -1,11 +1,11 @@
 Public Module mdHelpers
 
-  ## Replace placeholders like %0 with values from the paramarray
-  Public Function ReplaceItems(prmTemplate As string, ParamArray v() As string) As string
+  ## Replace placeholders like %0 with values from the array prmValue
+  Public Function ReplaceItems(prmTemplate As string, prmValue() As string) As string
   Var temp As String = prmTemplate
 
-  For i As Integer = 0 To v.LastIndex
-    temp = temp.Replace("%" + i.ToString(), v[i])
+  For i As Integer = 0 To prmValue.LastIndex
+    temp = temp.Replace("%" + i.ToString(), prmValue[i])
 
   Next
 

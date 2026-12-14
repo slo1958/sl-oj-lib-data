@@ -13,7 +13,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
     End Constructor
     Public Sub SetDefaultValue(prmDefaultValue As Boolean)
 
-    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+    Self.mFieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 
@@ -22,7 +22,7 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
 
     Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
 
-    Self.SetupFieldDefinition(prmSourceDataSerie.FieldDefinition.DefaultValue())
+    Self.SetupFieldDefinition(prmSourceDataSerie.mFieldDefinition.DefaultValue())
 
     Self.ClearDataStore()
 
@@ -33,8 +33,8 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
     End Constructor
     Protected Sub SetupFieldDefinition(prmDefaultValue As object)
 
-    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
-    Self.FieldDefinition.SetDataType(clDataField.cstTypeDate)
+    Self.mFieldDefinition.SetDataType(clDataField.cstTypeDate)
+    Self.mFieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 
@@ -61,9 +61,21 @@ Public Class clDateDataSerie Inherits clAbstractDataSerie
     Public Property DataStore() As DateTime
     ## Expects the object to be a DateTime and resets the time part
     Public Sub AppendItem(prmValue As object)
-    Self.DataStore.Append(DateTime(prmValue).Date)
+    Try
+      Self.DataStore.Append(DateTime(prmValue).Date)
+
+    Catch excep As RuntimeException
+
+      mdHelpers.DataLibLogs().WriteWarning(CurrentmethodName() _
+        , cstCannotCastValue _
+        , prmValue.ToString() _
+        , Self.Name() _
+        , excep.Message)
+
+    End Try
 
     Return
+
 
     End Sub
     Public Sub ClearDataStore()

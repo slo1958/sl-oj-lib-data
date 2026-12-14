@@ -9,19 +9,18 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
 
     Super.Constructor(prmSerieName)
 
-    Self.FieldDefinition.SetDefaultValue(0) 
-
     Self.LastValue = -1
 
-    # Self.FieldDefinition.DataType() #
+    # Self.mFieldDefinition.DataType() #
 
-    Self.FieldDefinition.SetDataType(clDataField.cstTypeInteger)
+    Self.mFieldDefinition.SetDataType(clDataField.cstTypeInteger)
+    Self.mFieldDefinition.SetDefaultValue(0)
 
     Return
     End Constructor
     Public Sub SetDefaultValue(prmDefaultValue As Integer)
 
-    Self.FieldDefinition.DefaultValue = prmDefaultValue
+    Self.mFieldDefinition.DefaultValue = prmDefaultValue
 
     Return
 

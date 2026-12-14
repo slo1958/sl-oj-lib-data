@@ -15,23 +15,12 @@ Public Abstract Class clAbstractDataSerie
 
     Self.MetaData = New clMetaData
 
-    Self.FieldDefinition = New clDataField(prmSerieName, clDataField.cstTypeUndefined)
+    Self.mFieldDefinition = New clDataField(prmSerieName, clDataField.cstTypeUndefined)
 
     Return
 
     End Constructor
     Public Property MetaData As clMetaData
-    Public Sub DisplayName(Assigns prmDisplayName As string)
-
-    Self.FieldDefinition.DisplayName = prmDisplayName
-    Var msg As String = mdHelpers.ReplaceItems("Update display name of %0 to %1", Self.FieldDefinition.Name(), prmDisplayName)
-
-    Self.MetaData.Add(CurrentMethodName(), msg)
-
-    Return
-
-
-    End Sub
     Public Function ResizeTo(prmTargetSize As integer) As integer
 
     #print(Self.Name() + " current " + Self.Count().ToString() + " required " + prmTargetSize.ToString())
@@ -51,40 +40,68 @@ Public Abstract Class clAbstractDataSerie
     Public Abstract Function Count() As integer
     Public Sub AppendDefaultItem()
 
-    Self.AppendItem(Self.FieldDefinition.DefaultValue())
+    Self.AppendItem(Self.mFieldDefinition.DefaultValue())
 
     Return
 
     End Sub
     Public Abstract Sub AppendItem(prmValue As object)
     Public Abstract Sub ClearDataStore()
-    Protected Property FieldDefinition As clDataField
-    Public Function GetDataType() As string
+    Protected Property mFieldDefinition As clDataField
+    Public Function DataType() As string
 
-    Return Self.FieldDefinition.DataType()
+    Return Self.mFieldDefinition.DataType()
     End Function
     Public Function DisplayName() As string
 
-    Return Self.FieldDefinition.DisplayName()
+    Return Self.mFieldDefinition.DisplayName()
     End Function
     Public Function Definition() As clDataField
 
-    Return Self.FieldDefinition
+    Return Self.mFieldDefinition
 
     End Function
     Public Abstract Function GetItem(prmElementIndex As integer) As object
     Public Abstract Sub SetElement(prmElementIndex As integer, prmValue As object)
     Public Function Name() As string
 
-    Return Self.FieldDefinition.Name()
+    Return Self.mFieldDefinition.Name()
     End Function
     Public Abstract Function LastIndex() As integer
-    Public Function GetFieldDefinition() As clDataField
-    Return self.FieldDefinition
+    Public Function FieldDefinition() As clDataField
+    Return self.mFieldDefinition
     End Function
     Public Sub Rename(prmNewName As string)
 
-    Self.FieldDefinition.Rename(prmNewName)
+    Self.mFieldDefinition.Rename(prmNewName)
 
     End Sub
+    Public Sub SetDisplayName(prmDisplayName As string)
+
+    Self.mFieldDefinition.DisplayName = prmDisplayName
+
+    Self.AppendMetadata(CurrentMethodName(), cstMetaUpdateDisplayName, Self.mFieldDefinition.Name(), prmDisplayName)
+
+    Return
+
+
+    End Sub
+    ## Add an entry to the metadata associated with the dataSerie
+    Public Sub AppendMetadata(prmWho As string, prmWhatTemplate As string, ParamArray prmValues As string)
+
+    If Self.MetaData <> Nothing Then
+      Self.MetaData.AddWithTemplate(prmWho, prmWhatTemplate, prmValues)
+
+    End If
+
+    Return
+
+    End Sub
+  Public Const cstMetaUpdateDisplayName As string = "Update display name of [%0] to [%1]"
+  Public Const cstCannotCastValue As string = "Cannot value [%0] for field [%1] exception [%2]"
+    Public Function DefaultValue() As object
+
+    Return Self.mFieldDefinition.DefaultValue()
+
+    End Function
 End Class

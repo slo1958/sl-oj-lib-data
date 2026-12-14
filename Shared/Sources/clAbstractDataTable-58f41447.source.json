@@ -1,7 +1,7 @@
 {
   "Version": 8,
-  "Name": "clDataTable",
-  "Id": "9c087e9a-7f96-4bf8-bd5b-57a63d4f70f2",
+  "Name": "clAbstractDataTable",
+  "Id": "58f41447-5622-4c3c-b1bc-287d23658517",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clDataTable-9c087e9a.objobasic",
+  "CodeFile": "clAbstractDataTable-58f41447.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

@@ -1,6 +1,6 @@
 Public Class clDataRow
 
-    Public Property FieldsValue() As Object
+    Protected Property FieldsValue() As Object
     ## Creates a datarow object. Note that the pointer to the structure is used as is, the constructor does not clone the content. If Nothing is passed, then the structure can be created on the fly.
     Public Constructor(prmStructure As clDataStructure, Optional prmKeepUnlocked As boolean = false)
 
@@ -19,42 +19,14 @@ Public Class clDataRow
     End Constructor
     Public Sub SetField(prmFieldName As string, prmFieldValue As object)
 
-    Var tmpIndex As Integer = Self.FieldIndex(prmFieldname)
-
-    If tmpIndex < 0 Then
-
-      # If the field does not exist in the structure, and the lock is off, we can add the field
-
-      If Self.LockedStructure Then
-
-        mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
-          , cstErrCannotAddFieldToLocked _
-          , prmFieldName _
-          )
-
-        Return
-
-      Else
-        Var fld As clDataField = clDataField.BuildFieldDefinition(prmFieldValue, prmFieldName)
-
-        Self.DataStructure.AppendFieldDefinition(fld)
-        Self.FieldsValue.Append(prmFieldValue)
-
-
-      End If
-
-    Else
-
-      Self.FieldsValue[tmpIndex] = prmFieldValue
-
-    End If
-
+    # the called method will derive the field type from the value
+    Self.internal_setField(prmFieldName, "", prmFieldValue)
 
     Return
 
     End Sub
-    Public Property DataStructure As clDataStructure
-    Public Function GetField(prmFieldName As string) As object
+    Protected Property DataStructure As clDataStructure
+    Public Function Field(prmFieldName As string) As object
 
     Try
       Return Self.FieldsValue[Self.FieldIndex(prmFieldname)]
@@ -85,7 +57,7 @@ Public Class clDataRow
     Return
 
     End Sub
-    Public Function GetField(prmFieldIndex As integer) As object
+    Public Function Field(prmFieldIndex As integer) As object
     Try
       Return Self.FieldsValue[prmFieldIndex]
 
@@ -99,24 +71,20 @@ Public Class clDataRow
     ## Return the index of the field
     Public Function FieldIndex(prmFieldName As string) As integer
 
-    For i As Integer = 0 To DataStructure.LastIndex()
-      If Self.DataStructure.GetFieldDefinition(i).Name() = prmFieldName Then Return i
-
-    Next
-
-    Return -1
+    Return Self.DataStructure.FieldIndex(prmFieldName)
 
     End Function
     Public Function LastIndex() As integer
+
+    If Self.FieldsValue.Count = 0 Then Return -1
 
     Return Self.FieldsValue.LastIndex
 
     End Function
     Private Property LockedStructure As Boolean
-    Public Function GetFieldName(prmFieldIndex As integer) As string
+    Public Function FieldName(prmFieldIndex As integer) As string
 
-    Return Self.DataStructure.GetFieldDefinition(prmFieldIndex).Name()
-
+    Return Self.DataStructure.FieldName(prmFieldIndex)
     End Function
     Public Sub LockStructure()
 
@@ -127,8 +95,6 @@ Public Class clDataRow
     End Sub
   Public Const cstErrCannotAddFieldToLocked As String = "Cannot add field [%0] to a locked clDataRow"
   Public Const cstErrIndexOutOfRange As String = "Index %0 is out of range in %1"
-    Sub MyMethod()
-    End Sub
     ## Add a new field definition at the end of the set of fields
     Public Sub AppendFieldDefinition(prmFieldDefinition As clDataField)
 
@@ -189,7 +155,7 @@ Public Class clDataRow
     End Sub
     Public Sub ResetFields()
     For i As Integer = 0 To DataStructure.LastIndex()
-      FieldsValue[i] = Self.DataStructure.GetFieldDefinition(i).DefaultValue()
+      FieldsValue[i] = Self.DataStructure.FieldDefinition(i).DefaultValue()
 
     Next
 
@@ -204,7 +170,7 @@ Public Class clDataRow
     Var results() As String
 
     For i As Integer = 0 To Self.FieldsValue.LastIndex
-      results.Append(Self.DataStructure.GetFieldDefinition(i).Name() + " = " + Self.FieldsValue[i].ToString())
+      results.Append(Self.DataStructure.FieldDefinition(i).Name() + " = " + Self.FieldsValue[i].ToString())
 
     Next
 
@@ -212,7 +178,65 @@ Public Class clDataRow
 
     End Function
     Public Sub SetField(prmFieldName As string, prmFieldType As string, prmFieldValue As object)
-    # to be implemented
+
+    Self.internal_setField(prmFieldName, prmFieldType, prmFieldValue)
+
+    Return
 
     End Sub
+    Protected Sub internal_setField(prmFieldName As string, prmFieldType As string, prmFieldValue As object)
+
+    Var tmpIndex As Integer = Self.FieldIndex(prmFieldname)
+
+    If tmpIndex < 0 Then
+
+      # If the field does not exist in the structure, but the lock is on, we cannot add the field
+
+      If Self.LockedStructure Then
+
+        mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+          , cstErrCannotAddFieldToLocked _
+          , prmFieldName _
+          )
+
+        Return
+
+      Else
+        # If the field does not exist in the structure, and the lock is off, we can add the field
+        Var fld As clDataField
+
+        If prmFieldType.Length = 0 Then
+          fld = clDataField.BuildFieldDefinition(prmFieldValue, prmFieldName)
+
+        Else
+          fld = New clDataField(prmFieldName, prmFieldType)
+
+        End If
+
+        Self.DataStructure.AppendFieldDefinition(fld)
+        Self.FieldsValue.Append(prmFieldValue)
+
+
+      End If
+
+    Else
+
+      Self.FieldsValue[tmpIndex] = prmFieldValue
+
+    End If
+
+
+    Return
+
+    End Sub
+    Public Function FieldType(prmFieldIndex As integer) As string
+
+    Return Self.DataStructure.FieldType(prmFieldIndex)
+    End Function
+    Public Function Count() As integer
+
+    Return Self.FieldsValue.Count
+
+
+    End Function
 End Class

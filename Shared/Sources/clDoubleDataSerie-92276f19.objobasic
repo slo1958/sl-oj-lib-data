@@ -13,7 +13,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     End Constructor
     Public Sub SetDefaultValue(prmDefaultValue As Double)
 
-    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+    Self.mFieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 
@@ -22,7 +22,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
 
-    Self.SetupFieldDefinition(prmSourceDataSerie.FieldDefinition.DefaultValue())
+    Self.SetupFieldDefinition(prmSourceDataSerie.mFieldDefinition.DefaultValue())
 
     Self.ClearDataStore()
 
@@ -40,9 +40,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     End Sub
     Protected Sub SetupFieldDefinition(prmDefaultValue As object)
 
-    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
-
-    Self.FieldDefinition.SetDataType(clDataField.cstTypeDouble)
+    Self.mFieldDefinition.SetDataType(clDataField.cstTypeDouble)
+    Self.mFieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 
@@ -344,7 +343,25 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     End Function
     Public Property DataStore() As double
     Public Sub AppendItem(prmValue As object)
-    Self.DataStore.Append(Double(prmValue))
+
+    If prmValue = Nothing Then
+      Self.AppendItem(Double(Self.DefaultValue()))
+      Return
+
+    End If
+
+    Try
+      Self.DataStore.Append(Double(prmValue))
+
+    Catch excep As RuntimeException
+
+      mdHelpers.DataLibLogs().WriteWarning(CurrentmethodName() _
+        , cstCannotCastValue _
+        , prmValue.ToString() _
+        , Self.Name() _
+        , excep.Message)
+
+    End Try
 
     Return
 

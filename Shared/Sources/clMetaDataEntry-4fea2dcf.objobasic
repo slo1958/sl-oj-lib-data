@@ -3,8 +3,11 @@ Public Class clMetaDataEntry
     Public Constructor(prmWho As string, prmWhat As string)
     Self.What = prmWhat
     Self.Who = prmWho
+    Self.When = DateTime.Now.ToSQLDateTime()
+
 
     End Constructor
     Public Property Who As String
     Public Property What As String
+    Public Property When As String
 End Class

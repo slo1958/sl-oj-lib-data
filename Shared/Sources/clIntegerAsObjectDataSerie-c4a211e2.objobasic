@@ -4,12 +4,10 @@ Public Class clIntegerAsObjectDataSerie Inherits clObjectDataSerie
 
     Super.Constructor(prmSerieName)
 
+    Self.mFieldDefinition.SetDataType(clDataField.cstTypeInteger)
     Self.SetupFieldDefinition(0)
 
-    Self.FieldDefinition.SetDataType(clDataField.cstTypeInteger)
-
     Self.ClearDataStore()
-
 
     Return
 
@@ -17,7 +15,7 @@ Public Class clIntegerAsObjectDataSerie Inherits clObjectDataSerie
     Public Sub SetDefaultValue(prmDefaultValue As integer)
 
 
-    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
+    Self.mFieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 
@@ -26,7 +24,7 @@ Public Class clIntegerAsObjectDataSerie Inherits clObjectDataSerie
 
     Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
 
-    Self.SetupFieldDefinition(prmSourceDataSerie.FieldDefinition.DefaultValue())
+    Self.SetupFieldDefinition(prmSourceDataSerie.mFieldDefinition.DefaultValue())
 
     Self.ClearDataStore()
 
@@ -44,9 +42,8 @@ Public Class clIntegerAsObjectDataSerie Inherits clObjectDataSerie
     End Constructor
     Protected Sub SetupFieldDefinition(prmDefaultValue As object)
 
-    Self.FieldDefinition.SetDefaultValue(prmDefaultValue)
-
-    Self.FieldDefinition.SetDataType(clDataField.cstTypeInteger)
+    Self.mFieldDefinition.SetDataType(clDataField.cstTypeInteger)
+    Self.mFieldDefinition.SetDefaultValue(prmDefaultValue)
 
     Return
 

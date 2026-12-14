@@ -1,0 +1,28 @@
+Public Class clDataStructureIterator Implements Iterator
+
+    Public Constructor(prmSourceStructure As clDataStructure)
+    Self.mDataStructure = prmSourceStructure
+    Self.CurrentFieldIndex = 0
+    Self.LastFieldIndex = prmSourceStructure.LastIndex()
+
+    End Constructor
+    Public Property mDataStructure As clDataStructure
+    Public Function MoveNext() As Boolean
+
+    If Self.CurrentFieldIndex > Self.LastFieldIndex Then
+      Current = Nothing
+      Return False
+
+    Else
+      Current = Self.mDataStructure.FieldDefinition(Self.CurrentFieldIndex)
+      CurrentFieldIndex += 1
+
+      Return True
+
+    End If
+
+    End Function
+    Public Property CurrentFieldIndex As integer
+    Public Property Current As clDataField
+    Public Property LastFieldIndex As integer
+End Class

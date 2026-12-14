@@ -45,7 +45,7 @@ Public Module modPerfTests
   lb.WriteInformation("", "Table " + nbDim.ToString() + " dim. and " + nbVal.ToString() + " values, total " + temp.ToString() + " fields.")
 
 
-  Var tbl As New clDataTable("Mytable")
+  Var tbl As New clSerieDataTable("Mytable")
 
   #tbl.logWriter = prmlog
 

@@ -1,11 +1,11 @@
 Public Class clIteratorByDataSeries Implements Iterator
 
-    Public Constructor(prmTable As clDataTable)
+    Public Constructor(prmTable As clSerieDataTable)
     Self.DataTable = prmTable
 
     self.CurrentDataSerie = 0
     End Constructor
-    Private Property DataTable As clDataTable
+    Private Property DataTable As clSerieDataTable
     Public Function MoveNext() As Boolean
 
     If CurrentDataSerie > Self.DataTable.LastDataSerieIndex() Then

@@ -1,17 +1,5 @@
-Public Class clRowDataTable
+Public Class clRowDataTable Inherits clAbstractDataTable
 
-    Public Property MetaData As clMetaData
-    ## Add an entry to the metadata associated with the dataSerie
-    Public Sub AppendMetaData(prmWho As string, prmWhat As string)
-
-    If Self.MetaData <> Nothing Then
-      Self.MetaData.Add(prmWho, prmWhat)
-
-    End If
-
-    Return
-
-    End Sub
     Public Function TableStructure() As clDataStructure
 
     Return New clDataStructure(Self.Structure)
@@ -21,20 +9,22 @@ Public Class clRowDataTable
     Public Property Structure As clDataStructure
     Public Constructor(prmTableName As string, prmStructure As clDataStructure)
 
-    Self.Name = prmTableName
+    Super.Constructor(prmTableName)
+
     Self.Structure = prmStructure
 
+    Return
 
 
     End Constructor
     Public Constructor(prmTableName As string)
 
-    Self.Name = prmTableName
+    Super.Constructor(prmTableName)
+
     Self.Structure = Nothing
 
 
     End Constructor
-    Public Property Name As String
     ## Add fields from the data row to the table using field names
     Public Sub AppendDataRow(prmRow As clDataRow)
 
@@ -43,15 +33,15 @@ Public Class clRowDataTable
       Return
     End If
 
-    Var temprow() As String
+    Var temprow() As object
     temprow.Resize(Self.Structure.Count())
 
     For i As Integer = 0 To Self.Structure.LastIndex()
-      Var fieldname As String = Self.Structure.GetFieldName(i)
+      Var fieldname As String = Self.Structure.FieldName(i)
       Var srcFieldIndex As Integer = prmRow.FieldIndex(fieldname)
 
       If srcFieldIndex >= 0 Then
-        temprow[i] = String(prmRow.GetField(srcFieldIndex))
+        temprow[i] = prmRow.Field(srcFieldIndex)
 
       End If
 
@@ -62,7 +52,7 @@ Public Class clRowDataTable
     Return
 
     End Sub
-    Public Property Data As array(of array(of string))
+    Public Property Data As array(of array(of object))
     Public Function CountRows() As integer
 
     Return Self.Data.Count
@@ -94,7 +84,7 @@ Public Class clRowDataTable
 
     End If
 
-    Var tempRow() As String = Self.Data[prmRowIndex]
+    Var tempRow() As Object = Self.Data[prmRowIndex]
 
     For i As Integer = 0 To tempRow.LastIndex
       Var fieldValue As Object = tempRow[i]
@@ -121,7 +111,7 @@ Public Class clRowDataTable
     Return Self.Structure.Count()
     End Function
     Public Function GetFieldName(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.Structure.GetFieldDefinition(prmFieldIndex)
+    Var temp As clDataField = Self.Structure.FieldDefinition(prmFieldIndex)
 
     If temp = Nothing Then Return ""
 
@@ -130,7 +120,7 @@ Public Class clRowDataTable
 
     End Function
     Public Function GetFieldType(prmFieldIndex As integer) As string
-    Var temp As clDataField = Self.Structure.GetFieldDefinition(prmFieldIndex)
+    Var temp As clDataField = Self.Structure.FieldDefinition(prmFieldIndex)
 
     If temp = Nothing Then Return ""
 
@@ -146,12 +136,16 @@ Public Class clRowDataTable
     Var storageLastIndex As Integer = Self.Structure.LastIndex()
     Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
 
-
-    Var temprow() As String
+    Var temprow() As Object
     temprow.Resize(Self.Structure.Count())
 
     For i As Integer = 0 To minimumlastIndex
-      temprow[i] = String(values[i])
+      temprow[i] = values[i]
+
+    Next
+
+    For i As Integer = minimumlastIndex + 1 To storageLastIndex
+      temprow.Append(Self.Structure.DefaultValue(i))
 
     Next
 
@@ -160,7 +154,7 @@ Public Class clRowDataTable
     Return
 
     End Sub
-    Public Sub AddDataField(prmFieldDefinition As clDataField)
+    Public Sub AppendField(prmFieldDefinition As clDataField)
 
     If Self.Structure = Nothing Then
       Self.Structure = New clDataStructure()
@@ -173,7 +167,7 @@ Public Class clRowDataTable
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
         , cstErrFieldAlreadyDefined _
         , tempName _
-        , Self.Name _
+        , Self.mName _
         )
 
       Return
@@ -186,4 +180,14 @@ Public Class clRowDataTable
 
     End Sub
     Public Const cstErrFieldAlreadyDefined As string = "Field [%0] already defined in [%1]"
+    Public Function RowIsHidden(prmRowIndex As integer) As Boolean
+    Pragma unused prmRowIndex
+    Return False
+
+    End Function
+    Public Function FieldIndex(prmFieldName As string) As integer
+
+    Return Self.Structure.FieldIndex(prmfieldname)
+
+    End Function
 End Class

@@ -2,7 +2,7 @@ Class Window1 Inherits Window
 
   Sub Button1_Pressed()
 
-    Var tbl As New clDataTable("MyTable")
+    Var tbl As New clSerieDataTable("MyTable")
 
     Var s0 As New clStringDataSerie("Country")
     Var s1 As New clStringDataSerie("Product")
@@ -10,7 +10,7 @@ Class Window1 Inherits Window
     Var s3 As New clIntegerDataSerie("Volume")
     Var s4 As New clBooleanDataSerie("Actif")
 
-    _ = tbl.AppendDataSerie(s0, s1, s2, s3, s4)
+    _ = tbl.AppendDataSeries(s0, s1, s2, s3, s4)
 
     tbl.AppendDataRow(["Belgium", "Product1", 12000, 1100, True])
     tbl.AppendDataRow(["France", "Product2", 14000, 1200, False])
@@ -88,19 +88,19 @@ Class Window1 Inherits Window
       Var idxRow As Integer = Listbox1.AddRow()
 
       For idxCol As Integer = 0 To dr.LastIndex()
-        listbox1.SetCellText(idxRow, idxCol, dr.GetField(idxCol).ToString())
+        listbox1.SetCellText(idxRow, idxCol, dr.Field(idxCol).ToString())
 
       Next
 
-      # listbox1.SetCellText(idxRow, 0, dr.GetField(0).ToString())
-      # listbox1.SetCellText(idxRow, 1, dr.GetField(1).ToString())
-      # listbox1.SetCellText(idxRow, 2, dr.GetField(2).ToString())
-      # listbox1.SetCellText(idxRow, 3, dr.GetField(3).ToString())
+      # listbox1.SetCellText(idxRow, 0, dr.Field(0).ToString())
+      # listbox1.SetCellText(idxRow, 1, dr.Field(1).ToString())
+      # listbox1.SetCellText(idxRow, 2, dr.Field(2).ToString())
+      # listbox1.SetCellText(idxRow, 3, dr.Field(3).ToString())
 
 
     Next
 
-    Var myserie As clAbstractDataSerie = tbl.GetDataSerie(clDataTable.cstIndexSerieIndex)
+    Var myserie As clAbstractDataSerie = tbl.GetDataSerie(clSerieDataTable.cstIndexSerieIndex)
     Label1.Text = myserie.LastIndex().ToString()
 
 
