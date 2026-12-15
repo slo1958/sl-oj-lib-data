@@ -1,0 +1,165 @@
+Public Class clVirtualDataTable Inherits clAbstractDataTable
+
+    Public Sub AppendColumn(prmFieldDefinition As clDataField)
+
+    mdHelpers.DataLibLogs().WriteError(currentmethodname() _
+      , cstCannotUpdateStructure _
+      , Self.Name() _
+      , prmFieldDefinition.Name() _
+      )
+
+    Return
+
+    End Sub
+    Public Sub AppendDataRow(prmRow As clDataRow)
+    Pragma unused prmrow
+
+    mdHelpers.DataLibLogs().WriteError(currentmethodname() _
+      , cstCannotAppendRows _
+      , Self.Name() _
+      )
+
+    Return
+    End Sub
+    Public Sub AppendDataRow(values() As Object)
+    Pragma unused values
+
+    mdHelpers.DataLibLogs().WriteError(currentmethodname() _
+      , cstCannotAppendRows _
+      , Self.Name() _
+      )
+
+    Return
+    End Sub
+    Public Function ColumnIndex(prmColumnName As string) As integer
+
+    If Self.mDataSeries.Count = 0 Then Return -1
+
+    For i As Integer = 0 To Self.mDataSeries.LastIndex
+      Var tempName As String = Self.mDataSeries[i].Name()
+
+      If tempName = prmColumnName Then Return i
+
+    Next
+
+    Return -1
+
+    End Function
+    Public Function ColumnName(prmColumnIndex As integer) As string
+
+    Return Self.mDataSeries[prmColumnIndex].Name()
+
+    End Function
+    Public Function ColumnDisplayName(prmColumnIndex As Integer) As String
+
+    Return Self.mDataSeries[prmColumnIndex].DisplayName()
+    End Function
+    Public Function RowIsHidden(prmRowIndex As integer) As Boolean
+
+    Select Case Self.mMaskMode
+      Case MaskMode.UseOwn
+        Return True # to update with local handling
+
+      Case MaskMode.UseParent
+        Return Self.mParentTable.RowIsHidden(prmRowIndex)
+
+      Case MaskMode.UseParentAndOwn
+        Var b As Boolean = Self.mParentTable.RowIsHidden(prmRowIndex)
+        If b Then Return True
+
+        Return True # to update with local handling
+    End Select
+
+    End Function
+    Public Function LastRowindex() As integer
+    Return Self.mParentTable.LastRowindex()
+
+    End Function
+    Public Function DataRow(prmRowIndex As integer, prmWithIndex As Boolean) As clDataRow
+
+
+    Var results As clDataRow
+
+
+    Var ColumnIndexOffset As Integer = 0
+
+    If prmWithIndex Then
+      # Create a datarow, keep datastructure unlocked, copy the structure, since we will change it
+      results = New clDataRow(New clDataStructure(Self.TableStructure()), True)
+
+      results.InsertFieldDefinition(0, Self.IndexDataSerie.FieldDefinition())
+      ColumnIndexOffset = 1
+      results.SetFieldValue(0, Self.IndexDataSerie.NativeItem(prmRowIndex))
+
+
+      results.LockStructure()
+
+    Else
+      # no intention to update the structure, use as is and lock
+      results = New clDataRow(Self.TableStructure(), False)
+
+    End If
+
+
+    For i As Integer = 0 To Self.mDataSeries.LastIndex
+      Var fieldValue As Object = Self.mDataSeries[i].Item(prmRowIndex)
+
+      results.SetFieldValue(ColumnIndexOffset + i, fieldValue)
+
+    Next
+
+    Return results
+
+
+    End Function
+    Public Function CountRows() As integer
+
+    Return Self.mParentTable.CountRows()
+
+    End Function
+    Public Function LastColumnIndex() As integer
+
+    Return Self.mDataSeries.LastIndex
+
+    End Function
+    Public Function CountColumns() As integer
+
+    Return Self.mDataSeries.Count
+
+
+
+    End Function
+    Public Property mParentTable As clAbstractDataTable
+    Public Property mMaskMode As MaskMode
+    Protected Property mDataSeries() As clAbstractDataSerie
+  Public Const cstCannotUpdateStructure As string = "Cannot add column [%1] to virtual table [%0], structure cannot be updated."
+  Public Const cstCannotAppendRows As string = "Cannot add rows to virtual table [%0]"
+    Public Enum MaskMode
+        UseParent
+        UseOwn
+        UseParentAndOwn
+    End Enum
+    Private Property cachedStructure As clDataStructure
+    Public Function TableStructure() As clDataStructure
+
+    If Self.cachedStructure = Nothing Then
+
+      Var results As new clDataStructure
+
+      For Each serie As clAbstractDataSerie In Self.mDataSeries
+        results.AppendFieldDefinition(serie.Definition())
+
+      Next
+
+      Self.cachedStructure = results
+      Return results
+
+    Else
+      Return Self.cachedStructure
+
+    End If
+
+
+    End Function
+    Protected Property IndexDataSerie As clAutoIncrementDataSerie
+End Class

@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clVirtualDataTable",
+  "Id": "5b416bc1-cdab-4fdc-a3e9-d6dc4a450b2f",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-tables/Implementations",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clVirtualDataTable-5b416bc1.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}
