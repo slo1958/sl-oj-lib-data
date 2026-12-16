@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "LibraryInformation_lib_textfiles",
+  "Id": "105181fb-33d3-4054-9726-a408d32218fa",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-textfiles",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "LibraryInformation_lib_textfiles-105181fb.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

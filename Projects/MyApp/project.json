@@ -15,7 +15,7 @@
     "IncludeODBCSupport": false,
     "IncludeVideoSupport": false,
     "WorkerProjectIds": [],
-    "DefaultWindow": "Window2",
+    "DefaultWindow": "Window1",
     "DefaultWebPage": "",
     "WebRequestHandler": "",
     "DefaultMobilePage": ""

@@ -217,15 +217,15 @@ Public Class TestDataTable Inherits TestCase
 
     t2.AppendFromTable(t1)
 
-    Var t3 As New clSerieDataTable("MyTable")
+    Var act As New clSerieDataTable("MyTable")
 
-    t3.AppendDataSerie(New clStringDataSerie("Country"))
-    t3.AppendDataSerie(New clStringDataSerie("City"))
-    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    act.AppendDataSerie(New clStringDataSerie("Country"))
+    act.AppendDataSerie(New clStringDataSerie("City"))
+    act.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
-    t3.AppendFromTable(t2)
+    act.AppendFromTable(t2)
 
-    TestHelpers.CheckTable(t1, t3, "Test_TableTransfer_001")
+    TestHelpers.CheckTable(t1, act, "Test_TableTransfer_001")
     End Sub
     Public Sub Test_TableTransfer_002()
 
@@ -262,33 +262,33 @@ Public Class TestDataTable Inherits TestCase
 
     t2.AppendFromTable(t1)
 
-    Var t3 As New clSerieDataTable("MyTable")
+    Var act As New clSerieDataTable("MyTable")
 
-    t3.AppendDataSerie(New clStringDataSerie("Country"))
-    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
-    t3.AppendDataSerie(New clStringDataSerie("City"))
+    act.AppendDataSerie(New clStringDataSerie("Country"))
+    act.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    act.AppendDataSerie(New clStringDataSerie("City"))
 
-    t3.AppendFromTable(t2)
+    act.AppendFromTable(t2)
 
     # build expected table
-    Var t4 As New clSerieDataTable("MyTable")
+    Var exp As New clSerieDataTable("MyTable")
 
-    t4.AppendDataSerie(New clStringDataSerie("Country"))
-    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
-    t4.AppendDataSerie(New clStringDataSerie("City"))
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    exp.AppendDataSerie(New clStringDataSerie("City"))
 
-    t4.AppendDataRow(["Belgium", 123, "Brussels"])
-    t4.AppendDataRow(["Belgium", 123, "Liege"])
-    t4.AppendDataRow(["France", 234, "Paris"])
-    t4.AppendDataRow(["Belgium", 123, "Brussels"])
-    t4.AppendDataRow(["Belgium", 123, "Nivelles"])
-    t4.AppendDataRow(["Belgium", 123, "Brussels"])
-    t4.AppendDataRow(["France", 234, "Paris"])
-    t4.AppendDataRow(["Belgium", 123, "Nivelles"])
-    t4.AppendDataRow(["France", 234, "Lyon"])
-    t4.AppendDataRow(["Belgium", 123, "Brussels"])
+    exp.AppendDataRow(["Belgium", 123, "Brussels"])
+    exp.AppendDataRow(["Belgium", 123, "Liege"])
+    exp.AppendDataRow(["France", 234, "Paris"])
+    exp.AppendDataRow(["Belgium", 123, "Brussels"])
+    exp.AppendDataRow(["Belgium", 123, "Nivelles"])
+    exp.AppendDataRow(["Belgium", 123, "Brussels"])
+    exp.AppendDataRow(["France", 234, "Paris"])
+    exp.AppendDataRow(["Belgium", 123, "Nivelles"])
+    exp.AppendDataRow(["France", 234, "Lyon"])
+    exp.AppendDataRow(["Belgium", 123, "Brussels"])
 
-    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
+    TestHelpers.CheckTable(exp, act, "Test_TableTransfer_002")
     End Sub
     Public Sub Test_TableTransfer_003()
 
@@ -324,33 +324,33 @@ Public Class TestDataTable Inherits TestCase
 
     t2.AppendFromTable(t1)
 
-    Var t3 As New clSerieDataTable("MyTable")
+    Var act As New clSerieDataTable("MyTable")
 
-    t3.AppendDataSerie(New clStringDataSerie("Country"))
-    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    act.AppendDataSerie(New clStringDataSerie("Country"))
+    act.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
 
-    t3.AppendFromTable(t2)
+    act.AppendFromTable(t2)
 
     # build expected table
-    Var t4 As New clSerieDataTable("MyTable")
+    Var exp As New clSerieDataTable("MyTable")
 
-    t4.AppendDataSerie(New clStringDataSerie("Country"))
-    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clDoubleDataSerie("Sales"))
 
 
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["France", 234, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["France", 234, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["France", 234, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["France", 234, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["France", 234, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["France", 234, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
 
-    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
+    TestHelpers.CheckTable(exp, act, "Test_TableTransfer_003")
     End Sub
     Public Sub Test_TableTransfer_004()
 
@@ -386,33 +386,33 @@ Public Class TestDataTable Inherits TestCase
 
     t2.AppendFromTable(t1)
 
-    Var t3 As New clSerieDataTable("MyTable")
+    Var act As New clSerieDataTable("MyTable")
 
-    t3.AppendDataSerie(New clStringDataSerie("Country"))
-    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
-    t3.AppendDataSerie(New clStringDataSerie("City"))
+    act.AppendDataSerie(New clStringDataSerie("Country"))
+    act.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    act.AppendDataSerie(New clStringDataSerie("City"))
 
-    t3.AppendFromTable(t2)
+    act.AppendFromTable(t2)
 
     # build expected table
-    Var t4 As New clSerieDataTable("MyTable")
+    Var exp As New clSerieDataTable("MyTable")
 
-    t4.AppendDataSerie(New clStringDataSerie("Country"))
-    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
-    t4.AppendDataSerie(New clStringDataSerie("City"))
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    exp.AppendDataSerie(New clStringDataSerie("City"))
 
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["France", 234, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["France", 234, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
-    t4.AppendDataRow(["France", 234, ""])
-    t4.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["France", 234, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["France", 234, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
+    exp.AppendDataRow(["France", 234, ""])
+    exp.AppendDataRow(["Belgium", 123, ""])
 
-    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
+    TestHelpers.CheckTable(exp, act, "Test_TableTransfer_004")
     End Sub
     Public Sub Test_TableTransfer_005()
 
@@ -448,33 +448,33 @@ Public Class TestDataTable Inherits TestCase
 
     t2.AppendFromTable(t1)
 
-    Var t3 As New clSerieDataTable("MyTable")
+    Var act As New clSerieDataTable("MyTable")
 
-    t3.AppendDataSerie(New clStringDataSerie("Country"))
-    t3.AppendDataSerie(New clDoubleDataSerie("Sales"))
-    t3.AppendDataSerie(New clStringDataSerie("City"))
+    act.AppendDataSerie(New clStringDataSerie("Country"))
+    act.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    act.AppendDataSerie(New clStringDataSerie("City"))
 
-    t3.AppendFromTable(t2)
+    act.AppendFromTable(t2)
 
     # build expected table
-    Var t4 As New clSerieDataTable("MyTable")
+    Var exp As New clSerieDataTable("MyTable")
 
-    t4.AppendDataSerie(New clStringDataSerie("Country"))
-    t4.AppendDataSerie(New clDoubleDataSerie("Sales"))
-    t4.AppendDataSerie(New clStringDataSerie("City"))
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clDoubleDataSerie("Sales"))
+    exp.AppendDataSerie(New clStringDataSerie("City"))
 
-    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
-    t4.AppendDataRow(["Belgium", 0.0, "Liege"])
-    t4.AppendDataRow(["France", 0.0, "Paris"])
-    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
-    t4.AppendDataRow(["Belgium", 0.0, "Nivelles"])
-    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
-    t4.AppendDataRow(["France", 0.0, "Paris"])
-    t4.AppendDataRow(["Belgium", 0.0, "Nivelles"])
-    t4.AppendDataRow(["France", 0.0, "Lyon"])
-    t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
+    exp.AppendDataRow(["Belgium", 0.0, "Brussels"])
+    exp.AppendDataRow(["Belgium", 0.0, "Liege"])
+    exp.AppendDataRow(["France", 0.0, "Paris"])
+    exp.AppendDataRow(["Belgium", 0.0, "Brussels"])
+    exp.AppendDataRow(["Belgium", 0.0, "Nivelles"])
+    exp.AppendDataRow(["Belgium", 0.0, "Brussels"])
+    exp.AppendDataRow(["France", 0.0, "Paris"])
+    exp.AppendDataRow(["Belgium", 0.0, "Nivelles"])
+    exp.AppendDataRow(["France", 0.0, "Lyon"])
+    exp.AppendDataRow(["Belgium", 0.0, "Brussels"])
 
-    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
+    TestHelpers.CheckTable(exp, act, "Test_TableTransfer_005")
     End Sub
     Public Sub Test_TableTransfer_006()
 
@@ -510,32 +510,32 @@ Public Class TestDataTable Inherits TestCase
 
     t2.AppendFromTable(t1)
 
-    Var t3 As New clSerieDataTable("MyTable")
+    Var act As New clSerieDataTable("MyTable")
 
-    t3.AppendDataSerie(New clStringDataSerie("Country"))
-    t3.AppendDataSerie(New clIntegerDataSerie("Sales"))
-    t3.AppendDataSerie(New clStringDataSerie("City"))
+    act.AppendDataSerie(New clStringDataSerie("Country"))
+    act.AppendDataSerie(New clIntegerDataSerie("Sales"))
+    act.AppendDataSerie(New clStringDataSerie("City"))
 
-    t3.AppendFromTable(t2)
+    act.AppendFromTable(t2)
 
     # build expected table
-    Var t4 As New clSerieDataTable("MyTable")
+    Var exp As New clSerieDataTable("MyTable")
 
-    t4.AppendDataSerie(New clStringDataSerie("Country"))
-    t4.AppendDataSerie(New clIntegerDataSerie("Sales"))
-    t4.AppendDataSerie(New clStringDataSerie("City"))
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clIntegerDataSerie("Sales"))
+    exp.AppendDataSerie(New clStringDataSerie("City"))
 
-    t4.AppendDataRow(["Belgium", 0, "Brussels"])
-    t4.AppendDataRow(["Belgium", 0, "Liege"])
-    t4.AppendDataRow(["France", 0, "Paris"])
-    t4.AppendDataRow(["Belgium", 0, "Brussels"])
-    t4.AppendDataRow(["Belgium", 0, "Nivelles"])
-    t4.AppendDataRow(["Belgium", 0, "Brussels"])
-    t4.AppendDataRow(["France", 0, "Paris"])
-    t4.AppendDataRow(["Belgium", 0, "Nivelles"])
-    t4.AppendDataRow(["France", 0, "Lyon"])
-    t4.AppendDataRow(["Belgium", 0, "Brussels"])
+    exp.AppendDataRow(["Belgium", 0, "Brussels"])
+    exp.AppendDataRow(["Belgium", 0, "Liege"])
+    exp.AppendDataRow(["France", 0, "Paris"])
+    exp.AppendDataRow(["Belgium", 0, "Brussels"])
+    exp.AppendDataRow(["Belgium", 0, "Nivelles"])
+    exp.AppendDataRow(["Belgium", 0, "Brussels"])
+    exp.AppendDataRow(["France", 0, "Paris"])
+    exp.AppendDataRow(["Belgium", 0, "Nivelles"])
+    exp.AppendDataRow(["France", 0, "Lyon"])
+    exp.AppendDataRow(["Belgium", 0, "Brussels"])
 
-    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
+    TestHelpers.CheckTable(exp, act, "Test_TableTransfer_006")
     End Sub
 End Class

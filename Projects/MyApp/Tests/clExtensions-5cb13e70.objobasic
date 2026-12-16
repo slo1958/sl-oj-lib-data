@@ -1,17 +1,17 @@
 Public Class clExtensions
 
-    Public Sub Test_001_DoubleExtension()
+    Public Sub Test_DoubleExtension_001()
     Var ds As New clDoubleDataSerie("Something")
 
     Var mi As Double = ds.Minimum()
     Var mx As Double = ds.Maximum()
 
-    assert.equal(0, mi)
-    assert.equal(0, mx)
+    assert.equal(0, mi, "Test_DoubleExtension_001")
+    assert.equal(0, mx, "Test_DoubleExtension_001")
 
 
     End Sub
-    Public Sub Test_002_DoubleExtension()
+    Public Sub Test_DoubleExtension_002()
     Var ds As New clDoubleDataSerie("Something")
 
     ds.AppendItem(123.45)
@@ -19,12 +19,12 @@ Public Class clExtensions
     Var mi As Double = ds.Minimum()
     Var mx As Double = ds.Maximum()
 
-    assert.equal(123.45, mi)
-    assert.equal(123.45, mx)
+    assert.equal(123.45, mi, "Test_DoubleExtension_002")
+    assert.equal(123.45, mx, "Test_DoubleExtension_002")
 
 
     End Sub
-    Public Sub Test_003_DoubleExtension()
+    Public Sub Test_DoubleExtension_003()
     Var ds As New clDoubleDataSerie("Something")
 
     ds.AppendItem(123.45)
@@ -34,12 +34,12 @@ Public Class clExtensions
     Var mi As Double = ds.Minimum()
     Var mx As Double = ds.Maximum()
 
-    assert.equal(123.45, mi)
-    assert.equal(654.32, mx)
+    assert.equal(123.45, mi, "Test_DoubleExtension_003")
+    assert.equal(654.32, mx,"Test_DoubleExtension_003")
 
 
     End Sub
-    Public Sub Test_004_DoubleExtension()
+    Public Sub Test_DoubleExtension_004()
     Var ds As New clDoubleDataSerie("Something")
 
     ds.AppendItem(123.45)
@@ -49,25 +49,25 @@ Public Class clExtensions
     Var cnt1 As Integer = ds.Count()
     Var cnt2 As Integer = ds.CountNonZero()
 
-    assert.equal(3, cnt1)
-    assert.equal(2, cnt2)
+    assert.equal(3, cnt1, "Test_DoubleExtension_004")
+    assert.equal(2, cnt2, "Test_DoubleExtension_004")
 
 
     End Sub
-    Public Sub Test_101_IntegerExtension()
+    Public Sub Test_IntegerExtension_001()
     Var ds As New clIntegerDataSerie("Something")
 
     Var mi As Double = ds.Minimum()
     Var mx As Double = ds.Maximum()
     Var cd As Integer = ds.CountDistinct()
 
-    assert.equal(0, mi)
-    assert.equal(0, mx)
-    assert.equal(0, cd)
+    assert.equal(0, mi, "Test_IntegerExtension_001")
+    assert.equal(0, mx, "Test_IntegerExtension_001")
+    assert.equal(0, cd, "Test_IntegerExtension_001")
 
 
     End Sub
-    Public Sub Test_102_IntegerExtension()
+    Public Sub Test_IntegerExtension_002()
     Var ds As New clIntegerDataSerie("Something")
 
     ds.AppendItem(123)
@@ -76,13 +76,13 @@ Public Class clExtensions
     Var mx As integer = ds.Maximum()
     Var cd As Integer = ds.CountDistinct()
 
-    assert.equal(123, mi)
-    assert.equal(123, mx)
-    assert.equal(1, cd)
+    assert.equal(123, mi, "Test_IntegerExtension_002")
+    assert.equal(123, mx, "Test_IntegerExtension_002")
+    assert.equal(1, cd, "Test_IntegerExtension_002")
 
 
     End Sub
-    Public Sub Test_103_IntegerExtension()
+    Public Sub Test_IntegerExtension_003()
     Var ds As New clIntegerDataSerie("Something")
 
     ds.AppendItem(123)
@@ -95,14 +95,14 @@ Public Class clExtensions
     Var cd As Integer = ds.CountDistinct()
     Var ct As Integer = ds.Count()
 
-    assert.equal(123, mi)
-    assert.equal(654, mx)
-    assert.equal(3, cd)
-    assert.equal(4, ct)
+    assert.equal(123, mi, "Test_IntegerExtension_003")
+    assert.equal(654, mx, "Test_IntegerExtension_003")
+    assert.equal(3, cd, "Test_IntegerExtension_003")
+    assert.equal(4, ct, "Test_IntegerExtension_003")
 
 
     End Sub
-    Public Sub Test_104_IntegerExtension()
+    Public Sub Test_IntegerExtension_004()
     Var ds As New clIntegerDataSerie("Something")
 
     ds.AppendItem(123)
@@ -121,14 +121,14 @@ Public Class clExtensions
     Var cd2 As Integer = ds.CountNonZero()
     Var cd3 As Integer = ds.Count()
 
-    assert.equal(0, mi1)
-    assert.equal(123, mi2)
+    assert.equal(0, mi1, "Test_IntegerExtension_004")
+    assert.equal(123, mi2, "Test_IntegerExtension_004")
 
-    assert.equal(654, mx)
+    assert.equal(654, mx, "Test_IntegerExtension_004")
 
-    assert.equal(4, cd1)
-    assert.equal(4, cd2)
-    assert.equal(6, cd3)
+    assert.equal(4, cd1, "Test_IntegerExtension_004")
+    assert.equal(4, cd2, "Test_IntegerExtension_004")
+    assert.equal(6, cd3, "Test_IntegerExtension_004")
 
     End Sub
 End Class

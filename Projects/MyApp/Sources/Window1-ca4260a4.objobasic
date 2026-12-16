@@ -54,7 +54,7 @@ Class Window1 Inherits Window
       # 
       ts.TransformNoUpdate()
 
-      tbl.AppendUserMaskDataSeries(ts.ChangeMask())
+      tbl.AppendRowFilter(ts.ChangeMask())
 
 
     End If

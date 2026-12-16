@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "MyModule",
+  "Id": "8c4048c8-1046-4058-9f37-5a834e76f04e",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-io",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "MyModule-8c4048c8.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

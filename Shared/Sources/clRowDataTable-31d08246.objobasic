@@ -181,6 +181,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Public Const cstErrFieldAlreadyDefined As string = "Field [%0] already defined in [%1]"
     Public Function RowIsHidden(prmRowIndex As integer) As Boolean
     Pragma unused prmRowIndex
+    # clRowDataTable does not support filtering (yet)
     Return False
 
     End Function
@@ -205,5 +206,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     End Function
     Private Sub UpdateDataStore()
+    print("TODO: update the number of fields in the rows after a AppendColumn")
+
     End Sub
 End Class

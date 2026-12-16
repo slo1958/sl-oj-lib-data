@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clTextFileWriter",
+  "Id": "4b694861-4e6d-4d07-8a53-bf209742d1d4",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-textfiles/Writers",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clTextFileWriter-4b694861.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

@@ -112,10 +112,13 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Function
     Protected Property cachedStructure As clDataStructure
+ 
     ## Add fields from the data row to the table using field names
     Public Sub AppendDataRow(prmRow As clDataRow)
 
     Var unusedFields As Integer = prmRow.Count()
+
+    Self.ResetCachedFilter()
 
     For i As Integer = 0 To Self.mDataSeries.LastIndex
       Var tmpColumnName As String = Self.mDataSeries[i].Name()
@@ -195,7 +198,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     # Reset cached structure
     Self.cachedStructure = Nothing
 
-
+    # Clear structure cache
     self.mDataSeries.Append(prmDataSerie)
 
     # Self.AppendMetaData(CurrentMethodName(), prmWhat)
@@ -211,6 +214,8 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Var valuesLastIndex As Integer = values.LastIndex
     Var storageLastIndex As Integer = self.mDataSeries.LastIndex
     Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
+
+    Self.ResetCachedFilter()
 
     For i As Integer = 0 To minimumlastIndex
       self.mDataSeries[i].AppendItem(values[i])
@@ -244,7 +249,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return MainMaskDataSerie.LastIndex()
 
     End Function
-    Public Sub EnableFilter(prmMaskSerieName As string)
+    Public Sub EnableRowFilter(prmMaskSerieName As string)
+
+    Self.ResetCachedFilter()
 
     Var tmpSerieIndex As Integer = Self.UserMaskDataSerieIndex(prmMaskSerieName)
 
@@ -263,7 +270,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Sub
-    Public Sub DisableFilter(prmMaskSerieName As string)
+    Public Sub DisableRowFilter(prmMaskSerieName As string)
+
+    Self.ResetCachedFilter()
 
     Var tmpSerieIndex As Integer = Self.UserMaskDataSerieIndex(prmMaskSerieName)
 
@@ -294,41 +303,37 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     # 
     # The mainMaskDataSerie contains True when a row should be visible and false when a row is masked
     #
-    If Self.MainMaskDataSerie <> Nothing Then
-      Var tmp As Boolean
 
-      tmp = Self.MainMaskDataSerie.NativeItem(prmRowIndex)
+    # If Self.MainMaskDataSerie <> Nothing Then
+    # Var tmp As Boolean
 
-      If Not tmp Then Return True
+    # tmp = Self.MainMaskDataSerie.NativeItem(prmRowIndex)
 
-    End If
+    # If Not tmp Then Return True
+
+    # End If
 
     # Any user filter ?
-    If Self.mUserMaskDataSeries.Count = 0 Then Return False
+    #If Self.mUserMaskDataSeries.Count = 0 Then Return False
 
-    For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
-      If Self.mUserMaskMode[i] Then # only apply the filter if the mask is 'ON'
-        Var Serie As clBooleanDataSerie = Self.mUserMaskDataSeries[i]
-        Var tmp As Boolean
+    If Self.cachedRowFilter = Nothing Then Self.PrepareFilteredScan()
 
-        tmp = Serie.NativeItem(prmRowIndex)
-        If Not tmp Then Return True
-      End If
-
-    Next
-
-    Return False
+    Return Not Self.cachedRowFilter.NativeItem(prmRowIndex)
 
     End Function
     Protected Property mUserMaskDataSeries() As clBooleanDataSerie
     ## Adds one or more masking data series
-    Public Sub AppendUserMaskDataSeries(ParamArray prmMaskingSeries As clBooleanDataSerie)
+    Public Sub AppendRowFilter(ParamArray prmMaskingSeries As clBooleanDataSerie)
+
+    Self.ResetCachedFilter()
 
     For Each serie As clBooleanDataSerie In prmMaskingSeries
       Self.mUserMaskDataSeries.Append(serie)
       Self.mUserMaskMode.Append(True)
 
     Next
+
+    Return
 
     End Sub
     ## Remove all optional masking data serie. The default serie is unaffected
@@ -419,9 +424,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return -1
 
     End Function
-    Public Sub DisableAllFilters()
+    Public Sub DisableAllRowFilters()
 
     If Self.mUserMaskMode.Count = 0 Then Return
+
+    Self.ResetCachedFilter()
 
     For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
       Self.mUserMaskMode[i] = False
@@ -431,7 +438,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return
 
     End Sub
-    Public Sub EnableAllFilters()
+    Public Sub EnableAllRowFilters()
+
+    Self.ResetCachedFilter()
 
     If Self.mUserMaskMode.Count = 0 Then Return
 
@@ -510,4 +519,37 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Return Self.mDataSeries[prmColumnIndex].DisplayName()
     End Function
+    Public Sub PrepareFilteredScan()
+
+    Var seriesToUse() As clBooleanDataSerie
+
+    If Self.mUserMaskDataSeries.Count > 0 Then
+      For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
+        If Self.mUserMaskMode[i] Then # only apply the filter if the mask is 'ON'
+          Var Serie As clBooleanDataSerie = Self.mUserMaskDataSeries[i]
+
+          seriesToUse.Append(Serie)
+
+        End If
+
+      Next
+
+      Self.cachedRowFilter = Self.MainMaskDataSerie.BooleanAnd(seriesToUse)
+
+    Else
+      Self.cachedRowFilter = Self.MainMaskDataSerie
+
+    End If
+
+
+
+    Return
+
+    End Sub
+    Public Property cachedRowFilter As clBooleanDataSerie
+    Private Sub ResetCachedFilter()
+
+    Self.cachedRowFilter = Nothing
+
+    End Sub
 End Class

@@ -384,11 +384,11 @@ Public Class TestDataSeries Inherits TestCase
 
 
     End Sub
-    Public Sub Test_Boolean_And()
+    Public Sub Test_Boolean_And_001()
     Var act0 As New clBooleanDataSerie("v0")
     Var act1 As New clBooleanDataSerie("v1")
 
-    Var act2 As clBooleanDataSerie
+    Var act As clBooleanDataSerie
     Var exp As New clBooleanDataSerie("v1 and v0")
 
     act0.AppendItem(True)
@@ -401,24 +401,24 @@ Public Class TestDataSeries Inherits TestCase
     act1.AppendItem(True)
     act1.AppendItem(False)
 
-    act2 = act1.BooleanAnd(act0)
+    act = act1.BooleanAnd(act0)
 
     exp.AppendItem(True)
     exp.AppendItem(False)
     exp.AppendItem(False)
     exp.AppendItem(false)
 
-    TestHelpers.CheckSerie(exp, act2, "clBooleanDataSerie and clBooleanDataSerie")
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_And_001")
 
     Return
 
 
     End Sub
-    Public Sub Test_Boolean_Or()
+    Public Sub Test_Boolean_Or_001()
     Var act0 As New clBooleanDataSerie("v0")
     Var act1 As New clBooleanDataSerie("v1")
 
-    Var act2 As clBooleanDataSerie
+    Var act As clBooleanDataSerie
     Var exp As New clBooleanDataSerie("v1 or v0")
 
     act0.AppendItem(True)
@@ -431,24 +431,24 @@ Public Class TestDataSeries Inherits TestCase
     act1.AppendItem(True)
     act1.AppendItem(False)
 
-    act2 = act1.BooleanOr(act0)
+    act = act1.BooleanOr(act0)
 
     exp.AppendItem(True)
     exp.AppendItem(True)
     exp.AppendItem(True)
     exp.AppendItem(False)
 
-    TestHelpers.CheckSerie(exp, act2, "clBooleanDataSerie or clBooleanDataSerie")
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Or_001")
 
     Return
 
 
     End Sub
-    Public Sub Test_Boolean_XOr()
+    Public Sub Test_Boolean_XOr_001()
     Var act0 As New clBooleanDataSerie("v0")
     Var act1 As New clBooleanDataSerie("v1")
 
-    Var act2 As clBooleanDataSerie
+    Var act As clBooleanDataSerie
     Var exp As New clBooleanDataSerie("v1 xor v0")
 
     act0.AppendItem(True)
@@ -461,14 +461,14 @@ Public Class TestDataSeries Inherits TestCase
     act1.AppendItem(True)
     act1.AppendItem(False)
 
-    act2 = act1.BooleanXOr(act0)
+    act = act1.BooleanXOr(act0)
 
     exp.AppendItem(False)
     exp.AppendItem(True)
     exp.AppendItem(True)
     exp.AppendItem(False)
 
-    TestHelpers.CheckSerie(exp, act2, "clBooleanDataSerie xor clBooleanDataSerie")
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_XOr_001")
 
     Return
 
@@ -499,9 +499,9 @@ Public Class TestDataSeries Inherits TestCase
 
 
     End Sub
-    Public Sub Test_Boolean_Not()
+    Public Sub Test_Boolean_Not_001()
     Var act0 As New clBooleanDataSerie("v0")
-    Var act1 As clBooleanDataSerie
+    Var act As clBooleanDataSerie
 
     Var exp As New clBooleanDataSerie("not v0")
 
@@ -510,14 +510,186 @@ Public Class TestDataSeries Inherits TestCase
     act0.AppendItem(False)
     act0.AppendItem(False)
 
-    act1 = act0.BooleanNot()
+    act = act0.BooleanNot()
 
     exp.AppendItem(False)
     exp.AppendItem(False)
     exp.AppendItem(True)
     exp.AppendItem(True)
 
-    TestHelpers.CheckSerie(exp, act1, "clBooleanDataSerie not")
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Not_001")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_And_002()
+    Var act0 As New clBooleanDataSerie("v0")
+    Var act1 As New clBooleanDataSerie("v1")
+    Var act2 As New clBooleanDataSerie("v2")
+
+    Var act As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v0 and others")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+
+    act2.AppendItem(True)
+    act2.AppendItem(True)
+    act2.AppendItem(True)
+    act2.AppendItem(True)
+    act2.AppendItem(False)
+    act2.AppendItem(False)
+    act2.AppendItem(False)
+    act2.AppendItem(False)
+
+    act = act0.BooleanAnd([act1, act2])
+
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+
+
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_And_002")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_And_003()
+    Var act0 As New clBooleanDataSerie("v0")
+
+    Var act As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v0 and others")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act = act0.BooleanAnd([])
+
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+
+
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_And_003")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_Or_002()
+    Var act0 As New clBooleanDataSerie("v0")
+    Var act1 As New clBooleanDataSerie("v1")
+    Var act2 As New clBooleanDataSerie("v2")
+
+    Var act As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v0 or others")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+    act1.AppendItem(True)
+    act1.AppendItem(False)
+
+    act2.AppendItem(True)
+    act2.AppendItem(True)
+    act2.AppendItem(True)
+    act2.AppendItem(True)
+    act2.AppendItem(False)
+    act2.AppendItem(False)
+    act2.AppendItem(False)
+    act2.AppendItem(False)
+
+    act = act0.BooleanOr([act1, act2])
+
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+
+
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Or_002")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_Or_003()
+    Var act0 As New clBooleanDataSerie("v0")
+
+    Var act As clBooleanDataSerie
+    Var exp As New clBooleanDataSerie("v0 or others")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act = act0.BooleanOr([])
+
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+
+
+    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Or_003")
 
     Return
 

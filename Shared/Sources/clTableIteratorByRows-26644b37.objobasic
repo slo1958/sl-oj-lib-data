@@ -4,8 +4,11 @@ Public Class clTableIteratorByRows Implements Iterator
 
     Self.DataTable = prmTable
     Self.WithIndex = prmIncludeIndex
+    Self.lastRowIndex = Self.DataTable.LastRowIndex()
 
     Self.CurrentRow = 0
+    Self.SkipHiddenRows()
+
 
     End Constructor
     Public Function MoveNext() As Boolean
@@ -16,7 +19,7 @@ Public Class clTableIteratorByRows Implements Iterator
     # Return False
 
 
-    Var lastRowIndex As Integer = Self.DataTable.LastRowIndex()
+
 
     If CurrentRow > lastRowIndex Then
       Current = Nothing
@@ -25,10 +28,11 @@ Public Class clTableIteratorByRows Implements Iterator
     Else
       Current = DataTable.DataRow(CurrentRow, WithIndex)
       CurrentRow += 1
-
+      Self.skipHiddenRows()
       Return True
 
     End If
+
 
     End Function
     Public Property Current As clDataRow
@@ -38,9 +42,23 @@ Public Class clTableIteratorByRows Implements Iterator
 
     Self.DataTable = prmTable
     Self.WithIndex = False
+    Self.lastRowIndex = Self.DataTable.LastRowIndex()
 
     Self.CurrentRow = 0
+    Self.SkipHiddenRows()
+
 
     End Constructor
-    Public Property DataTable As clAbstractDataTable
+    Private Property DataTable As clAbstractDataTable
+    Private Sub SkipHiddenRows()
+
+    If Self.CurrentRow > Self.lastrowIndex Then Return
+
+    While Self.CurrentRow <= Self.lastrowIndex And Self.DataTable.RowIsHidden(Self.CurrentRow)
+      Self.CurrentRow += 1
+    Wend
+
+    return
+    End Sub
+    Private Property LastRowIndex As integer
 End Class

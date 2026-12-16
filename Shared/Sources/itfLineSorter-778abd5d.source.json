@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "itfLineSorter",
+  "Id": "778abd5d-d279-4c58-ac60-b88458ef22c3",
+  "Kind": "Interface",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-textfiles/Readers",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "itfLineSorter-778abd5d.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

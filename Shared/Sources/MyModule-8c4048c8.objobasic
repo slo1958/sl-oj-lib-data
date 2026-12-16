@@ -1,0 +1,28 @@
+Module MyModule
+
+    Sub MyMethod()
+
+    Var fs As FileSystemItem = SpecialFolder.Desktop.Child("DataGen").Child("Sheet Frozen-Table 1.csv")
+    Var LineCount As Integer = 0
+
+    Var ts2 As New clCSVFileReader(fs)
+    ts2.SetFieldSeparator(";")
+    ts2.SetHeaderLineCount(1)
+
+    While Not ts2.EndOfFile()
+      LineCount += 1
+      Var temp() As String = ts2.ReadFields()
+
+
+    Wend
+
+
+    Var columncount As Integer = 0
+    For Each s As String In ts2.GetLoadedHeaders()
+
+
+    Next
+
+    ts2.Close()
+    End Sub
+End Module
