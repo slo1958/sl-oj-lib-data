@@ -170,20 +170,19 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function BooleanAnd(s2 As clBooleanDataSerie) As clBooleanDataSerie
+    Public Function BooleanAnd(s2 As clBooleanDataSerie, Optional prmDefaultForMissing As boolean = true) As clBooleanDataSerie
 
     Var s1 As clBooleanDataSerie = Self
 
     Var results As New clBooleanDataSerie(s1.Name() + " and " + s2.Name())
 
-    Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
-      If i <= limit1 And i <= limit2 Then
+    For i As Integer = 0 To s1.LastIndex()
+      If i <= limit2 Then
         results.AppendItem((s1.NativeItem(i)) And (s2.NativeItem(i)))
       Else
-        results.AppendItem(False)
+        results.AppendItem(prmDefaultForMissing)
       End If
 
     Next
@@ -194,20 +193,19 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function BooleanOr(s2 As clBooleanDataSerie) As clBooleanDataSerie
+    Public Function BooleanOr(s2 As clBooleanDataSerie, Optional prmDefaultForMissing As boolean = true) As clBooleanDataSerie
 
     Var s1 As clBooleanDataSerie = Self
 
     Var results As New clBooleanDataSerie(s1.Name() + " or " + s2.Name())
 
-    Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
-      If i <= limit1 And i <= limit2 Then
+    For i As Integer = 0 To s1.LastIndex()
+      If i <= limit2 Then
         results.AppendItem((s1.NativeItem(i)) Or (s2.NativeItem(i)))
       Else
-        results.AppendItem(False)
+        results.AppendItem(prmDefaultForMissing)
       End If
 
     Next
@@ -218,21 +216,128 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
     End Function
-    Public Function BooleanXOr(s2 As clBooleanDataSerie) As clBooleanDataSerie
+    Public Function BooleanXOr(s2 As clBooleanDataSerie, Optional prmDefaultForMissing As boolean = true) As clBooleanDataSerie
 
     Var s1 As clBooleanDataSerie = Self
 
     Var results As New clBooleanDataSerie(s1.Name() + " xor " + s2.Name())
 
-    Var limit1 As Integer = s1.LastIndex()
     Var limit2 As Integer = s2.LastIndex()
 
-    For i As Integer = 0 To mdhelpers.IntMaximum(limit1, limit2)
-      If i <= limit1 And i <= limit2 Then
+    For i As Integer = 0 To s1.LastIndex()
+      If i <= limit2 Then
         results.AppendItem((s1.NativeItem(i)) Xor (s2.NativeItem(i)))
       Else
-        results.AppendItem(False)
+        results.AppendItem(prmDefaultForMissing)
       End If
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Function BooleanAnd(s2() As clBooleanDataSerie, Optional prmDefaultForMissing As boolean = true) As clBooleanDataSerie
+
+    Var s1 As clBooleanDataSerie = Self
+
+    Var results As New clBooleanDataSerie(s1.Name() + " and others")
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For Each s As clBooleanDataSerie In s2
+      If s.LastIndex() > limit1 Then limit1 = s.LastIndex()
+
+    Next
+
+    For i As Integer = 0 To limit1
+      Var res As Boolean
+
+      If i <= s1.LastIndex() Then
+        res = s1.NativeItem(i)
+
+      Else
+        res = False
+
+      End If
+
+      For Each s As clBooleanDataSerie In s2
+        If i <= s.LastIndex() Then
+          res = res And s.NativeItem(i)
+
+        Else
+          res = prmDefaultForMissing
+
+        End If
+
+        results.AppendItem(res)
+
+      Next
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Function BooleanOr(s2() As clBooleanDataSerie, Optional prmDefaultForMissing As boolean = true) As clBooleanDataSerie
+
+    Var s1 As clBooleanDataSerie = Self
+
+    Var results As New clBooleanDataSerie(s1.Name() + " or others")
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For Each s As clBooleanDataSerie In s2
+      If s.LastIndex() > limit1 Then limit1 = s.LastIndex()
+
+    Next
+
+    For i As Integer = 0 To limit1
+      Var res As Boolean
+
+      If i <= s1.LastIndex() Then
+        res = s1.NativeItem(i)
+
+      Else
+        res = False
+
+      End If
+
+      For Each s As clBooleanDataSerie In s2
+        If i <= s.LastIndex() Then
+          res = res Or s.NativeItem(i)
+
+        Else
+          res = prmDefaultForMissing
+
+        End If
+
+        results.AppendItem(res)
+
+      Next
+
+    Next
+
+    Return results
+
+
+
+
+    End Function
+    Public Function BooleanNot() As clBooleanDataSerie
+
+    Var s1 As clBooleanDataSerie = Self
+
+    Var results As New clBooleanDataSerie("Not " + s1.Name())
+
+
+    For i As Integer = 0 To s1.LastIndex()
+      results.AppendItem(Not s1.NativeItem(i))
 
     Next
 

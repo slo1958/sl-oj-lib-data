@@ -111,7 +111,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Private Property cachedStructure As clDataStructure
+    Protected Property cachedStructure As clDataStructure
     ## Add fields from the data row to the table using field names
     Public Sub AppendDataRow(prmRow As clDataRow)
 

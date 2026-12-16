@@ -1,5 +1,5 @@
 Public Class DataTypeTests Inherits TestCase
-    Public Sub TestDataType()
+    Public Sub Test_DataType()
 
     CheckType(New clAutoIncrementDataSerie("AutoIncrement"), clDataField.cstTypeInteger)
 
@@ -14,6 +14,7 @@ Public Class DataTypeTests Inherits TestCase
 
     CheckType(New clStringDataSerie("clStringDataSerie"), clDataField.cstTypeString)
     CheckType(New clStringAsObjectDataSerie("clStringAsObjectDataSerie"), clDataField.cstTypeString)
+    CheckType(New clStringCompressedDataSerie("clStringCompressedDataSerie"), clDataField.cstTypeString)
 
     End Sub
     Public Sub CheckType(cl As clAbstractDataSerie, exp As string)

@@ -1,6 +1,6 @@
-Public Class clVirtualDataTable Inherits clAbstractDataTable
+Public Class clVirtualDataTable Inherits clSerieDataTable
 
-    Public Sub AppendColumn(prmFieldDefinition As clDataField)
+    Public Override Sub AppendColumn(prmFieldDefinition As clDataField)
 
     mdHelpers.DataLibLogs().WriteError(currentmethodname() _
       , cstCannotUpdateStructure _
@@ -11,7 +11,7 @@ Public Class clVirtualDataTable Inherits clAbstractDataTable
     Return
 
     End Sub
-    Public Sub AppendDataRow(prmRow As clDataRow)
+    Public Override Sub AppendDataRow(prmRow As clDataRow)
     Pragma unused prmrow
 
     mdHelpers.DataLibLogs().WriteError(currentmethodname() _
@@ -21,7 +21,7 @@ Public Class clVirtualDataTable Inherits clAbstractDataTable
 
     Return
     End Sub
-    Public Sub AppendDataRow(values() As Object)
+    Public Override Sub AppendDataRow(values() As Object)
     Pragma unused values
 
     mdHelpers.DataLibLogs().WriteError(currentmethodname() _
@@ -31,30 +31,7 @@ Public Class clVirtualDataTable Inherits clAbstractDataTable
 
     Return
     End Sub
-    Public Function ColumnIndex(prmColumnName As string) As integer
-
-    If Self.mDataSeries.Count = 0 Then Return -1
-
-    For i As Integer = 0 To Self.mDataSeries.LastIndex
-      Var tempName As String = Self.mDataSeries[i].Name()
-
-      If tempName = prmColumnName Then Return i
-
-    Next
-
-    Return -1
-
-    End Function
-    Public Function ColumnName(prmColumnIndex As integer) As string
-
-    Return Self.mDataSeries[prmColumnIndex].Name()
-
-    End Function
-    Public Function ColumnDisplayName(prmColumnIndex As Integer) As String
-
-    Return Self.mDataSeries[prmColumnIndex].DisplayName()
-    End Function
-    Public Function RowIsHidden(prmRowIndex As integer) As Boolean
+    Public Override Function RowIsHidden(prmRowIndex As integer) As Boolean
 
     Select Case Self.mMaskMode
       Case MaskMode.UseOwn
@@ -71,11 +48,7 @@ Public Class clVirtualDataTable Inherits clAbstractDataTable
     End Select
 
     End Function
-    Public Function LastRowindex() As integer
-    Return Self.mParentTable.LastRowindex()
-
-    End Function
-    Public Function DataRow(prmRowIndex As integer, prmWithIndex As Boolean) As clDataRow
+    Public Override Function DataRow(prmRowIndex As integer, prmWithIndex As Boolean) As clDataRow
 
 
     Var results As clDataRow
@@ -112,26 +85,8 @@ Public Class clVirtualDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Public Function CountRows() As integer
-
-    Return Self.mParentTable.CountRows()
-
-    End Function
-    Public Function LastColumnIndex() As integer
-
-    Return Self.mDataSeries.LastIndex
-
-    End Function
-    Public Function CountColumns() As integer
-
-    Return Self.mDataSeries.Count
-
-
-
-    End Function
     Public Property mParentTable As clAbstractDataTable
     Public Property mMaskMode As MaskMode
-    Protected Property mDataSeries() As clAbstractDataSerie
   Public Const cstCannotUpdateStructure As string = "Cannot add column [%1] to virtual table [%0], structure cannot be updated."
   Public Const cstCannotAppendRows As string = "Cannot add rows to virtual table [%0]"
     Public Enum MaskMode
@@ -139,8 +94,7 @@ Public Class clVirtualDataTable Inherits clAbstractDataTable
         UseOwn
         UseParentAndOwn
     End Enum
-    Private Property cachedStructure As clDataStructure
-    Public Function TableStructure() As clDataStructure
+    Public Override Function TableStructure() As clDataStructure
 
     If Self.cachedStructure = Nothing Then
 
@@ -161,5 +115,38 @@ Public Class clVirtualDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Protected Property IndexDataSerie As clAutoIncrementDataSerie
+    Public Shared Function SelectFrom(prmSourceTable As clSerieDataTable, prmSourceFields() As string, prmFilterMode As MaskMode) As clVirtualDataTable
+
+    Var tempName As String = "Select from " + prmSourceTable.Name()
+    Var results As New clVirtualDataTable(tempName)
+
+    # both tables have the same number of rows, we copy a link to the index and the main mask
+    results.IndexDataSerie = prmSourceTable.IndexDataSerie
+    results.MainMaskDataSerie = prmSourceTable.MainMaskDataSerie
+
+    For Each sourceField As String In prmSourceFields
+      Var sourceColumnIndex As Integer = prmSourceTable.ColumnIndex(sourceField)
+
+      If sourceColumnIndex < 0 Then
+        mdHelpers.DataLibLogs().WriteWarning(currentmethodname() _
+          , cstColumnNotFound _
+          , sourceField _
+          , prmSourceTable.Name() _
+          )
+      Else
+        results.mDataSeries.Append(prmSourceTable.mDataSeries[sourceColumnIndex])
+
+      End If
+
+    Next
+
+    results.mParentTable = prmSourceTable
+    results.AppendMetaData(currentMethodName(), cstCreatedFrom, prmSourceTable.Name())
+
+    results.mMaskMode = prmFilterMode
+
+    Return results
+    End Function
+  Public Const cstColumnNotFound As String = "Column [%0] not found in [%1]"
+  Public Const cstCreatedFrom As string = "Created from [%0]"
 End Class

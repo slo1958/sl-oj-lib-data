@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "TestVirtualTables",
+  "Id": "09aaf777-0294-4317-bce3-431b83c1e626",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "TestVirtualTables-09aaf777.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

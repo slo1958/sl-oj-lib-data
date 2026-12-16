@@ -1,5 +1,5 @@
 Public Class TestDataTable Inherits TestCase
-    Public Sub TestGroupBy_001()
+    Public Sub Test_GroupBy_001()
 
     Var t As New clSerieDataTable("MyTable")
 
@@ -24,11 +24,11 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "Brussels", 4])
     exp.AppendDataRow(["France", "Paris", 2])
 
-    TestHelpers.CheckTable(exp, z, "TestGroupBy_001")
+    TestHelpers.CheckTable(exp, z, "Test_GroupBy_001")
 
     Return
     End Sub
-    Public Sub TestGroupBy_002()
+    Public Sub Test_GroupBy_002()
 
     Var t As New clSerieDataTable("MyTable")
 
@@ -59,7 +59,7 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", 7])
     exp.AppendDataRow(["France", 3])
 
-    TestHelpers.CheckTable(exp, act, "TestGroupBy_002A")
+    TestHelpers.CheckTable(exp, act, "Test_GroupBy_002A")
 
     act = t.GetDistinct(["Country", "City"])
 
@@ -74,13 +74,13 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["France", "Paris", 2])
     exp.AppendDataRow(["France", "Lyon", 1])
 
-    TestHelpers.CheckTable(exp, act, "TestGroupBy_002B")
+    TestHelpers.CheckTable(exp, act, "Test_GroupBy_002B")
 
 
 
     Return
     End Sub
-    Public Sub TestGroupBy_003()
+    Public Sub Test_GroupBy_003()
 
     Var t As New clSerieDataTable("MyTable")
 
@@ -112,7 +112,7 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "", 7])
     exp.AppendDataRow(["France", "", 3])
 
-    TestHelpers.CheckTable(exp, act, "TestGroupBy_003A")
+    TestHelpers.CheckTable(exp, act, "Test_GroupBy_003A")
 
     act = t.GetDistinct(["Country", "Something", "City"])
 
@@ -128,13 +128,13 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["France", "", "Paris", 2])
     exp.AppendDataRow(["France", "", "Lyon", 1])
 
-    TestHelpers.CheckTable(exp, act, "TestGroupBy_003B")
+    TestHelpers.CheckTable(exp, act, "Test_GroupBy_003B")
 
 
 
     Return
     End Sub
-    Public Sub TestGroupBy_004()
+    Public Sub Test_GroupBy_004()
 
     Var t As New clSerieDataTable("MyTable")
 
@@ -162,11 +162,11 @@ Public Class TestDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "", 4, 460.0, 100.0, 130.0])
     exp.AppendDataRow(["France", "", 2, 430.0, 200.0, 230.0])
 
-    TestHelpers.CheckTable(exp, act, "TestGroupBy_004")
+    TestHelpers.CheckTable(exp, act, "Test_GroupBy_004")
 
 
     End Sub
-    Public Sub TestUpdateTable_001()
+    Public Sub Test_UpdateTable_001()
     Var exp As clSerieDataTable = TestHelpers.GetTable1()
 
     Var act As New clSerieDataTable("MyTable")
@@ -182,11 +182,11 @@ Public Class TestDataTable Inherits TestCase
     act.AppendDataRow(["France", "Paris", 230])
     act.AppendDataRow(["Belgium", "Brussels", 130])
 
-    TestHelpers.CheckTable(exp, act, "TestUpdateTable_001")
+    TestHelpers.CheckTable(exp, act, "Test_UpdateTable_001")
 
 
     End Sub
-    Public Sub TestTableTransfer_001()
+    Public Sub Test_TableTransfer_001()
 
     #
     # Test witn identical and aligned structure
@@ -225,9 +225,9 @@ Public Class TestDataTable Inherits TestCase
 
     t3.AppendFromTable(t2)
 
-    TestHelpers.CheckTable(t1, t3, "TestTableTransfer_001")
+    TestHelpers.CheckTable(t1, t3, "Test_TableTransfer_001")
     End Sub
-    Public Sub TestTableTransfer_002()
+    Public Sub Test_TableTransfer_002()
 
     #
     # Test witn identical but mis-aligned structure
@@ -288,9 +288,9 @@ Public Class TestDataTable Inherits TestCase
     t4.AppendDataRow(["France", 234, "Lyon"])
     t4.AppendDataRow(["Belgium", 123, "Brussels"])
 
-    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
     End Sub
-    Public Sub TestTableTransfer_003()
+    Public Sub Test_TableTransfer_003()
 
     #
     # Test with different structure : test for string in target
@@ -350,9 +350,9 @@ Public Class TestDataTable Inherits TestCase
     t4.AppendDataRow(["France", 234, ""])
     t4.AppendDataRow(["Belgium", 123, ""])
 
-    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
     End Sub
-    Public Sub TestTableTransfer_004()
+    Public Sub Test_TableTransfer_004()
 
     #
     # Test with different structure : test for string in target
@@ -412,9 +412,9 @@ Public Class TestDataTable Inherits TestCase
     t4.AppendDataRow(["France", 234, ""])
     t4.AppendDataRow(["Belgium", 123, ""])
 
-    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
     End Sub
-    Public Sub TestTableTransfer_005()
+    Public Sub Test_TableTransfer_005()
 
     #
     # Test with different structure : test for double in target
@@ -474,9 +474,9 @@ Public Class TestDataTable Inherits TestCase
     t4.AppendDataRow(["France", 0.0, "Lyon"])
     t4.AppendDataRow(["Belgium", 0.0, "Brussels"])
 
-    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
     End Sub
-    Public Sub TestTableTransfer_006()
+    Public Sub Test_TableTransfer_006()
 
     #
     # Test with different structure : test for integer in target
@@ -536,6 +536,6 @@ Public Class TestDataTable Inherits TestCase
     t4.AppendDataRow(["France", 0, "Lyon"])
     t4.AppendDataRow(["Belgium", 0, "Brussels"])
 
-    TestHelpers.CheckTable(t4, t3, "TestTableTransfer_002")
+    TestHelpers.CheckTable(t4, t3, "Test_TableTransfer_002")
     End Sub
 End Class

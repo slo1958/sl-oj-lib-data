@@ -1,7 +1,4 @@
 Public Class TestDataSeries Inherits TestCase
-      Sub TestExample()
-    Assert.True(True)
-      End Sub
     Public Sub Test_CompressedString2()
     Var tmp As New clStringCompressedDataSerie("S1")
 
@@ -411,7 +408,6 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(False)
     exp.AppendItem(false)
 
-
     TestHelpers.CheckSerie(exp, act2, "clBooleanDataSerie and clBooleanDataSerie")
 
     Return
@@ -498,6 +494,30 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(True)
 
     TestHelpers.CheckSerie(exp, act2, "clStringCompressedDataSerie = string")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_Boolean_Not()
+    Var act0 As New clBooleanDataSerie("v0")
+    Var act1 As clBooleanDataSerie
+
+    Var exp As New clBooleanDataSerie("not v0")
+
+    act0.AppendItem(True)
+    act0.AppendItem(True)
+    act0.AppendItem(False)
+    act0.AppendItem(False)
+
+    act1 = act0.BooleanNot()
+
+    exp.AppendItem(False)
+    exp.AppendItem(False)
+    exp.AppendItem(True)
+    exp.AppendItem(True)
+
+    TestHelpers.CheckSerie(exp, act1, "clBooleanDataSerie not")
 
     Return
 
