@@ -73,6 +73,11 @@ Class Window1 Inherits Window Implements itfLineSorter
 
     #ccDimensionsPicker1.Configure(c)
 
+    Var c As New clDatatableDimensionProvider(loadedDataTable)
+
+    ccDimensionsPicker1.Visible = True
+    ccDimensionsPicker1.Configure(c)
+
     End Sub
     Public Property loadedDataTable As clSerieDataTable = Nothing
     Public Sub UpdateDataListBox()
@@ -99,6 +104,17 @@ Class Window1 Inherits Window Implements itfLineSorter
     End If
 
     Return
+
+    End Sub
+    Sub Button1_Pressed()
+
+    If Me.Symbol = SystemSymbol.None Then
+      Me.Symbol = SystemSymbol.Refresh
+
+    Else
+      Me.Symbol = SystemSymbol.None
+
+    End If
 
     End Sub
 End Class

@@ -24,10 +24,9 @@ Public Class clExternalListboxDataGrid
     lb.ColumnCount = tbl.CountColumns() + 1
     lb.SetHeaderText(0, cstIndexColumn)
 
-    Var colIndex As Integer = 0
 
     For i As Integer = 0 To tbl.LastColumnIndex()
-      lb.SetHeaderText(colIndex + 1, tbl.ColumnDisplayName(i))
+      lb.SetHeaderText(i + 1, tbl.ColumnDisplayName(i))
 
     Next
 

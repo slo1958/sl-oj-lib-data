@@ -114,13 +114,32 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     End Sub
     Public Sub AddSelection(prmSelectedDimension As string, prmSelectedValue As string)
 
-    Var newRowIndex As Integer
+    Self.mSelection.AddSelection(prmSelectedDimension, prmSelectedValue)
+    UpdateSelectedValuesUI(prmSelectedDimension)
 
-    newRowIndex = lb_Selections.AddRow("")
+    Return
+    End Sub
+    Public Sub UpdateSelectedValuesUI(prmSelectedDimension As string)
 
-    lb_Selections.SetCellText(newRowIndex, 0, prmSelectedDimension)
-    lb_Selections.SetCellText(newRowIndex, 1, "=")
-    lb_Selections.SetCellText(newRowIndex, 2, prmSelectedValue)
+    Var newRowIndex As Integer = -1
+
+    For i As Integer = 0 To lb_Selections.RowCount - 1
+      If lb_Selections.CellTextAt(i, 0) = prmSelectedDimension Then
+        newRowIndex = i
+      End If
+
+    Next
+
+    If newRowIndex < 0 Then
+      newRowIndex = lb_Selections.AddRow("")
+      lb_Selections.SetCellText(newRowIndex, 0, prmSelectedDimension)
+      lb_Selections.SetCellText(newRowIndex, 1, "=")
+
+    End If
+
+    Var tmp() As String = Self.mSelection.GetSelectionForDimension(prmSelectedDimension)
+
+    lb_Selections.SetCellText(newRowIndex, 2, tmp.Join(","))
 
     Return
 
