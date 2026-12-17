@@ -1,0 +1,59 @@
+Public Module mdTableIO
+
+  Public Function LoadTableFromFile(prmFile As FileSystemItem, Optional prmSorter As itfLineSorter = nothing) As clSerieDataTable
+
+
+
+  Var results As clSerieDataTable = Nothing
+
+  Var LineCount As Integer = 0
+
+  Var ts2 As New clCSVFileReader(prmFile)
+  ts2.SetFieldSeparator(";")
+  ts2.SetHeaderLineCount(1)
+
+  If prmSorter <> Nothing Then ts2.SetLineSorter(prmSorter)
+
+  #read the first data line, this causes the processing of the header
+
+  If ts2.EndOfFile() Then
+    print(ts2.LastError())
+    Return results
+
+  End If
+
+  While Not ts2.EndOfFile()
+
+    LineCount += 1
+    Var temp() As Object = ts2.ReadFields()
+
+    If results = Nothing Then
+      results = New clSerieDataTable(prmFile.Name)
+      results.AppendMetaData(cstMetaWho, "Path:" + prmFile.Path.ToString())
+
+      For Each s As String In ts2.GetLoadedHeaders()
+        Var serie As New clStringDataSerie(s)
+        results.AppendDataSerie(serie)
+
+      Next
+    End If
+
+    results.AppendDataRow(temp)
+
+  Wend
+
+  ts2.Close()
+
+  If ts2.MetaData().Count > 0 Then
+    For Each s As String In ts2.MetaData()
+      results.AppendMetaData(cstMetaFromFile, s)
+
+    Next
+  End If
+
+  Return results
+
+  End Function
+Public Const cstMetaWho As String = "File reader"
+  Const cstMetaFromFile As String = "From file header"
+End Module

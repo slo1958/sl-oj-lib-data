@@ -37,10 +37,6 @@ Class Window1 Inherits Window
     tbl.AppendDataSerie(s6)
 
     #
-    #
-    #
-
-    #
     # Apply filter ?
     #
 

@@ -1,7 +1,7 @@
 {
   "Version": 8,
-  "Name": "Window2",
-  "Id": "487d962d-3af6-42aa-8842-23326ec6e6f3",
+  "Name": "Window1",
+  "Id": "4a72f37d-0746-4357-97c8-71eef4ef7751",
   "Kind": "Window",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,8 +9,8 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "Window2-487d962d.objobasic",
-  "LayoutFile": "Window2-487d962d.layout.xml",
+  "CodeFile": "Window1-4a72f37d.objobasic",
+  "LayoutFile": "Window1-4a72f37d.layout.xml",
   "Notes": [],
   "InspectorBehaviour": []
 }

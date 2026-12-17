@@ -1,4 +1,4 @@
-Public Class Window2 Inherits Window
+Public Class wnd_perfs Inherits Window
 
     Sub Button2_Pressed()
 

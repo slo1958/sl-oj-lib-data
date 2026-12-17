@@ -1,0 +1,70 @@
+Class Window1 Inherits Window Implements itfLineSorter
+
+    Public Sub LoadFIle_Std()
+    Var dlb As New clExternalListboxDataGrid(lbTable)
+    Var mlb As New clExternalListboxShowMetadata(lbMetaData)
+
+    Var fs As FileSystemItem = SpecialFolder.Desktop.Child("DataGen").Child("Sheet Frozen-Table 1.csv")
+
+    Var ts As clSerieDataTable = mdTableIO.LoadTableFromFile(fs)
+
+    label1.Text = fs.Name
+
+    dlb.ShowTable(ts)
+    mlb.ShowMeteData(ts.MetaData())
+
+    #Sheet Frozen-Table 1 with meta
+
+    End Sub
+    Sub btn_withmeta_Pressed()
+
+    LoadFIle_WithMeta()
+
+
+    End Sub
+    Public Function IdentifyLine(prmSource As String, prmSourceLineNumber As integer) As RowHandling
+    Pragma unused prmSourceLineNumber
+
+    # Implementing interface itfLineSorter
+
+    If prmSource = "#" Then
+      Return RowHandling.Ignore
+
+    ElseIf prmSource.Length = 0 Then
+      Return RowHandling.Ignore
+
+    ElseIf prmSource.Left(1) = "#" Then
+      Return RowHandling.AddToMetaData # Metadata
+
+    Else
+      Return RowHandling.IsDataLIne # use line
+
+    End If
+
+    End Function
+  Sub btn_std_Pressed()
+    LoadFIle_Std()
+
+  End Sub
+    Public Sub LoadFIle_WithMeta()
+    Var dlb As New clExternalListboxDataGrid(lbTable)
+    Var mlb As New clExternalListboxShowMetadata(lbMetaData)
+
+    Var fs As FileSystemItem = SpecialFolder.Desktop.Child("DataGen").Child("Sheet Frozen-Table 1 with meta.csv")
+
+    # the window implements the itfLineSorter interface (see method identifyline)
+    Var ts As clSerieDataTable = mdTableIO.LoadTableFromFile(fs, Self)
+
+    label1.Text = fs.Name
+
+    dlb.ShowTable(ts)
+
+    If ts = Nothing Then
+      lbMetaData.RemoveAllRows()
+    Else
+      mlb.ShowMeteData(ts.MetaData())
+    End If
+    #
+
+    End Sub
+End Class

@@ -15,4 +15,19 @@ Public Class clMetaData
 
     Return
     End Sub
+    Public Function Entry(prmIndex As integer) As clMetaDataEntry
+
+    If prmIndex < 0 Then Return Nothing
+
+    If prmIndex > Self.LastIndex() Then Return Nothing
+
+    Return Self.History[prmIndex].Clone()
+
+
+    End Function
+    Public Function LastIndex() As integer
+    If Self.History.Count = 0 Then Return -1
+
+    Return self.History.LastIndex
+    End Function
 End Class

@@ -1,0 +1,22 @@
+{
+  "Version": 8,
+  "Name": "clExternalListboxShowMetadata",
+  "Id": "6e7c07f7-3b69-4a03-8878-12f6de2faf16",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/Metadata",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clExternalListboxShowMetadata-6e7c07f7.objobasic",
+  "LayoutFile": "",
+  "Notes": [
+    {
+      "Name": "About",
+      "Content": "This LogWriter uses an existing listbox to display message. It is not a subclass of Listbox.",
+      "IsPreviewMode": false
+    }
+  ],
+  "InspectorBehaviour": []
+}

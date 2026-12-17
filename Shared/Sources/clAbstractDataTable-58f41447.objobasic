@@ -1,11 +1,11 @@
 Public Abstract Class clAbstractDataTable
 
-    Protected Property MetaData As clMetaData
+    Protected Property mMetaData As clMetaData
     ## Add an entry to the metadata associated with the datatable
     Public Sub AppendMetaData(prmWho As string, prmWhat As string)
 
-    If Self.MetaData <> Nothing Then
-      Self.MetaData.Add(prmWho, prmWhat)
+    If Self.mMetaData <> Nothing Then
+      Self.mMetaData.Add(prmWho, prmWhat)
 
     End If
 
@@ -98,8 +98,8 @@ Public Abstract Class clAbstractDataTable
     ## Add an entry to the metadata associated with the dataSerie
     Public Sub AppendMetadata(prmWho As string, prmWhatTemplate As string, ParamArray prmValues As string)
 
-    If Self.MetaData <> Nothing Then
-      Self.MetaData.AddWithTemplate(prmWho, prmWhatTemplate, prmValues)
+    If Self.mMetaData <> Nothing Then
+      Self.mMetaData.AddWithTemplate(prmWho, prmWhatTemplate, prmValues)
 
     End If
 
@@ -112,4 +112,9 @@ Public Abstract Class clAbstractDataTable
     Public Abstract Function CountColumns() As integer
     Public Abstract Function LastColumnIndex() As integer
     Public Abstract Function ColumnDisplayName(prmColumnIndex As integer) As string
+    Public Function MetaData() As clMetaData
+
+    Return Self.mMetaData
+
+    End Function
 End Class

@@ -1,7 +1,7 @@
 {
   "Version": 8,
-  "Id": "99610609-c831-4677-8bfc-e86f16f51147",
-  "Name": "MyApp",
+  "Id": "32c4213b-6b28-400d-b979-10493fd1e656",
+  "Name": "app_tests",
   "Type": "Desktop",
   "BuildSettings": {
     "AppName": "",

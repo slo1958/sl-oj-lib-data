@@ -3,13 +3,31 @@
   "Id": "37846b2e-17a8-493a-b855-fbaf37ed61df",
   "Name": "lib-data",
   "LastSavedStudioVersion": "26.12.2",
-  "ActiveProject": "MyApp",
-  "ApplicationProjectId": "99610609-c831-4677-8bfc-e86f16f51147",
+  "ActiveProject": "App_DimensionPicker",
+  "ApplicationProjectId": "b37ff86d-fe25-48b1-8292-fd33b670b035",
   "Projects": [
     {
+      "Id": "b37ff86d-fe25-48b1-8292-fd33b670b035",
+      "Path": "Projects/App_DimensionPicker",
+      "Name": "App_DimensionPicker",
+      "Type": "Desktop"
+    },
+    {
+      "Id": "ebad4995-7a9d-4e55-b1ae-b1c1b69070a6",
+      "Path": "Projects/App_Performances",
+      "Name": "App_Performances",
+      "Type": "Desktop"
+    },
+    {
       "Id": "99610609-c831-4677-8bfc-e86f16f51147",
-      "Path": "Projects/MyApp",
-      "Name": "MyApp",
+      "Path": "Projects/App_SimpleDemo",
+      "Name": "App_SimpleDemo",
+      "Type": "Desktop"
+    },
+    {
+      "Id": "32c4213b-6b28-400d-b979-10493fd1e656",
+      "Path": "Projects/app_tests",
+      "Name": "app_tests",
       "Type": "Desktop"
     }
   ],
@@ -21,15 +39,16 @@
     "sl-oj-lib-data/lib-data-core/data-series/Implementations",
     "sl-oj-lib-data/lib-data-core/data-structures",
     "sl-oj-lib-data/lib-data-core/data-tables",
-    "sl-oj-lib-data/lib-data-core/data-tables/combinedColumnFiltering",
     "sl-oj-lib-data/lib-data-core/data-tables/Extensions",
     "sl-oj-lib-data/lib-data-core/data-tables/Implementations",
     "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
     "sl-oj-lib-data/lib-data-core/indexes-and-grouping",
+    "sl-oj-lib-data/lib-data-core/Metadata",
     "sl-oj-lib-data/lib-data-core/Transformations",
     "sl-oj-lib-data/lib-data-core/Transformations/Implementations",
     "sl-oj-lib-data/lib-data-helpers",
     "sl-oj-lib-data/lib-data-io",
+    "sl-oj-lib-data/lib-data-ui",
     "Used-Libraries",
     "Used-Libraries/sl-oj-lib-logging",
     "Used-Libraries/sl-oj-lib-logging/logWriters",

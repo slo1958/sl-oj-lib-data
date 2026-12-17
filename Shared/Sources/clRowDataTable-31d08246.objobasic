@@ -28,8 +28,11 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     ## Add fields from the data row to the table using field names
     Public Sub AppendDataRow(prmRow As clDataRow)
 
-    If Self.mStructure = Nothing Then
-      # cannot update
+    If Self.CountColumns() = 0 Then
+      mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
+        , cstTableNoColumn _
+        , Self.Name() _
+        )
       Return
     End If
 
@@ -130,6 +133,15 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     ## Add values to the table using field index
     Public Sub AppendDataRow(values() As Object)
 
+    If Self.CountColumns() = 0 Then
+      mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
+        , cstTableNoColumn _
+        , Self.Name() _
+        )
+      Return
+    End If
+
+
     Var valuesLastIndex As Integer = values.LastIndex
     Var storageLastIndex As Integer = Self.mStructure.LastIndex()
     Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
@@ -209,4 +221,5 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     print("TODO: update the number of fields in the rows after a AppendColumn")
 
     End Sub
+    Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
 End Class

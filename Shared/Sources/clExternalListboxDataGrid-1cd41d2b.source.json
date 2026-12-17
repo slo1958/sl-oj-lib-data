@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clExternalListboxDataGrid",
+  "Id": "1cd41d2b-1f96-4904-a496-c16307fca9a8",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-ui",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clExternalListboxDataGrid-1cd41d2b.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

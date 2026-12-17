@@ -10,4 +10,11 @@ Public Class clMetaDataEntry
     Public Property Who As String
     Public Property What As String
     Public Property When As String
+    Public Function Clone() As clMetaDataEntry
+    Var results As New clMetaDataEntry(Self.Who, Self.What)
+    results.When = Self.When
+
+    Return results
+
+    End Function
 End Class

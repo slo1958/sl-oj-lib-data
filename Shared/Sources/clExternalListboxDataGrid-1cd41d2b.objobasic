@@ -1,0 +1,47 @@
+Public Class clExternalListboxDataGrid 
+
+    Public Constructor(prmTarget As ListBox)
+
+    Self.lb = prmTarget
+
+
+    End Constructor
+    Public Property lb As Listbox
+  Public Const cstIndexColumn As string = "Index"
+    Public Sub ShowTable(prmSourceTable As clAbstractDataTable)
+
+
+    Self.tbl = prmSourceTable
+
+    lb.RemoveAllRows()
+
+    If Self.tbl = Nothing Then
+      lb.AddRow("No data.")
+      Return
+    End If
+
+    # we include the index in the output, hence + 1
+    lb.ColumnCount = tbl.CountColumns() + 1
+    lb.SetHeaderText(0, cstIndexColumn)
+
+    Var colIndex As Integer = 0
+
+    For i As Integer = 0 To tbl.LastColumnIndex()
+      lb.SetHeaderText(colIndex + 1, tbl.ColumnDisplayName(i))
+
+    Next
+
+
+    For Each dr As clDataRow In New clByRowWithIndex(tbl)
+      Var idxRow As Integer = lb.AddRow()
+
+      For idxCol As Integer = 0 To dr.LastIndex()
+        lb.SetCellText(idxRow, idxCol, dr.FieldValue(idxCol).ToString())
+
+      Next
+
+    Next
+
+    End Sub
+    Public Property tbl As clAbstractDataTable
+End Class

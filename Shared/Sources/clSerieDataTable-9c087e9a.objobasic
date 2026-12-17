@@ -5,7 +5,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Super.Constructor(prmTableName)
 
-    Self.MetaData = New clMetaData
+    Self.mMetaData = New clMetaData
 
     Self.IndexDataSerie = New clAutoIncrementDataSerie(cstIndexSerieName)
 
@@ -116,9 +116,17 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     ## Add fields from the data row to the table using field names
     Public Sub AppendDataRow(prmRow As clDataRow)
 
-    Var unusedFields As Integer = prmRow.Count()
-
     Self.ResetCachedFilter()
+
+    If Self.mDataSeries.Count = 0 Then
+      mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
+        , cstTableNoColumn _
+        , Self.Name() _
+        )
+      Return
+    End If
+
+    Var unusedFields As Integer = prmRow.Count()
 
     For i As Integer = 0 To Self.mDataSeries.LastIndex
       Var tmpColumnName As String = Self.mDataSeries[i].Name()
@@ -211,8 +219,16 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     ## Add values to the table using field index
     Public Sub AppendDataRow(values() As Object)
 
+    If Self.mDataSeries.Count = 0 Then
+      mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
+        , cstTableNoColumn _
+        , Self.Name() _
+        )
+      Return
+    End If
+
     Var valuesLastIndex As Integer = values.LastIndex
-    Var storageLastIndex As Integer = self.mDataSeries.LastIndex
+    Var storageLastIndex As Integer = Self.mDataSeries.LastIndex
     Var minimumlastIndex As Integer = mdhelpers.IntMinimum(valuesLastIndex, storageLastIndex)
 
     Self.ResetCachedFilter()
@@ -552,4 +568,5 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Self.cachedRowFilter = Nothing
 
     End Sub
+  Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
 End Class

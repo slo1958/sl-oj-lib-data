@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "MainMenuBar",
+  "Id": "9a31e7c9-806c-4b78-8689-a61e7ddd6c39",
+  "Kind": "MenuBar",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "MainMenuBar-9a31e7c9.objobasic",
+  "LayoutFile": "MainMenuBar-9a31e7c9.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

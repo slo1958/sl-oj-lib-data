@@ -1,0 +1,52 @@
+Public Class clExternalListboxShowMetadata 
+
+    Public Constructor(prmTarget As ListBox)
+
+    Self.lb = prmTarget
+    Self.Reset()
+
+
+    End Constructor
+    Public Property lb As Listbox
+    Public Sub Reset()
+    Self.lb.ColumnCount = 3
+
+    Self.lb.HasHeaders = True
+
+    Self.lb.SetHeaderText(0) = cstWhen
+    Self.lb.SetHeaderText(1) = cstwho
+    Self.lb.SetHeaderText(2) = cstWhat
+
+    lb.RemoveAllRows()
+
+    Return
+    End Sub
+  Public Const cstWho As string = "Who"
+  Public Const cstWhat As string = "What"
+    Private Sub ShowMetadataEntry(prmEntry As clMetaDataEntry)
+
+
+    Var row As Integer = Self.lb.AddRow()
+
+    Self.lb.SetCellText(row, 0) = prmEntry.When
+    Self.lb.SetCellText(row, 1) = prmEntry.Who
+    Self.lb.SetCellText(row, 2) = prmEntry.What
+
+    Self.lb.ScrollToRow(row)
+
+    Return
+
+
+    End Sub
+  Public Const cstWhen As string = "When"
+    Public Sub ShowMeteData(prmSource As clMetaData)
+
+    For i As Integer = 0 To prmSource.LastIndex()
+      Self.ShowMetadataEntry(prmSource.Entry(i))
+
+    Next
+
+    Return
+
+    End Sub
+End Class
