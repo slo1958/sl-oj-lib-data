@@ -149,4 +149,10 @@ Public Class clVirtualDataTable Inherits clSerieDataTable
     End Function
   Public Const cstColumnNotFound As String = "Column [%0] not found in [%1]"
   Public Const cstCreatedFrom As string = "Created from [%0]"
+    Public Override Function FixSize() As integer
+    # shouldn't touch the size of dataseries
+
+    Return
+
+    End Function
 End Class

@@ -32,6 +32,7 @@
     }
   ],
   "EmptyFolders": [
+    "dimension picker",
     "sl-oj-lib-data",
     "sl-oj-lib-data/lib-data-core",
     "sl-oj-lib-data/lib-data-core/data-series",

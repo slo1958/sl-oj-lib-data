@@ -1,0 +1,22 @@
+Public Abstract Class clDimensionsProvider
+
+    Public Function GetDimensions() As string()
+    Var temp() As String
+
+
+    Return temp
+
+
+
+
+    End Function
+    Public Function GetValuesForDimension(prmDimensionLabel As string) As string()
+    Var temp() As String
+
+    Return temp
+
+
+    End Function
+    Constructor()
+    End Constructor
+End Class

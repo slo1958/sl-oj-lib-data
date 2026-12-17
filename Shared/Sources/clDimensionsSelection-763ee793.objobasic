@@ -1,0 +1,75 @@
+Public Class clDimensionsSelection
+
+    Public Function GetCurrentDimension() As string
+    return self.currentDimension
+    End Function
+    Private Property currentDimension As String
+    Public Function SetCurrentDimension(prmDimensionName As string) As string
+
+    Self.currentDimension = prmDimensionName
+
+    Return
+
+    End Function
+    Public Property SelectionStore As Dictionary
+    Constructor()
+    Self.SelectionStore = New Dictionary
+
+    End Constructor
+    Public Sub AddSelection(prmSelectedDimension As string, prmSelectedValue As string)
+    Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
+
+    If temp = Nothing Then
+      temp = New clDimensionSelection(prmSelectedDimension)
+      Self.SelectionStore.Value(prmSelectedDimension) = temp
+
+    End If
+
+    temp.AddValue(prmSelectedValue)
+
+    Return
+
+    End Sub
+    Public Function GetSelectionForDimension(prmSelectedDimension As string) As string()
+
+    Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
+
+    If temp = Nothing Then
+      Var retval() As String
+      Return retval
+
+    Else
+      Return temp.GetValues()
+
+    End If
+
+
+    End Function
+    Public Function GetDimensions() As string()
+    Var temp() As String = Self.SelectionStore.Keys
+
+    temp.Sort()
+
+    Return temp
+
+    End Function
+    Public Function FindDimension(prmSelectedDimension As string) As clDimensionSelection
+    If Self.SelectionStore.HasKey(prmSelectedDimension) Then
+      Return Self.SelectionStore.Value(prmSelectedDimension)
+
+    End If
+
+    Return Nothing
+
+    End Function
+    Public Sub SetMode(prmSelectedDimension As string, prmInclude As Boolean)
+
+    Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
+
+    temp.SetMode(prmInclude)
+
+    Return
+
+
+    End Sub
+End Class

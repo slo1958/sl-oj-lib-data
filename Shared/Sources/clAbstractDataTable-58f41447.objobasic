@@ -64,10 +64,29 @@ Public Abstract Class clAbstractDataTable
     Var tempTargetStructure As clDataStructure = Self.TableStructure()
     Var tempSourceStructure As clDataStructure = prmSourceTable.TableStructure()
 
-    For Each f As clDataField In tempTargetStructure
-      TargetToSourceIndex.Append(tempSourceStructure.ColumnIndex(f.Name()))
+    If tempTargetStructure.Count() = 0 Then
+      Var colIndex As Integer = -1
 
-    Next
+      For Each f As clDataField In tempSourceStructure
+        Self.AppendColumn(f)
+        colIndex += 1
+        TargetToSourceIndex.Append(colIndex)
+
+      Next
+
+      mdHelpers.DataLibLogs().WriteMessage(currentmethodname() _
+        , cstAddingAllFieldFromSource _
+        , prmSourceTable.Name() _
+        )
+
+    Else
+
+      For Each f As clDataField In tempTargetStructure
+        TargetToSourceIndex.Append(tempSourceStructure.ColumnIndex(f.Name()))
+
+      Next
+
+    End If
 
     Var rowCount As Integer
 
@@ -117,4 +136,5 @@ Public Abstract Class clAbstractDataTable
     Return Self.mMetaData
 
     End Function
+  Public Const cstAddingAllFieldFromSource As String = "Adding all fields from [%0]"
 End Class

@@ -1,19 +1,18 @@
 Class Window1 Inherits Window Implements itfLineSorter
 
     Public Sub LoadFIle_Std()
-    Var dlb As New clExternalListboxDataGrid(lbTable)
-    Var mlb As New clExternalListboxShowMetadata(lbMetaData)
 
     Var fs As FileSystemItem = SpecialFolder.Desktop.Child("DataGen").Child("Sheet Frozen-Table 1.csv")
 
-    Var ts As clSerieDataTable = mdTableIO.LoadTableFromFile(fs)
+    loadedDataTable = mdTableIO.LoadTableFromFile(fs)
 
     label1.Text = fs.Name
 
-    dlb.ShowTable(ts)
-    mlb.ShowMeteData(ts.MetaData())
+    ShowMetaData()
 
-    #Sheet Frozen-Table 1 with meta
+    UpdateDataListBox()
+
+    UpdateDimPicker()
 
     End Sub
     Sub btn_withmeta_Pressed()
@@ -47,24 +46,59 @@ Class Window1 Inherits Window Implements itfLineSorter
 
   End Sub
     Public Sub LoadFIle_WithMeta()
-    Var dlb As New clExternalListboxDataGrid(lbTable)
-    Var mlb As New clExternalListboxShowMetadata(lbMetaData)
 
     Var fs As FileSystemItem = SpecialFolder.Desktop.Child("DataGen").Child("Sheet Frozen-Table 1 with meta.csv")
 
     # the window implements the itfLineSorter interface (see method identifyline)
-    Var ts As clSerieDataTable = mdTableIO.LoadTableFromFile(fs, Self)
+    loadedDataTable = mdTableIO.LoadTableFromFile(fs, Self)
 
     label1.Text = fs.Name
 
-    dlb.ShowTable(ts)
+    ShowMetaData()
 
-    If ts = Nothing Then
+    UpdateDataListBox()
+
+    UpdateDimPicker()
+
+    End Sub
+    Event Opening()
+
+    ccDimensionsPicker1.Visible = False
+
+
+
+    End Event
+    Public Sub UpdateDimPicker()
+    #Var c As New clDummyDimensionsProvider
+
+    #ccDimensionsPicker1.Configure(c)
+
+    End Sub
+    Public Property loadedDataTable As clSerieDataTable = Nothing
+    Public Sub UpdateDataListBox()
+
+    lbTable.RemoveAllRows()
+
+    If loadedDataTable = Nothing Then Return
+
+    Var dlb As New clExternalListboxDataGrid(lbTable)
+
+    dlb.ShowTable(loadedDataTable)
+
+    End Sub
+    Public Sub ShowMetaData()
+
+    Var mlb As New clExternalListboxShowMetadata(lbMetaData)
+
+    If loadedDataTable = Nothing Then
       lbMetaData.RemoveAllRows()
+
     Else
-      mlb.ShowMeteData(ts.MetaData())
+      mlb.ShowMeteData(loadedDataTable.MetaData())
+
     End If
-    #
+
+    Return
 
     End Sub
 End Class

@@ -1,7 +1,10 @@
 Module TestHelpers
 
     Public Sub CheckTable(Expected As clSerieDataTable, Actual As clSerieDataTable, message As string)
-
+    #
+    # Geometry tests will fail when comparing a filtered table with a materialized filtered table
+    # since the rowcount is always the unfiltered row count
+    #
     CheckTableGeometryAndStructure(Expected, Actual, Message)
 
     CheckTableContent(Expected, Actual, message)
@@ -234,24 +237,4 @@ Module TestHelpers
 
     Next
     End Sub
-    Public Function GetRowTable1() As clRowDataTable
-    Var table1 As New clRowDataTable("MyTable")
-
-    table1.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
-    table1.AppendColumn(New clDataField("City", clDataField.cstTypeString))
-
-    table1.AppendDataRow(["Belgium", "Brussels"])
-    table1.AppendDataRow(["France", "Paris"])
-    table1.AppendDataRow(["Belgium", "Brussels"])
-    table1.AppendDataRow(["Belgium", "Brussels"])
-    table1.AppendDataRow(["France", "Paris"])
-    table1.AppendDataRow(["Belgium", "Brussels"])
-
-    Return table1
-
-
-
-
-
-    End Function
 End Module

@@ -84,4 +84,41 @@ Public Class TestVirtualTables Inherits TestCase
     TestHelpers.CheckTable(t3, t2, "Test_VirtualTable_003")
 
     End Sub
+    Public Sub Test_VirtualTable_004()
+    Var t1 As New clSerieDataTable("MyTable")
+
+    t1.AppendDataSerie(New clStringDataSerie("Country"))
+    t1.AppendDataSerie(New clStringDataSerie("City"))
+    t1.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Liege", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+    t1.AppendDataRow(["France", "Paris", 234])
+    t1.AppendDataRow(["Belgium", "Nivelles", 123])
+    t1.AppendDataRow(["France", "Lyon", 234])
+    t1.AppendDataRow(["Italy", "Milano", 875])
+    t1.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var t2 As clVirtualDataTable = clVirtualDataTable.SelectFrom(t1, ["Country", "City"], clVirtualDataTable.MaskMode.UseParent)
+    t1.AppendRowFilter("Country", ["France", "Italy"], True)
+
+    Var act As New clSerieDataTable("xx")
+    act.AppendFromTable(t2)
+
+    Var exp As New clSerieDataTable("MyTable")
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clStringDataSerie("City"))
+
+    exp.AppendDataRow(["France", "Paris"])
+    exp.AppendDataRow(["France", "Paris"])
+    exp.AppendDataRow(["France", "Lyon"])
+    exp.AppendDataRow(["Italy", "Milano"])
+
+    TestHelpers.CheckTable(exp, act, "Test_VirtualTable_004")
+
+    End Sub
 End Class

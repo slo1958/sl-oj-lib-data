@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "ccDimensionsPicker",
+  "Id": "ed4a4561-0927-4d2a-a652-866d83f97dae",
+  "Kind": "Container",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "dimension picker",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "ccDimensionsPicker-ed4a4561.objobasic",
+  "LayoutFile": "ccDimensionsPicker-ed4a4561.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

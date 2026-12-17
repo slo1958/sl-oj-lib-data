@@ -1,0 +1,128 @@
+Public Class ccDimensionsPicker Inherits ContainerControl
+
+    Public Sub Configure(prmSource As clDimensionsProvider)
+
+    Self.mSource = prmSource
+    Self.mSelection = New clDimensionsSelection
+
+    ConfigureDimensions()
+    ConfigureSelected()
+
+    Return
+    End Sub
+    Public Function GetSelection() As clDimensionsSelection
+    End Function
+    Public Property mSelection As clDimensionsSelection
+    Public Property mSource As clDimensionsProvider
+    Public Sub ConfigureDimensions()
+
+
+    If mSource = Nothing Then Return
+    If mSelection = Nothing Then Return
+
+    Var currentDimension As String = Self.mSelection.GetCurrentDimension()
+    Var currentDimensionIndex As Integer = 0
+
+
+    lb_DimList.RemoveAllRows()
+    lb_DimList.SetHeaderText(0, "Available dimensions")
+
+    For Each s As String In Self.mSource.GetDimensions()
+      Var tempIndex As Integer = lb_DimList.AddRow(s)
+
+      If s = currentDimension Then currentDimensionIndex = tempIndex
+    Next
+
+    lb_DimList.SelectRow(currentDimensionIndex)
+
+    Return
+
+    End Sub
+    Sub lb_DimList_SelectionChanged()
+
+    Var temp As Integer = lb_DimList.SelectedRowIndex
+
+    If temp >= 0 And temp < lb_DimList.RowCount Then DimenionsSelectionChanged(temp)
+
+    Return
+    End Sub
+    Public Sub DimenionsSelectionChanged(prmSelectedRow As integer)
+
+    Var dimName As String = lb_DimList.CellTextAt(prmselectedRow, 0)
+
+    lb_DimValues.SetHeaderText(0, dimName)
+    lb_DimValues.RemoveAllRows()
+
+    For Each s As String In Self.mSource.GetValuesForDimension(dimName)
+      lb_DimValues.AddRow(s)
+
+    Next
+
+    Return
+
+    End Sub
+    Public Sub ConfigureSelected()
+    lb_Selections.RemoveAllRows()
+
+    lb_Selections.ColumnCount = 3
+
+    lb_selections.SetHeaderText(0, "Selection")
+    lb_selections.SetHeaderText(1, "-")
+    lb_selections.SetHeaderText(2, "Selected value")
+
+    Var colWidth As Integer = lb_Selections.Width - 48
+    colWidth = colWidth \ 2
+
+    lb_selections.ColumnWidths = colWidth.ToString() + ",48," + colWidth.ToString()
+
+
+    End Sub
+    Sub lb_Selections_CellDoublePressed(row As Integer, column As Integer)
+
+    If row < 0 Then Return
+    If row >= Me.RowCount Then Return
+
+
+    If column = 1 Then
+
+      Var curval As String = Me.CellTextAt(row, column)
+
+      If curval = "=" Then
+        Me.SetCellText(row, column, "!=")
+
+      ElseIf curval = "!=" Then
+        Me.SetCellText(row, column, "=")
+      Else
+
+      End If
+
+    End If
+
+
+    End Sub
+    Sub lb_DimValues_CellDoublePressed(row As Integer, column As Integer)
+
+    If row < 0 Then Return
+    If row >= Me.RowCount Then Return
+
+    Var curDim As String = lb_DimList.CellTextAt(lb_dimlist.SelectedRowIndex, 0)
+    Var curVal As String = Me.CellTextAt(row, column)
+
+    Self.addSelection(curDim, curVal)
+
+    Return
+    End Sub
+    Public Sub AddSelection(prmSelectedDimension As string, prmSelectedValue As string)
+
+    Var newRowIndex As Integer
+
+    newRowIndex = lb_Selections.AddRow("")
+
+    lb_Selections.SetCellText(newRowIndex, 0, prmSelectedDimension)
+    lb_Selections.SetCellText(newRowIndex, 1, "=")
+    lb_Selections.SetCellText(newRowIndex, 2, prmSelectedValue)
+
+    Return
+
+    End Sub
+End Class

@@ -338,16 +338,17 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Function
     Protected Property mUserMaskDataSeries() As clBooleanDataSerie
-    ## Adds one or more masking data series
-    Public Sub AppendRowFilter(ParamArray prmMaskingSeries As clBooleanDataSerie)
+    ## Adds one masking data series
+    Public Sub AppendRowFilter(prmMaskSerie As clBooleanDataSerie)
+    Self.internal_AddFilter(prmMaskSerie)
 
-    Self.ResetCachedFilter()
+    # Self.ResetCachedFilter()
 
-    For Each serie As clBooleanDataSerie In prmMaskingSeries
-      Self.mUserMaskDataSeries.Append(serie)
-      Self.mUserMaskMode.Append(True)
+    # For Each serie As clBooleanDataSerie In prmMaskingSeries
+    # Self.mUserMaskDataSeries.Append(serie)
+    # Self.mUserMaskMode.Append(True)
 
-    Next
+    # Next
 
     Return
 
@@ -503,14 +504,15 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return Nothing
 
     End Function
+    ## Return the index of the first dataserie matching name or displayname.
     Public Function ColumnIndex(prmColumnName As string) As integer
 
     If self.mDataSeries.Count = 0 Then Return -1
 
-    For i As Integer = 0 To self.mDataSeries.LastIndex
-      Var tempName As String = self.mDataSeries[i].Name()
+    For i As Integer = 0 To Self.mDataSeries.LastIndex
 
-      If tempName = prmColumnName Then Return i
+      If Self.mDataSeries[i].Name() = prmColumnName Then Return i
+      If Self.mDataSeries[i].DisplayName() = prmColumnName Then Return i
 
     Next
 
@@ -569,4 +571,94 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Sub
   Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
+    Public Sub AppendRowFilter(prmSourceData As clAbstractDataSerie, prmValues() As Object, prmIncludeIfEqual As Boolean)
+
+    Var tmpName As String
+
+    If prmValues.Count = 0 Then
+      Return
+
+    ElseIf prmValues.Count = 1 Then
+      tmpName = Self.BuildFilterName(prmSourceData.Name(), prmValues[0], prmIncludeIfEqual)
+
+    Else
+      tmpName = Self.BuildFilterName(prmSourceData.Name(), prmValues[0].ToString() + ",...", prmIncludeIfEqual)
+
+    End If
+
+    tmpName = BuildUniqueColumnName(tmpName)
+
+    Var tmpSerie As New clBooleanDataSerie(tmpName)
+
+    For i As Integer = 0 To prmSourceData.LastIndex()
+      Var equResults As Boolean = False
+      For Each v As Object In prmValues
+        equResults = equResults Or (prmSourceData.Item(i) = v)
+      Next
+
+      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+      tmpSerie.AppendItem(tmpCompare)
+
+    Next
+
+    Self.internal_AddFilter(tmpSerie)
+
+    Return
+
+    End Sub
+ 
+    Private Function BuildFilterName(prmSourceDataName As string, prmValue As object, prmIncludeIfEqual As Boolean) As string
+    Return prmSourceDataName + If(prmIncludeIfEqual, "=", "<>") + prmValue.ToString()
+
+    End Function
+    Protected Property mLastInsertedFilterName As String
+    Protected Sub internal_AddFilter(prmMaskSerie As clBooleanDataSerie)
+
+    Self.ResetCachedFilter()
+
+    Self.mUserMaskDataSeries.Append(prmMaskSerie)
+    Self.mUserMaskMode.Append(True)
+
+    Self.mLastInsertedFilterName = prmMaskSerie.Name()
+
+    Return
+    End Sub
+    Public Sub AppendRowFilter(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean)
+
+    Var tmpName As String
+    Var tempColumn As clAbstractDataSerie = Self.DataSerie(prmcolumnname)
+
+    If prmValues.Count = 0 Then
+      Return
+
+    ElseIf prmValues.Count = 1 Then
+      tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0], prmIncludeIfEqual)
+
+    Else
+      tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0].ToString() + ",...", prmIncludeIfEqual)
+
+    End If
+
+    tmpName = BuildUniqueColumnName(tmpName)
+
+    Var tmpSerie As New clBooleanDataSerie(tmpName)
+
+    For i As Integer = 0 To tempColumn.LastIndex()
+      Var equResults As Boolean = False
+      For Each v As Object In prmValues
+        equResults = equResults Or (tempColumn.Item(i) = v)
+      Next
+
+      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+      tmpSerie.AppendItem(tmpCompare)
+
+    Next
+
+    Self.internal_AddFilter(tmpSerie)
+
+    Return
+
+    End Sub
 End Class

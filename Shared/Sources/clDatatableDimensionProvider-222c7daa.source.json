@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDatatableDimensionProvider",
+  "Id": "222c7daa-355d-4e99-a414-1df80aec19ad",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "dimension picker",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDatatableDimensionProvider-222c7daa.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

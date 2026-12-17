@@ -120,7 +120,7 @@ Public Class clDataRow
     ## Adjust the size of the data store to match the number of fields in the data structure.
     Protected Sub AdjustDataSize(prmPreserveData As Boolean)
 
-    Self.FieldsValue.Resize(self.DataStructure.Count())
+    Self.FieldsValue.Resize(Self.DataStructure.Count())
 
     If prmPreserveData Then Return
 

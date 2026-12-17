@@ -1,7 +1,8 @@
-<Window width="800" height="600" title="Window1" menuBar="MainMenuBar" platform="macos">
-  <ListBox name="lbTable" x="20" y="64" width="760" height="304" lockRight="true" lockBottom="true" />
-  <ListBox name="lbMetaData" x="20" y="400" width="760" height="180" lockTop="false" lockBottom="true" />
+<Window width="944" height="760" title="Window1" menuBar="MainMenuBar" platform="macos">
+  <ListBox name="lbTable" x="20" y="64" width="904" height="312" lockRight="true" lockBottom="true" />
+  <ListBox name="lbMetaData" x="20" y="384" width="488" height="180" lockTop="false" lockBottom="true" />
   <Label name="Label1" x="20" y="16" width="520" height="32" text="Label1" />
-  <Button name="btn_withmeta" x="700" y="18" width="80" height="30" text="With meta" />
-  <Button name="btn_std" x="600" y="18" width="80" height="30" text="Standard" />
+  <Button name="btn_withmeta" x="844" y="18" width="80" height="30" text="With meta" />
+  <Button name="btn_std" x="744" y="18" width="80" height="30" text="Standard" />
+  <ccDimensionsPicker name="ccDimensionsPicker1" x="524" y="384" width="400" height="368" baseControlType="ContainerControl" />
 </Window>
