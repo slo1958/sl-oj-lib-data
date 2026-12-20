@@ -1,0 +1,33 @@
+Protected Class clHierarchicalListboxRowTag
+
+    Public Property UserRowTag As object = Nothing
+    Public Sub AddChild(v As string)
+    Self.Children.Append(v)
+
+    Self.Children.Sort()
+
+
+    End Sub
+    Public Property Level As integer = 0
+    Public Property Children() As String
+    Public Property IsExpanded As Boolean = false
+    ## The name is only include if the row is a parent
+    Public Constructor(prmParentLabel As string, prmChildLabel As string)
+    Self.ParentLabel = prmParentLabel
+    Self.ChildLabel = prmChildLabel
+
+    Self.ChildFlag = Self.ChildLabel.Length > 0
+
+
+
+    End Constructor
+    Public Property ChildFlag As Boolean = false
+    Public Sub RemoveChild(v As string)
+
+    Self.Children.Remove(v)
+
+
+    End Sub
+    Public Property ParentLabel As String
+    Public Property ChildLabel As String
+End Class

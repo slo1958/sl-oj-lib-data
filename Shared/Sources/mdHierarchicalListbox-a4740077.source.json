@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "mdHierarchicalListbox",
+  "Id": "a4740077-1a44-4d05-a4d8-24b0a73d2032",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-desktop-ui",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "mdHierarchicalListbox-a4740077.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

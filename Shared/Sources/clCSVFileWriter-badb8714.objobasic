@@ -1,0 +1,204 @@
+Public Class clCSVFileWriter Inherits clTextFIle
+
+    ## Returns the number of data lines written (excluding header, metadata, ...)
+    Public Function DataLineCounter() As integer
+
+    return self.mDataLineCounter
+    End Function
+    Protected Property mDataLineCounter As integer
+    Public Sub AddMetaData(prmItem As string)
+
+    If Self.ts = Nothing Then
+      Self.mMetaData.Append(prmItem)
+      Return
+
+    End If
+
+    If Not Self.mDataStarted Then
+      Self.mTotalLineCounter += 1
+      Self.internal_WriteLine(prmItem, Self.mLineSeparator)
+
+    End If
+
+    Return
+
+    End Sub
+    Public Sub WriteFields(prmFields() As string)
+
+    Self.mDataStarted = True
+
+    Self.mDataLineCounter += 1
+    Self.mTotalLineCounter += 1
+
+    Self.internal_WriteFields(prmFields)
+
+    Return
+
+    End Sub
+    ## Add a line of header. If the file is open, the headers are written immediately. Otherwise, they are saved and will be written when the file is opened
+    Public Sub AddHeaders(prmHeaders() As string)
+
+    # Write headers if the file is open
+    If Self.ts = Nothing Then
+      mHeaders.Append(prmHeaders)
+      Return
+
+    End If
+
+    If Not Self.mDataStarted Then
+      Self.mTotalLineCounter += 1
+      Self.internal_WriteFields(prmHeaders)
+    End If
+
+    Return
+
+    End Sub
+    Protected Property mTotalLineCounter As integer
+    Protected Property mMetaData() As String
+    Protected Property mFieldSeparator As String
+    Protected Property mAllFieldsWithQuote As Boolean
+    Protected Sub internal_PrepareFile()
+    #
+    # metadata is written before the header
+    #
+
+    For Each s As String In Self.mMetaData
+      Self.mTotalLineCounter += 1
+      Self.internal_WriteLine(s, Self.mLineSeparator)
+
+    Next
+
+    If mHeaders.Count = 0 Then Return
+
+    For Each h As Array(Of String) In Self.mHeaders
+      Self.mTotalLineCounter += 1
+      Self.internal_WriteFields(h)
+
+    Next
+
+    # we can still add a header line after opening
+
+    Return
+
+    End Sub
+    Protected Property mHeaders As array(of array(of string))
+    Protected Sub internal_WriteFields(prmFields() As string)
+
+    Var tempLine() As String
+
+    For Each s As String In prmFields
+
+      If Self.mAllFieldsWithQuote _
+        Or s.IndexOf(chr(13)) >= 0 _
+        Or s.IndexOf(chr(10)) >= 0 _
+        Or s.IndexOf(mQuoteCharacter) >= 0 _
+      Or s.IndexOf(mFieldSeparator) >= 0 Then
+        tempLine.Append(mQuoteCharacter + s.Replace(mQuoteCharacter, mQuoteCharacter + mQuoteCharacter) + mQuoteCharacter)
+
+      Else
+        tempLine.Append(s)
+
+      End If
+
+
+    Next
+
+    Self.internal_WriteLine(tempLine.Join(mFieldSeparator), Self.mLineSeparator)
+
+    Return
+
+    End Sub
+    ## Returns the total number of lines written
+    Public Function TotalLineCounter() As integer
+
+    Return Self.mTotalLineCounter
+
+    End Function
+    ## Updates the field separator
+    Public Function GetFieldSeparator() As string
+
+    Return Self.mFieldSeparator
+
+    End Function
+    ## Open the file. Used when the object is created without specifying the file
+    Public Function Open(prmFile As FileSystemItem) As Boolean
+
+    If Not Super.OpenWrite(prmFile) Then Return False
+
+    Self.internal_PrepareFile()
+
+    Return True
+
+    End Function
+    Protected Sub internal_SetUp()
+
+    Self.mDataLineCounter = 0
+    self.mDataStarted = false
+    Self.mHeaders.Clear()
+    Self.mMetaData.Clear()
+    Self.mTotalLineCounter = 0
+
+    Self.mAllFieldsWithQuote = False
+    Self.mLineSeparator = clCSVConfiguration.DefaultLineSeparator()
+    Self.mQuoteCharacter = clCSVConfiguration.DefaultQuoteCharacter()
+    Self.mFieldSeparator = clCSVConfiguration.DefaultFieldSeparator()
+
+    End Sub
+    Constructor()
+
+    Super.Constructor()
+    self.internal_SetUp()
+    End Constructor
+    Protected Sub internal_WriteLine(prmLine As string, prmLineSeparatoring As string)
+
+    # The method does not know where to put quotes in the line if it contains a CR, a LF or a double quote
+    ts.Write(prmline + prmLineSeparatoring)
+
+    End Sub
+    Public Property mLineSeparator As String
+    Public Property mQuoteCharacter As String
+    Protected Sub internal_LoadConfiguration(prmConfig As clCSVConfiguration)
+
+    If prmConfig = Nothing Then Return
+
+    Self.mAllFieldsWithQuote = prmConfig.AllFieldsWithQuote()
+    Self.mLineSeparator = prmConfig.LineSeparator()
+    Self.mQuoteCharacter = prmConfig.QuoteCharacter()
+    Self.mFieldSeparator = prmConfig.FieldSeparator()
+
+    Return
+
+    End Sub
+    Public Constructor(prmFile As FileSystemItem)
+
+    Super.Constructor()
+    Self.internal_SetUp()
+    Self.Open(prmfile)
+
+    Return
+    End Constructor
+    Public Sub Configure(prmConfig As clCSVConfiguration)
+
+    If Self.ts <> Nothing Then
+      Throw New RuntimeException("Cannot update the configuration if the file is already opened.")
+    End If
+
+    If prmConfig = Nothing Then Return
+
+    Self.internal_LoadConfiguration(prmConfig)
+
+    Return
+
+    End Sub
+    Public Constructor(prmFile As FileSystemItem, prmConfig As clCSVConfiguration)
+
+    Super.Constructor()
+
+    Self.internal_SetUp()
+    Self.internal_LoadConfiguration(prmConfig)
+    Self.Open(prmfile)
+
+    Return
+    End Constructor
+    Protected Property mDataStarted As Boolean
+End Class

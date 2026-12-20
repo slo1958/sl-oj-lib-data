@@ -19,9 +19,12 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End Constructor
     ## Append one data serie
     Public Function AppendDataSerie(prmDataSerie As clAbstractDataSerie) As Boolean
+    Var tmp As Boolean
+    tmp = Self.Internal_AppendDataSerie(prmDataSerie)
 
-    Return Self.AppendDataSerie_Internal(prmDataSerie)
+    Self.FixSize()
 
+    Return tmp
 
 
     End Function
@@ -164,7 +167,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Var tempIndex As Integer = Self.ColumnIndex(prmSerieName)
 
-    Return self.mDataSeries[tempIndex]
+    Return Self.mDataSeries[tempIndex]
 
     End Function
     Public Shared Function ValidSerieName(prmSerieName As string) As Boolean
@@ -178,38 +181,19 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Function
     ## Add an entry to the metadata associated with the dataSerie
-    Private Function AppendDataSerie_Internal(prmDataSerie As clAbstractDataSerie) As Boolean
+    Private Function Internal_AppendDataSerie(prmDataSerie As clAbstractDataSerie) As Boolean
 
     Var tempName As String = prmDataSerie.Name()
 
-    If Not ValidSerieName(tempName) Then
-
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
-        , cstErrInvalidColumnName _
-        , tempName _
-        )
-      Return False
-
-    End If
-
-    If Self.ColumnIndex(tempName) >= 0 Then
-
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
-        , cstErrFieldAlreadyDefined _
-        , tempName _
-        , Self.mName _
-        )
-
-      Return False
-    End If
+    If Not internal_ValidateSerieName(tempName) Then Return False
 
     # Reset cached structure
     Self.cachedStructure = Nothing
 
     # Clear structure cache
-    self.mDataSeries.Append(prmDataSerie)
+    Self.mDataSeries.Append(prmDataSerie)
 
-    # Self.AppendMetaData(CurrentMethodName(), prmWhat)
+    # FixSize() is done by caller
 
     Return
 
@@ -256,7 +240,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End If
 
     # Just in case...
-    # Self.FixSize()
+    Self.FixSize()
 
     Return
 
@@ -269,7 +253,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Self.ResetCachedFilter()
 
-    Var tmpSerieIndex As Integer = Self.UserMaskDataSerieIndex(prmMaskSerieName)
+    Var tmpSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
 
     If tmpSerieIndex < 0 Then
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
@@ -280,7 +264,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End If
 
-    Self.mUserMaskMode[tmpSerieIndex] = True
+    Self.mUserMaskDataSeries[tmpSerieIndex].SetFilterEnableFlag(True)
 
     Return
 
@@ -290,7 +274,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Self.ResetCachedFilter()
 
-    Var tmpSerieIndex As Integer = Self.UserMaskDataSerieIndex(prmMaskSerieName)
+    Var tmpSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
 
     If tmpSerieIndex < 0 Then
       mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
@@ -301,7 +285,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End If
 
-    Self.mUserMaskMode[tmpSerieIndex] = False
+    Self.mUserMaskDataSeries[tmpSerieIndex].SetFilterEnableFlag(False)
 
     Return
 
@@ -339,25 +323,18 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End Function
     Protected Property mUserMaskDataSeries() As clBooleanDataSerie
     ## Adds one masking data series
-    Public Sub AppendRowFilter(prmMaskSerie As clBooleanDataSerie)
+    Public Function AppendRowFilter(prmMaskSerie As clBooleanDataSerie) As string
+
     Self.internal_AddFilter(prmMaskSerie)
 
-    # Self.ResetCachedFilter()
+    Return prmMaskSerie.Name()
 
-    # For Each serie As clBooleanDataSerie In prmMaskingSeries
-    # Self.mUserMaskDataSeries.Append(serie)
-    # Self.mUserMaskMode.Append(True)
 
-    # Next
-
-    Return
-
-    End Sub
+    End Function
     ## Remove all optional masking data serie. The default serie is unaffected
     Public Sub RemoveAllFilters()
 
     Self.mUserMaskDataSeries.Clear()
-    Self.mUserMaskMode.Clear()
 
     return
     End Sub
@@ -427,11 +404,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Protected Property mUserMaskMode() As Boolean
+    Protected Property nnnmUserMaskMode() As Boolean
   Public Const cstCannotFindMask As String = "Cannot find user mask data serie [%0] in table [%1]"
-    Public Function UserMaskDataSerieIndex(prmMaskSerieName As string) As integer
+    Public Function RowFilterDataSerieIndex(prmMaskSerieName As string) As integer
 
-    If Self.mUserMaskMode.Count = 0 Then Return -1
+    If Self.mUserMaskDataSeries.Count = 0 Then Return -1
 
     For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
       If Self.mUserMaskDataSeries[i].Name() = prmMaskSerieName Then Return i
@@ -443,12 +420,12 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End Function
     Public Sub DisableAllRowFilters()
 
-    If Self.mUserMaskMode.Count = 0 Then Return
+    If Self.mUserMaskDataSeries.Count = 0 Then Return
 
     Self.ResetCachedFilter()
 
     For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
-      Self.mUserMaskMode[i] = False
+      Self.mUserMaskDataSeries[i].SetFilterEnableFlag(False)
 
     Next
 
@@ -459,10 +436,10 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Self.ResetCachedFilter()
 
-    If Self.mUserMaskMode.Count = 0 Then Return
+    If Self.mUserMaskDataSeries.Count = 0 Then Return
 
     For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
-      Self.mUserMaskMode[i] = True
+      Self.mUserMaskDataSeries[i].SetFilterEnableFlag(True)
 
     Next
 
@@ -476,9 +453,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     For Each tmpDataSerie As clAbstractDataSerie In prmDataSeries
 
-      If Not Self.AppendDataSerie_Internal(tmpDataSerie) Then errCount += 1
+      If Not Self.Internal_AppendDataSerie(tmpDataSerie) Then errCount += 1
 
     Next
+
+    Self.FixSize()
 
     Return errCount = 0
 
@@ -487,14 +466,14 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Var tempDataSerie As clAbstractDataSerie = mdHelpers.DataSerieFactory(prmFieldDefinition)
 
-    Self.AppendDataSerie_Internal(tempDataSerie)
+    Self.Internal_AppendDataSerie(tempDataSerie)
 
     Return
 
     End Sub
-    Public Function UserMaskDataSerie(prmMaskSerieName As string) As clBooleanDataSerie
+    Public Function RowFilterDataSerie(prmMaskSerieName As string) As clBooleanDataSerie
 
-    If Self.mUserMaskMode.Count = 0 Then Return Nothing
+    If Self.mUserMaskDataSeries.Count = 0 Then Return Nothing
 
     For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
       If Self.mUserMaskDataSeries[i].Name() = prmMaskSerieName Then Return Self.mUserMaskDataSeries[i]
@@ -543,7 +522,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     If Self.mUserMaskDataSeries.Count > 0 Then
       For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
-        If Self.mUserMaskMode[i] Then # only apply the filter if the mask is 'ON'
+        If Self.mUserMaskDataSeries[i].FilterEnableFlag() Then # only apply the filter if the mask is 'ON'
           Var Serie As clBooleanDataSerie = Self.mUserMaskDataSeries[i]
 
           seriesToUse.Append(Serie)
@@ -571,7 +550,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Sub
   Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
-    Public Sub AppendRowFilter(prmSourceData As clAbstractDataSerie, prmValues() As Object, prmIncludeIfEqual As Boolean)
+    Public Function AppendRowFilter(prmSourceData As clAbstractDataSerie, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
 
     Var tmpName As String
 
@@ -602,11 +581,13 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Next
 
+    tmpSerie.SetFileteredFieldName(prmSourceData.Name())
+
     Self.internal_AddFilter(tmpSerie)
 
-    Return
+    Return tmpName
 
-    End Sub
+    End Function
  
     Private Function BuildFilterName(prmSourceDataName As string, prmValue As object, prmIncludeIfEqual As Boolean) As string
     Return prmSourceDataName + If(prmIncludeIfEqual, "=", "<>") + prmValue.ToString()
@@ -618,45 +599,184 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Self.ResetCachedFilter()
 
     Self.mUserMaskDataSeries.Append(prmMaskSerie)
-    Self.mUserMaskMode.Append(True)
+    prmMaskSerie.SetFilterEnableFlag(True)
 
     Self.mLastInsertedFilterName = prmMaskSerie.Name()
 
     Return
     End Sub
-    Public Sub AppendRowFilter(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean)
+    Public Function AppendRowFilter(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
 
-    Var tmpName As String
-    Var tempColumn As clAbstractDataSerie = Self.DataSerie(prmcolumnname)
+    # Var tmpName As String
+    Var tempColumn As clAbstractDataSerie = Self.DataSerie(prmColumnName)
 
-    If prmValues.Count = 0 Then
-      Return
+    If tempColumn = Nothing Then Return
 
-    ElseIf prmValues.Count = 1 Then
-      tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0], prmIncludeIfEqual)
+    return Self.AppendRowFilter(tempColumn, prmValues, prmIncludeIfEqual)
 
-    Else
-      tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0].ToString() + ",...", prmIncludeIfEqual)
+    # If prmValues.Count = 0 Then
+    # Return
+
+    # ElseIf prmValues.Count = 1 Then
+    # tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0], prmIncludeIfEqual)
+
+    # Else
+    # tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0].ToString() + ",...", prmIncludeIfEqual)
+
+    # End If
+
+    # tmpName = BuildUniqueColumnName(tmpName)
+
+    # Var tmpSerie As New clBooleanDataSerie(tmpName)
+
+    # For i As Integer = 0 To tempColumn.LastIndex()
+    # Var equResults As Boolean = False
+    # For Each v As Object In prmValues
+    # equResults = equResults Or (tempColumn.Item(i) = v)
+    # Next
+
+    # Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+    # tmpSerie.AppendItem(tmpCompare)
+
+    # Next
+
+    # Self.internal_AddFilter(tmpSerie)
+
+    # Return
+
+    End Function
+    Public Sub DropDataSerie(prmSerieName As string)
+
+    Var tempIndex As Integer = Self.ColumnIndex(prmSerieName)
+    Self.DropDataSerie(tempIndex)
+
+
+    End Sub
+    Public Sub DropDataSerie(prmSerieIndex As integer)
+
+    Self.mDataSeries.RemoveAt(prmSerieIndex)
+    Self.cachedStructure = Nothing
+
+    End Sub
+    Protected Function internal_ValidateSerieName(prmName As string) As Boolean
+
+    Var tempName As String = prmName
+
+    If Not ValidSerieName(tempName) Then
+
+      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+        , cstErrInvalidColumnName _
+        , tempName _
+        )
+      Return False
 
     End If
 
-    tmpName = BuildUniqueColumnName(tmpName)
+    If Self.ColumnIndex(tempName) >= 0 Then
 
-    Var tmpSerie As New clBooleanDataSerie(tmpName)
+      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+        , cstErrFieldAlreadyDefined _
+        , tempName _
+        , Self.mName _
+        )
 
-    For i As Integer = 0 To tempColumn.LastIndex()
-      Var equResults As Boolean = False
-      For Each v As Object In prmValues
-        equResults = equResults Or (tempColumn.Item(i) = v)
-      Next
+      Return False
+    End If
 
-      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+    Return True
+    End Function
+    Public Function internal_InsertDataSerie(prmIndex As integer, prmDataSerie As clAbstractDataSerie) As Boolean
+    Var tempName As String = prmDataSerie.Name()
 
-      tmpSerie.AppendItem(tmpCompare)
+    If Not internal_ValidateSerieName(tempName) Then Return False
+
+
+    # Reset cached structure
+    Self.cachedStructure = Nothing
+
+    # Clear structure cache
+    Self.mDataSeries.Insert(prmindex, prmDataSerie)
+
+    Return
+
+
+    End Function
+    ## Append one data serie
+    Public Function InsertDataSerie(prmIndex As integer, prmDataSerie As clAbstractDataSerie) As Boolean
+
+    Return Self.internal_InsertDataSerie(prmIndex, prmDataSerie)
+
+
+
+    End Function
+    ## Remove all optional masking data serie. The default serie is unaffected
+    Public Sub RemoveRowFilter(prmMaskSerieName As string)
+
+    Self.ResetCachedFilter()
+
+    Var tmpSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
+
+    If tmpSerieIndex < 0 Then
+      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+        , cstCannotFindMask _
+        , prmMaskSerieName _
+        , Self.mName _
+        )
+
+    End If
+
+    Self.mUserMaskDataSeries.RemoveAt(tmpSerieIndex)
+
+    Return
+
+    End Sub
+    Public Function RowFilterDataSerie(prmSerieIndex As integer) As clBooleanDataSerie
+
+    If Self.mUserMaskDataSeries.Count = 0 Then Return Nothing
+
+    Return Self.mUserMaskDataSeries[prmSerieIndex]
+
+
+    End Function
+    Public Function RowFilterDataSerieIndexByFilteredField(prmFilteredFieldName As string) As integer
+
+    If Self.mUserMaskDataSeries.Count = 0 Then Return -1
+
+    For i As Integer = 0 To Self.mUserMaskDataSeries.LastIndex
+      If Self.mUserMaskDataSeries[i].FilteredFieldName() = prmFilteredFieldName Then Return i
 
     Next
 
-    Self.internal_AddFilter(tmpSerie)
+    Return -1
+
+    End Function
+    Public Sub EnableRowFilter(prmSerieIndex As integer)
+
+    Self.ResetCachedFilter()
+
+    Self.mUserMaskDataSeries[prmSerieIndex].SetFilterEnableFlag(True)
+
+    Return
+
+
+    End Sub
+    Public Sub DisableRowFilter(prmSerieIndex As integer)
+
+    Self.ResetCachedFilter()
+
+    Self.mUserMaskDataSeries[prmSerieIndex].SetFilterEnableFlag(False)
+
+    Return
+
+
+    End Sub
+    ## Remove all optional masking data serie. The default serie is unaffected
+    Public Sub RemoveRowFilter(prmSerieIndex As integer)
+
+    Self.ResetCachedFilter()
+
+    Self.mUserMaskDataSeries.RemoveAt(prmSerieIndex)
 
     Return
 

@@ -11,6 +11,8 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     Return
     End Sub
     Public Function GetSelection() As clDimensionsSelection
+    Return Self.mSelection
+
     End Function
     Public Property mSelection As clDimensionsSelection
     Public Property mSource As clDimensionsProvider
@@ -20,7 +22,7 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     If mSource = Nothing Then Return
     If mSelection = Nothing Then Return
 
-    Var currentDimension As String = Self.mSelection.GetCurrentDimension()
+    Var currentDimension As String = Self.mSelection.CurrentDimension()
     Var currentDimensionIndex As Integer = 0
 
 
@@ -70,6 +72,8 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     lb_selections.SetHeaderText(1, "-")
     lb_selections.SetHeaderText(2, "Selected value")
 
+    lb_Selections.ShowChildrenInColumn(2)
+
     Var colWidth As Integer = lb_Selections.Width - 48
     colWidth = colWidth \ 2
 
@@ -82,21 +86,20 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     If row < 0 Then Return
     If row >= Me.RowCount Then Return
 
+    Select Case column
 
-    If column = 1 Then
+      Case 0
+        Self.SelectionPressedInMainColumn(row, column)
 
-      Var curval As String = Me.CellTextAt(row, column)
+      Case 1
+        Self.SelectionPressedInRelationColumn(row, column)
 
-      If curval = "=" Then
-        Me.SetCellText(row, column, "!=")
+      Case 2
+        Self.SelectionPressedInValueColumn(row, column)
 
-      ElseIf curval = "!=" Then
-        Me.SetCellText(row, column, "=")
-      Else
+    End Select
 
-      End If
 
-    End If
 
 
     End Sub
@@ -108,40 +111,144 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     Var curDim As String = lb_DimList.CellTextAt(lb_dimlist.SelectedRowIndex, 0)
     Var curVal As String = Me.CellTextAt(row, column)
 
-    Self.addSelection(curDim, curVal)
+    If Self.mSelection.IsSelected(curDim, curVal) Then
+      Self.RemoveSelection(curDim, curVal)
+
+    Else
+      Self.AddSelection(curDim, curVal)
+
+    End If
 
     Return
     End Sub
     Public Sub AddSelection(prmSelectedDimension As string, prmSelectedValue As string)
 
     Self.mSelection.AddSelection(prmSelectedDimension, prmSelectedValue)
-    UpdateSelectedValuesUI(prmSelectedDimension)
+    AddSelectedValueToUI(prmSelectedDimension, prmSelectedValue)
+    Self.mSource.UpdateSelection(prmSelectedDimension, Self.mSelection)
+
+    RaiseEvent SelectionChanged(prmSelectedDimension)
 
     Return
     End Sub
-    Public Sub UpdateSelectedValuesUI(prmSelectedDimension As string)
+    Public Sub AddSelectedValueToUI(prmSelectedDimension As string, prmSelectedValue As string)
 
-    Var newRowIndex As Integer = -1
+    Var newRowIndex As Integer = lb_Selections.FindParentRowIndex(prmSelectedDimension)
 
-    For i As Integer = 0 To lb_Selections.RowCount - 1
-      If lb_Selections.CellTextAt(i, 0) = prmSelectedDimension Then
-        newRowIndex = i
+
+    If newRowIndex < 0 Then
+      newRowIndex = lb_Selections.AddRow(prmSelectedDimension)
+      lb_Selections.SetCellText(newRowIndex, 1, "=")
+    End If
+
+    lb_Selections.AddRowChild(newRowIndex, prmSelectedValue)
+
+    Return
+
+    End Sub
+    Sub SearchField1_Pressed()
+
+
+    Var tmpSearch As String = Me.Text.Trim()
+    Var tempExact As Boolean = cb_ExactMatch.Checked
+
+    If tmpSearch.Length = 0 Then Return
+    #
+    # Search in dimensions
+    #
+
+
+    For i As Integer = 0 To lb_DimList.RowCount #- 1
+      If MatchString(lb_DimList.CellTextAt(i, 0), tmpSearch, tempExact) Then
+        lb_DimList.ScrollToRow(i)
+        lb_DimList.SelectRow(i)
+        Return
       End If
 
     Next
 
-    If newRowIndex < 0 Then
-      newRowIndex = lb_Selections.AddRow("")
-      lb_Selections.SetCellText(newRowIndex, 0, prmSelectedDimension)
-      lb_Selections.SetCellText(newRowIndex, 1, "=")
+    For i As Integer = 0 To lb_DimValues.RowCount
+      If MatchString(lb_DimValues.CellTextAt(i, 0), tmpSearch, tempExact)  Then
+        lb_DimValues.ScrollToRow(i)
+        lb_DimValues.SelectRow(i)
+        Return
 
-    End If
+      End If
 
-    Var tmp() As String = Self.mSelection.GetSelectionForDimension(prmSelectedDimension)
-
-    lb_Selections.SetCellText(newRowIndex, 2, tmp.Join(","))
+    Next
 
     Return
 
     End Sub
+    Public Sub RemoveSelection(prmSelectedDimension As string, prmSelectedValue As string)
+
+    Self.mSelection.RemoveSelection(prmSelectedDimension, prmSelectedValue)
+    RemoveSelectedValueFromUI(prmSelectedDimension, prmSelectedValue)
+    Self.mSource.UpdateSelection(prmSelectedDimension, Self.mSelection)
+
+    RaiseEvent SelectionChanged(prmSelectedDimension)
+
+
+    Return
+    End Sub
+    Public Sub RemoveSelectedValueFromUI(prmSelectedDimension As string, prmSelectedValue As string)
+
+    Var newRowIndex As Integer = lb_Selections.FindParentRowIndex(prmSelectedDimension)
+
+    If newRowIndex < 0 Then Return
+
+    lb_Selections.RemoveRowChild(newRowIndex, prmSelectedValue)
+
+    End Sub
+    Public Sub SelectionPressedInRelationColumn(row As integer, column As integer)
+
+    Var curval As String = lb_Selections.CellTextAt(row, column)
+
+    If curval = "=" Then
+      lb_Selections.SetCellText(row, column, "!=")
+
+    ElseIf curval = "!=" Then
+      lb_Selections.SetCellText(row, column, "=")
+    Else
+
+    End If
+
+    End Sub
+    Public Sub SelectionPressedInValueColumn(row As integer, column As integer)
+    Pragma unused column
+
+    If lb_Selections.RowIsChild(row) Then Return
+
+    lb_Selections.toggleExpand(row)
+
+    #lb_Selections.ExpandRow(row)
+
+    Return
+
+    End Sub
+    Public Sub SelectionPressedInMainColumn(row As integer, column As integer)
+    If Not lb_Selections.RowIsChild(row) Then Return
+
+    Var CurDim As String = lb_Selections.RowParentLabel(row)
+    Var CurVal As String = lb_Selections.RowChildLabel(row)
+
+    If Self.mSelection.IsSelected(CurDim, CurVal) Then
+      Self.RemoveSelection(CurDim, CurVal)
+
+    End If
+
+    End Sub
+    Public Function MatchString(prmStr As string, prmSearch As string, prmExact As Boolean) As boolean
+    If prmExact Then
+      Return prmStr.Trim() = prmSearch
+
+    Else
+      Return prmStr.Trim().IndexOf(prmsearch) >= 0
+
+    End If
+
+
+
+    End Function
+    Event SelectionChanged(Dimension As string)
 End Class

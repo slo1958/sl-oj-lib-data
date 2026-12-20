@@ -1,15 +1,15 @@
 {
   "Version": 8,
   "Name": "clCSVFileReader",
-  "Id": "d65bb541-77ed-4a5e-b10c-44ab34aa1072",
+  "Id": "b95985d9-6a04-4c76-bcee-2ee137e2a6cf",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "Used-Libraries/sl-oj-lib-textfiles/Readers",
+  "Folder": "Used-Libraries/sl-oj-lib-textfiles/CSVFiles",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clCSVFileReader-d65bb541.objobasic",
+  "CodeFile": "clCSVFileReader-b95985d9.objobasic",
   "LayoutFile": "",
   "Notes": [
     {

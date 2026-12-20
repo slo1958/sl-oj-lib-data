@@ -1,4 +1,4 @@
-Public Abstract Class clAbstractDataSerie
+Public Abstract Class clAbstractDataSerie Implements Iterable
 
     ## Add an entry to the metadata associated with the dataSerie
     Public Sub AppendMetadata(prmWho As string, prmWhat As string)
@@ -78,7 +78,7 @@ Public Abstract Class clAbstractDataSerie
     End Sub
     Public Sub SetDisplayName(prmDisplayName As string)
 
-    Self.mFieldDefinition.DisplayName = prmDisplayName
+    Self.mFieldDefinition.SetDisplayName(prmDisplayName)
 
     Self.AppendMetadata(CurrentMethodName(), cstMetaUpdateDisplayName, Self.mFieldDefinition.Name(), prmDisplayName)
 
@@ -133,4 +133,10 @@ Public Abstract Class clAbstractDataSerie
     Return Self.mMetaData
 
     End Function
+
+      Function GetIterator() As Iterator
+
+    Return New clAbstractDataSerieIterator(Self)
+
+      End Function
 End Class

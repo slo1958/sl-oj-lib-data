@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clHierarchicalListboxRowTag",
+  "Id": "52f34977-64e3-4855-b143-63cdf228b67e",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-desktop-ui",
+  "ParentModule": "mdHierarchicalListbox",
+  "ParentModuleId": "a4740077-1a44-4d05-a4d8-24b0a73d2032",
+  "AvailableInDesigner": false,
+  "CodeFile": "clHierarchicalListboxRowTag-52f34977.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

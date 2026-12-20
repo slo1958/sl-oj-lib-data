@@ -1,10 +1,31 @@
-Class Window1 Inherits Window Implements itfLineSorter
+Class Window1 Inherits Window Implements itfCSVLineSorter
 
     Public Sub LoadFIle_Std()
 
     Var fs As FileSystemItem = SpecialFolder.Desktop.Child("DataGen").Child("Sheet Frozen-Table 1.csv")
 
     loadedDataTable = mdTableIO.LoadTableFromFile(fs)
+
+    Var seriesToConvert() As String
+
+    seriesToConvert.Append("Quantity")
+    seriesToConvert.Append("GrossSales")
+    seriesToConvert.Append("Invoiced")
+    seriesToConvert.Append("Logistics")
+    seriesToConvert.Append("ProdCost")
+    seriesToConvert.Append("ContrMargin")
+
+    For Each serie As String In seriesToConvert
+      Var index As Integer = loadedDataTable.ColumnIndex(serie)
+
+      Var sdbl As clDoubleDataSerie = loadedDataTable.DataSerie(index).AsDouble(locale.Current)
+
+      sdbl.Rename(serie)
+
+      loadedDataTable.DropDataSerie(index)
+      loadedDataTable.InsertDataSerie(index, sdbl)
+
+    Next
 
     label1.Text = fs.Name
 
@@ -69,11 +90,8 @@ Class Window1 Inherits Window Implements itfLineSorter
 
     End Event
     Public Sub UpdateDimPicker()
-    #Var c As New clDummyDimensionsProvider
 
-    #ccDimensionsPicker1.Configure(c)
-
-    Var c As New clDatatableDimensionProvider(loadedDataTable)
+    Var c As New clDatatableDimensionsProvider(loadedDataTable)
 
     ccDimensionsPicker1.Visible = True
     ccDimensionsPicker1.Configure(c)
@@ -106,15 +124,21 @@ Class Window1 Inherits Window Implements itfLineSorter
     Return
 
     End Sub
-    Sub Button1_Pressed()
+    Sub btn_Refresh_Pressed()
 
     If Me.Symbol = SystemSymbol.None Then
-      Me.Symbol = SystemSymbol.Refresh
+      Return
 
     Else
+      UpdateDataListBox()
       Me.Symbol = SystemSymbol.None
 
     End If
+
+    End Sub
+    Sub ccDimensionsPicker1_SelectionChanged(Dimension As string)
+
+    btn_Refresh.Symbol = SystemSymbol.Refresh
 
     End Sub
 End Class

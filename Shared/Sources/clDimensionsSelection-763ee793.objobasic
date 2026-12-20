@@ -1,12 +1,12 @@
 Public Class clDimensionsSelection
 
-    Public Function GetCurrentDimension() As string
-    return self.currentDimension
+    Public Function CurrentDimension() As string
+    return self.mcurrentDimension
     End Function
-    Private Property currentDimension As String
-    Public Function SetCurrentDimension(prmDimensionName As string) As string
+    Private Property mCurrentDimension As String
+    Public Function SetCurrentDimensionK(prmDimensionName As string) As string
 
-    Self.currentDimension = prmDimensionName
+    Self.mCurrentDimension = prmDimensionName
 
     Return
 
@@ -30,7 +30,7 @@ Public Class clDimensionsSelection
     Return
 
     End Sub
-    Public Function GetSelectionForDimension(prmSelectedDimension As string) As string()
+    Public Function SelectionForDimension(prmSelectedDimension As string) As string()
 
     Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
 
@@ -45,7 +45,7 @@ Public Class clDimensionsSelection
 
 
     End Function
-    Public Function GetDimensions() As string()
+    Public Function Dimensions() As string()
     Var temp() As String = Self.SelectionStore.Keys
 
     temp.Sort()
@@ -70,6 +70,25 @@ Public Class clDimensionsSelection
 
     Return
 
+
+    End Sub
+    Public Function IsSelected(prmSelectedDimension As string, prmSelectedValue As string) As Boolean
+
+    Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
+
+    If temp = Nothing Then Return False
+
+    Return temp.HasValue(prmSelectedValue)
+
+    End Function
+    Public Sub RemoveSelection(prmSelectedDimension As string, prmSelectedValue As string)
+    Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
+
+    If temp = Nothing Then Return
+
+    temp.RemoveValue(prmSelectedValue)
+
+    Return
 
     End Sub
 End Class

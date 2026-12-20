@@ -1,0 +1,36 @@
+Public Module ConversionSerieExtensions
+
+  Public Function AsDouble(Extends s As clAbstractDataSerie, prmLocale As locale) As clDoubleDataSerie
+
+  Var results As clDoubleDataSerie
+
+  results = New clDoubleDataSerie("Double from " + s.Name())
+  results.SetDisplayName(s.DisplayName())
+  results.AppendMetadata("AsDouble", "Double from " + s.Name())
+
+
+  For i As Integer = 0 To s.LastIndex()
+    Var vv As Object = s.Item(i)
+    Var vs As String
+    Var vd As Double
+
+    If vv IsA String Then
+      vs = String(vv)
+      vd = Double.Parse(vs, prmlocale)
+
+    ElseIf vv IsA Number Then
+      vd = Double(vv)
+
+    Else
+      vd = 0
+
+    End If
+
+    results.AppendItem(vd)
+
+  Next
+
+  Return results
+
+  End Function
+End Module

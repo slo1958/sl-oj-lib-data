@@ -1,0 +1,29 @@
+Public Class clAbstractDataSerieIterator Implements Iterator
+
+
+      Function MoveNext() As Boolean
+
+    If CurrentRow > lastRowIndex Then
+      Current = Nothing
+      Return False
+
+    Else
+      Current = mSerie.Item(currentRow)
+      CurrentRow += 1
+      Return True
+
+    End If
+
+      End Function
+
+    Public Constructor(prmDataSerie As clAbstractDataSerie)
+    Self.currentRow = 0
+    Self.mSerie = prmDataSerie
+    Self.LastRowIndex = prmDataSerie.LastIndex()
+
+    End Constructor
+    Public Property mSerie As clAbstractDataSerie
+    Public Property currentRow As integer
+    Private Property LastRowIndex As integer
+    Public Property Current As object
+End Class

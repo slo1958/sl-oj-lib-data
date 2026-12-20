@@ -40,7 +40,7 @@
     "sl-oj-lib-data/lib-data-core/data-series/Implementations",
     "sl-oj-lib-data/lib-data-core/data-structures",
     "sl-oj-lib-data/lib-data-core/data-tables",
-    "sl-oj-lib-data/lib-data-core/data-tables/Extensions",
+    "sl-oj-lib-data/lib-data-core/data-tables/Extensions and helpers",
     "sl-oj-lib-data/lib-data-core/data-tables/Implementations",
     "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
     "sl-oj-lib-data/lib-data-core/indexes-and-grouping",
@@ -51,11 +51,11 @@
     "sl-oj-lib-data/lib-data-io",
     "sl-oj-lib-data/lib-data-ui",
     "Used-Libraries",
+    "Used-Libraries/sl-oj-lib-desktop-ui",
     "Used-Libraries/sl-oj-lib-logging",
     "Used-Libraries/sl-oj-lib-logging/logWriters",
     "Used-Libraries/sl-oj-lib-textfiles",
-    "Used-Libraries/sl-oj-lib-textfiles/Readers",
-    "Used-Libraries/sl-oj-lib-textfiles/Writers"
+    "Used-Libraries/sl-oj-lib-textfiles/CSVFiles"
   ],
   "AiCustomInstructions": ""
 }

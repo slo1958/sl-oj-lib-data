@@ -58,7 +58,7 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     Return Self.DataStore[prmElementIndex]
 
     End Function
-    Public Property DataStore() As Boolean
+    Protected Property DataStore() As Boolean
     Public Sub AppendItem(prmValue As object)
     Try
       Self.DataStore.Append(Boolean(prmValue))
@@ -307,4 +307,21 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
 
 
     End Function
+    Protected Property mFilteredFieldName As String
+    Public Function FilteredFieldName() As string
+    return self.mFilteredFieldName
+    End Function
+    Public Sub SetFileteredFieldName(prmName As string)
+    Self.mFilteredFieldName = prmName
+
+    End Sub
+    Public Function FilterEnableFlag() As Boolean
+    Return Self.mFilterEnabledFlag
+
+    End Function
+    Public Sub SetFilterEnableFlag(prmValue As boolean)
+
+    self.mFilterEnabledFlag = prmValue
+    End Sub
+    Protected Property mFilterEnabledFlag As boolean
 End Class

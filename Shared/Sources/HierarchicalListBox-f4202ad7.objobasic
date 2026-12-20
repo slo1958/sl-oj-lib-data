@@ -1,0 +1,440 @@
+Public Class HierarchicalListBox Inherits Listbox
+
+    Event PaintCellText(g As Graphics, row As Integer, column As Integer, x As Double, y As Double, selected As Boolean, hovering As Boolean) As Boolean
+    Pragma unused selected, hovering
+
+    If column = 0 Then
+      DrawMainColumn(g, row, column, x, y)
+      Return True
+
+    ElseIf column = mShowChildrenInColumn Then DrawChildrenColumn(g, row, column, x, y)
+      Return True
+
+    Else
+      Return False
+
+    End If
+
+    End Event
+    Public Override Function RowTag(rowIndex As integer) As object
+    Var obj As Object = Super.RowTag(rowindex)
+
+    If obj IsA clHierarchicalListboxRowTag Then
+      Return clHierarchicalListboxRowTag(obj).UserRowTag
+
+    Else
+      Return obj
+
+    End If
+
+    End Function
+    Public Override Sub SetRowTag(rowIndex As integer, newRowtag As object)
+    Var c As New clHierarchicalListboxRowTag("", "")
+    c.UserRowTag = newRowtag
+
+    Super.SetRowTag(rowIndex, c)
+
+    Return
+
+    End Sub
+    Public Sub AddRowChild(prmParentRowIndex As integer, prmChildValue As string)
+
+    Var obj As Object = Super.RowTag(prmParentRowIndex)
+
+    Var parentValue As String = Self.CellTextAt(prmParentRowIndex, 0)
+    Var c As clHierarchicalListboxRowTag
+
+    If obj = Nothing Then
+      c = New clHierarchicalListboxRowTag(parentValue, "")
+
+    ElseIf obj IsA clHierarchicalListboxRowTag Then
+      c = clHierarchicalListboxRowTag(obj)
+
+    Else
+      c = New clHierarchicalListboxRowTag(parentValue, "")
+      c.UserRowTag = obj
+
+    End If
+
+    If c.ChildFlag Then Return # cannot add to child (expanded) row
+
+
+    c.AddChild(prmChildValue)
+
+    Super.SetRowTag(prmParentRowIndex, c)
+
+    If c.IsExpanded Then
+      Me.InsertRow(prmParentRowIndex + 1, [prmChildValue])
+      Super.SetRowTag(prmParentRowIndex + 1, New clHierarchicalListboxRowTag(parentValue, ""))
+
+      For i As Integer = 0 To c.Children.LastIndex
+        Me.SetCellText(prmParentRowIndex + i + 1, 0, c.Children[i])
+      Next
+
+    End If
+
+    Me.Refresh()
+
+    Return
+    End Sub
+    Protected Function RowChildren(rowindex As integer) As string()
+    Var obj As Object = Super.RowTag(rowindex)
+
+    If obj IsA clHierarchicalListboxRowTag Then
+      Return clHierarchicalListboxRowTag(obj).Children
+
+    Else
+      Var dummy() As String
+      Return dummy
+
+    End If
+
+    End Function
+    Public Function RowIsExpanded(rowIndex As integer) As Boolean
+    Var obj As Object = Super.RowTag(rowindex)
+
+    If obj IsA clHierarchicalListboxRowTag Then
+      Return clHierarchicalListboxRowTag(obj).IsExpanded
+
+    Else
+      Return False
+
+    End If
+
+    End Function
+    Protected Sub DrawMainColumn(g As graphics, row As integer, column As integer, x As double, y As double)
+    Const cstModeCollapsed As Integer = 1
+    Const cstModeExpanded As Integer = 2
+    Const cstModeChild As Integer = 3
+
+    Var temp As String = Me.CellTextAt(row, column)
+
+    Var points() As Double
+
+    g.VerticalTextAlignment = TextAlignment.Centre
+
+    g.TextAlignment = TextAlignment.Left
+
+    Const ArrowSmall As Double = cstArrowSmallDim
+    Const ArrowBig As Double = cstArrowSmallDim + cstArrowDelta + cstArrowDelta
+
+    Const ArrowLeftCollapsed As Double = cstArrowStartX + cstArrowDelta
+    Const ArrowLeftExpanded As Double = cstArrowStartX
+
+
+    Var xTextOffset As Double = cstTextOffsetX
+
+    Var triangleMode As Integer
+
+    If Self.RowIsChild(row) Then
+      triangleMode = cstModeChild
+
+    ElseIf Self.RowIsExpanded(row) Then
+      triangleMode = cstModeExpanded
+
+    ElseIf Self.RowChildren(row).Count > 0 Then
+      triangleMode = cstModeCollapsed
+
+    Else
+      triangleMode = 0
+
+    End If
+
+    If triangleMode = cstModeCollapsed Then
+      points.Append(ArrowLeftCollapsed)
+      points.Append(16.0 - ArrowBig / 2)
+
+      points.Append(ArrowLeftCollapsed + ArrowSmall)
+      points.Append(16.0)
+
+      points.Append(ArrowLeftCollapsed)
+      points.Append(16.0 + ArrowBig / 2)
+
+    ElseIf triangleMode = cstModeExpanded Then
+      points.Append(ArrowLeftExpanded)
+      points.Append(16.0)
+
+      points.Append(ArrowLeftExpanded + ArrowBig / 2)
+      points.Append(16.0 + ArrowSmall)
+
+      points.Append(ArrowLeftExpanded + ArrowBig)
+      points.Append(16.0)
+
+    ElseIf triangleMode = cstModeChild Then
+      xTextOffset = xTextOffset + cstTextLevelOffset
+
+    End If
+
+    If points.Count > 0 Then
+      g.DrawingColour = ThemeColours.LabelText
+      g.DrawPolygon(points)
+
+
+    End If
+
+    AdjustFont(g)
+    g.Bold = (triangleMode <> cstModeChild)
+    g.DrawingColour = ThemeColours.LabelText
+    g.DrawText(temp, x + xTextOffset, y)
+
+    Return 
+    End Sub
+    Protected Sub AdjustFont(g As graphics)
+
+    g.FontName = Me.FontName
+    g.FontSize = Me.FontSize
+
+    return
+    End Sub
+    Event MouseUp(x As Double, y As Double, button As MouseButton)
+
+    Var h As ListBoxCellHit = Me.CellAtPoint(x, y)
+    Var w As Double = 13 + cstArrowDelta + cstArrowDelta
+
+    If h = Nothing Then Return
+    If h.Column <> 0 Then Return
+
+    If (cstArrowStartX <= h.X) And (h.X <= cstArrowStartX + w) Then
+      toggleExpand(h.Row)
+
+    Else
+      RaiseEvent MouseUp(x, y, button)
+
+    End If
+
+
+
+
+
+    End Event
+    Public Sub ToggleExpand(row As integer)
+    Var obj As Object = Super.RowTag(row)
+
+    If Not (obj IsA clHierarchicalListboxRowTag) Then Return
+
+    Var hlb As clHierarchicalListboxRowTag = clHierarchicalListboxRowTag(obj)
+
+    If hlb.ChildFlag Then
+      Return
+
+    ElseIf hlb.IsExpanded Then
+      Self.internalCollapseRow(hlb, row)
+
+    ElseIf hlb.Children.Count > 0 Then
+      Self.internalExpandRow(hlb, row)
+
+    End If
+
+    Me.Refresh()
+
+
+    End Sub
+    Public Function RowIsChild(rowIndex As integer) As Boolean
+    Var obj As Object = Super.RowTag(rowindex)
+
+    If obj IsA clHierarchicalListboxRowTag Then
+      Return clHierarchicalListboxRowTag(obj).ChildFlag
+
+    Else
+      Return False
+
+    End If
+
+    End Function
+    Event RowCollapsed(rowIndex As integer)
+      Event RowExpanded(rowIndex As integer)
+      Private Const cstArrowStartX As double = 8
+      Private Const cstArrowDelta As double = 5
+      Private Const cstTextOffsetX As double = 32
+      Private Const cstArrowSmallDim As double = 9
+        Protected Sub DrawChildrenColumn(g As graphics, row As integer, column As integer, x As double, y As double)
+        Pragma unused column
+
+        If Self.RowIsChild(row) Then
+          Return
+
+        ElseIf Self.RowIsExpanded(row) Then
+          Return
+
+        ElseIf Self.RowChildren(row).Count > 0 Then
+          Var temp As String = Self.RowChildren(row).Join(",")
+          AdjustFont(g)
+
+          g.DrawingColour = ThemeColours.LabelText
+          g.DrawText(temp, x , y)
+
+          Return
+
+        Else
+          Return
+
+        End If
+
+        End Sub
+        Protected Property mShowChildrenInColumn As integer = -1
+        Public Sub ShowChildrenInColumn(prmColumn As integer)
+        Self.mShowChildrenInColumn = prmColumn
+
+        Return
+
+        End Sub
+        Event MouseUp(x As double, y As double, button As MouseButton)
+          Public Sub ExpandRow(row As integer)
+          Var obj As Object = Super.RowTag(row)
+
+          If Not (obj IsA clHierarchicalListboxRowTag) Then Return
+
+          Var hlb As clHierarchicalListboxRowTag = clHierarchicalListboxRowTag(obj)
+
+          Self.internalExpandRow(hlb, row)
+
+          Return
+
+          End Sub
+          Protected Sub internalExpandRow(hlb As clHierarchicalListboxRowTag, prmRowIndex As integer)
+
+          If hlb.ChildFlag Then
+            Return
+
+          ElseIf hlb.IsExpanded Then
+            Return
+
+          ElseIf hlb.Children.Count > 0 Then
+            hlb.IsExpanded = True
+            Var parentValue As String = Self.CellTextAt(prmRowIndex, 0)
+            Var temp() As String = hlb.Children
+
+            For i As Integer = 0 To temp.LastIndex
+              Var tempIndex As Integer = prmRowIndex + 1 + i
+              Me.InsertRow(tempIndex, [temp[i]])
+              Super.SetRowTag(tempIndex, New clHierarchicalListboxRowTag(parentValue, temp[i]))
+
+            Next
+
+            RaiseEvent RowExpanded(prmRowIndex)
+
+
+
+          Else
+            Return
+
+          End If
+          End Sub
+          Public Sub CollapseRow(row As integer)
+          Var obj As Object = Super.RowTag(row)
+
+          If Not (obj IsA clHierarchicalListboxRowTag) Then Return
+
+          Var hlb As clHierarchicalListboxRowTag = clHierarchicalListboxRowTag(obj)
+
+          Self.internalCollapseRow(hlb, row)
+
+          Return
+
+          End Sub
+          Protected Sub internalCollapseRow(hlb As clHierarchicalListboxRowTag, row As integer)
+          If hlb.ChildFlag Then
+            Return
+
+          ElseIf hlb.IsExpanded Then
+            Var subrowindex As Integer = row + 1
+
+            While Me.RowIsChild(subrowindex)
+              Me.RemoveRow(subrowindex)
+
+            Wend
+            hlb.IsExpanded = False
+
+            RaiseEvent RowCollapsed(row)
+
+
+          Else
+            Return
+
+          End If
+
+          End Sub
+        Public Const cstTextLevelOffset As Integer = 10
+          Public Sub RemoveRowChild(prmParentRowIndex As integer, prmChildValue As string)
+
+          Var obj As Object = Super.RowTag(prmParentRowIndex)
+
+          Var c As clHierarchicalListboxRowTag
+
+          If obj = Nothing Then Return
+
+          If obj IsA clHierarchicalListboxRowTag Then
+            c = clHierarchicalListboxRowTag(obj)
+          Else
+            Return
+
+          End If
+
+          If c.ChildFlag Then Return # cannot remove from child (expanded) row
+
+          c.RemoveChild(prmChildValue)
+
+          If c.IsExpanded Then
+            Me.RemoveRow(prmParentRowIndex + 1)
+
+          End If
+
+
+          If c.Children.Count = 0 Then
+            # remove dimension 
+            Me.RemoveRow(prmParentRowIndex)
+
+          Else # refresh children
+            For i As Integer = 0 To c.Children.LastIndex
+              Me.SetCellText(prmParentRowIndex + i + 1, 0, c.Children[i])
+            Next
+
+          End If
+
+          Me.Refresh()
+
+          Return
+
+          End Sub
+          Public Function RowParentLabel(rowindex As integer) As string
+          Var obj As Object = Super.RowTag(rowindex)
+
+          If Not (obj IsA clHierarchicalListboxRowTag) Then
+            Return ""
+
+          ElseIf clHierarchicalListboxRowTag(obj).ChildFlag Then
+            Return clHierarchicalListboxRowTag(obj).ParentLabel
+
+          Else
+            Return Me.CellTextAt(rowindex, 0)
+
+          End If
+
+          End Function
+          Public Function FindParentRowIndex(prmParentValue As string) As integer
+          For i As Integer = 0 To Me.RowCount - 1
+            If Me.CellTextAt(i, 0) = prmParentValue Then
+              Return i
+            End If
+
+          Next
+
+          Return -1
+
+          End Function
+          Public Function RowChildLabel(rowindex As integer) As string
+          Var obj As Object = Super.RowTag(rowindex)
+
+          If Not (obj IsA clHierarchicalListboxRowTag) Then
+            Return ""
+
+          ElseIf clHierarchicalListboxRowTag(obj).ChildFlag Then
+            Return clHierarchicalListboxRowTag(obj).ChildLabel
+
+          Else
+            Return ""
+
+          End If
+
+          End Function
+End Class

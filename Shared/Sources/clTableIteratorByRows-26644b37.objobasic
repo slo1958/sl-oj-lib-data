@@ -28,7 +28,7 @@ Public Class clTableIteratorByRows Implements Iterator
     Else
       Current = DataTable.DataRow(CurrentRow, WithIndex)
       CurrentRow += 1
-      Self.skipHiddenRows()
+      Self.SkipHiddenRows()
       Return True
 
     End If

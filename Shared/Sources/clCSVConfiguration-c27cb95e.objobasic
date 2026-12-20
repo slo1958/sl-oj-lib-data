@@ -1,0 +1,191 @@
+Public Class clCSVConfiguration
+
+    ## Updates the end of line character.
+    Public Sub SetEndOfLine(prmEndOfLine As string)
+
+    If prmEndOfLine.Length > 2 Then
+      Self.AddError(cstInvalidEndOfLine)
+      Return
+
+    ElseIf prmEndOfLine.Length < 1 Then
+      Self.AddError(cstInvalidEndOfLine)
+      Return
+
+    Else
+      Self.mLineSeparator = prmEndOfLine
+
+    End If
+
+
+    End Sub
+    ## Updates the quote character. Characters surrounded by the quote character in the input file as used as is instead of being interpreted as field separator or line ending
+    Public Sub SetQuoteCharacter(prmQuoteChar As String)
+
+    If prmQuoteChar.Length <> 1 Then Return
+
+    Self.mQuoteCharacter = prmQuoteChar
+
+    Return
+
+    End Sub
+    Protected Sub AddError(msg As string)
+
+    If Self.mLastError.Length > 0 Then Self.mLastError += ";"
+
+    Self.mLastError = Self.mLastError + msg
+
+    Return
+
+    End Sub
+    Private Property mLineSeparator As String
+    Protected Property mQuoteCharacter As String
+    Protected Property mLastError As String
+    Public Function LastError() As string
+
+    Return Self.mLastError
+
+    End Function
+    Constructor()
+
+    Self.mAllFieldsWithQuote = False # writer only parameter
+    Self.mHeaderLineCount = 0 # Reader only parameters
+    Self.mLastError = ""
+    Self.mLineSeparator = DefaultLineSeparator()
+    Self.mQuoteCharacter = DefaultQuoteCharacter()
+    Self.mFieldSeparator = DefaultFieldSeparator()
+
+    Return
+
+    End Constructor
+    Public Const cstDoubleQuote As string = "\""
+    Public Const cstInvalidEndOfLine As string = "Invalid end of line, using plateform default"
+    ## Updates the field separator
+    Public Sub SetFieldSeparator(prmSeparatorChar As String)
+
+    If prmSeparatorChar.Length <> 1 Then
+      Self.AddError(cstSeparatorMustBeSingle)
+      Return
+    End If
+
+    If prmSeparatorChar = cstDoubleQuote Then
+      Self.AddError(cstSeparatorNotQuote)
+      Return
+    End If
+
+    Self.mFieldSeparator = prmSeparatorChar
+
+    Return
+
+    End Sub
+    ## Defines the number of source lines used as header. This is typically zero or one
+    Public Sub SetHeaderLineCount(prmLineCount As integer)
+
+    Self.mHeaderLineCount = prmLineCount
+
+    return
+    End Sub
+    Protected Property mFieldSeparator As String
+    Public Const cstSeparatorMustBeSingle As string = "Separator must be a single character"
+  Public Const cstSeparatorNotQuote As string = "Quote character cannot be used as field separator"
+    Protected Property mHeaderLineCount As integer
+    ## Returns the line separator
+    Public Function LineSeparator() As string
+    Return Self.mLineSeparator
+
+    End Function
+    ## Returns the field separator
+    Public Function FieldSeparator() As string
+    Return Self.mFieldSeparator
+
+    End Function
+    ## Returns the quote character
+    Public Function QuoteCharacter() As string
+    Return Self.mQuoteCharacter
+
+    End Function
+    ## Retuns the configured number of header lines
+    Public Function HeaderLineCount() As integer
+
+    Return Self.mHeaderLineCount
+
+    End Function
+    Public Shared Function DefaultFieldSeparator() As string
+
+    If Locale.Current.DecimalSeparator = "," Then
+      Return ";"
+
+    Else
+      Return ","
+
+    End If
+    End Function
+    Public Shared Function DefaultLineSeparator() As string
+    return EndOfLine.Native
+    End Function
+    Public Shared Function DefaultQuoteCharacter() As string
+    Return cstDoubleQuote
+
+
+    End Function
+    Protected Property mAllFieldsWithQuote As Boolean
+    ## All fields will be surrounded  with the quote character when  written. No impact on reading.
+    Public Sub SetAllFieldsWithQuotes(prmMode As Boolean)
+    Self.mAllFieldsWithQuote = prmMode
+    Return
+
+    End Sub
+    ## Updates the field separator and its usage.
+    Public Sub SetFieldSeparator(prmSeparatorChar As String, prmUseForAllFields As Boolean)
+
+    If prmSeparatorChar.Length <> 1 Then
+      Self.AddError(cstSeparatorMustBeSingle)
+      Return
+    End If
+
+    If prmSeparatorChar = cstDoubleQuote Then
+      Self.AddError(cstSeparatorNotQuote)
+      Return
+    End If
+
+    Self.mAllFieldsWithQuote = prmUseForAllFields
+
+    Return
+
+    End Sub
+    ## Returns the value of the indicator requesting all fields will be surrounded  with the quote character when  written
+    Public Function AllFieldsWithQuote() As Boolean
+
+    Return Self.mAllFieldsWithQuote
+
+    End Function
+    Public Sub FileHasNoFields()
+    Self.mFieldSeparator = ""
+
+    Return
+
+    End Sub
+    ## Configure with comma as field separator, one header line, native line ending. This may cause issues if the decimal mark is comma.
+    Public Sub SetStandardCSV()
+
+    Self.mAllFieldsWithQuote = False
+    Self.mFieldSeparator = ","
+    Self.mHeaderLineCount = 1
+    Self.mLineSeparator = DefaultLineSeparator()
+    Self.mQuoteCharacter = DefaultQuoteCharacter()
+
+    Return
+
+    End Sub
+    ## Configure with native field separator, one header line, native line ending
+    Public Sub SetNativeCSV()
+
+    Self.mAllFieldsWithQuote = False
+    Self.mFieldSeparator = DefaultFieldSeparator()
+    Self.mHeaderLineCount = 1
+    Self.mLineSeparator = DefaultLineSeparator()
+    Self.mQuoteCharacter = DefaultQuoteCharacter()
+
+    Return
+
+    End Sub
+End Class

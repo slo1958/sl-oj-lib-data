@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clTextFile",
+  "Id": "ade4359c-233b-43d7-b3ae-02c4cf418aa8",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-textfiles",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clTextFile-ade4359c.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

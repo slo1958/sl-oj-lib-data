@@ -5,5 +5,5 @@
   <Button name="btn_withmeta" x="840" y="64" width="80" height="30" text="With meta" />
   <Button name="btn_std" x="740" y="64" width="80" height="30" text="Standard" />
   <ccDimensionsPicker name="ccDimensionsPicker1" x="524" y="384" width="400" height="368" lockLeft="false" lockTop="false" lockRight="true" lockBottom="true" baseControlType="ContainerControl" />
-  <Button name="Button1" x="840" y="5" width="80" height="30" text="Button" symbol="Refresh" />
+  <Button name="btn_Refresh" x="840" y="5" width="80" height="30" text="Refresh" symbol="Refresh" />
 </Window>

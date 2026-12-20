@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "itfCSVLineSorter",
+  "Id": "cba90e43-53ef-4c1c-b8fb-eb0b6b99a938",
+  "Kind": "Interface",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-textfiles/CSVFiles",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "itfCSVLineSorter-cba90e43.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

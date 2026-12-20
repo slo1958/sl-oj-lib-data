@@ -6,7 +6,7 @@ Public Module BaseTableExtensions
   #
   # Create output data table
   #
-  Var results As New clSerieDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct , s.Name()))
+  Var results As New clSerieDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct, s.Name()))
 
   If prmKeyFields.Count = 0 Then
     Var cntSerie As New clIntegerDataSerie(cstRowCountColumnName)
@@ -290,5 +290,52 @@ Public Const cstTablenamePrefixGetGroupBy As string = "Groupby using %0"
 
   Return prmTemplate.Replace("%0", prmSourceName)
 
+  End Function
+  Public Function GetDistinct(Extends s As clSerieDataTable, prmField As string) As clSerieDataTable
+  #
+  # Create output data table
+  #
+  Var results As New clSerieDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct, s.Name()))
+
+  Var tmpList() As String
+  Var tmpDct As New Dictionary
+
+  Var tmpScanSerie As clAbstractDataSerie = s.DataSerie(prmField)
+
+  If tmpScanSerie = Nothing Then Return results
+
+  Var tmpLastIndex As Integer = tmpScanSerie.LastIndex()
+
+  For i As Integer = 0 To tmpLastIndex
+    Var tmpVal As String = String(tmpScanSerie.Item(i))
+    Var tmpFlg As Boolean = s.RowIsHidden(i)
+
+    If Not tmpFlg Then
+      If tmpList.IndexOf(tmpVal) < 0 Then
+        tmpList.Append(tmpVal)
+        tmpDct.Value(tmpVal) = 1
+
+      Else
+        tmpDct.Value(tmpVal) = tmpDct.Value(tmpVal) + 1
+      End If
+    End If
+
+  Next
+
+  tmpList.Sort()
+
+  Var serieVal As New clStringDataSerie(prmField)
+  Var serieCount As New clIntegerDataSerie(cstRowCountColumnName)
+  serieCount.AppendMetadata("GetDistinct", "Count " + prmField)
+
+  For Each s As String In tmpList
+    serieVal.AppendItem(s)
+    serieCount.AppendItem(tmpDct.Value(s))
+
+  Next
+
+  results.AppendDataSeries(serieVal, serieCount)
+
+  Return results
   End Function
 End Module

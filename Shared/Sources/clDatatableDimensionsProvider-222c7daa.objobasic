@@ -1,0 +1,74 @@
+Public Class clDatatableDimensionsProvider Inherits clDimensionsProvider
+
+    Public Constructor(prmSourceTable As clSerieDataTable)
+
+    Self.mSourceTable = prmSourceTable
+
+
+    End Constructor
+    Public Property mSourceTable As clSerieDataTable
+    Public Override Function GetDimensions() As string()
+    Var temp() As String
+
+    Var ts As clDataStructure = mSourceTable.TableStructure()
+
+    For Each f As clDataField In ts
+      If f.DataType() = clDataField.cstTypeString Then
+        temp.Append(f.DisplayName())
+
+      End If
+
+    Next
+
+    Return temp
+
+
+
+
+    End Function
+    Public Override Function GetValuesForDimension(prmDimension As string) As string()
+    # 
+    # We need to use the filters, so we cannot just request distinct values from the dataSerie()
+    #
+
+    #
+    # We need to disable the filter for the current dimension in order to get all values
+    #
+
+    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmDimension)
+
+    Self.mSourceTable.EnableAllRowFilters()
+    If tmpFilterIndex >= 0 Then Self.mSourceTable.DisableRowFilter(tmpFilterIndex)
+
+    Var temptable As clSerieDataTable = mSourceTable.GetDistinct(prmDimension)
+
+
+    Var temp() As String
+
+    For Each r As clDataRow In New clByRow(temptable)
+      temp.Append(r.FieldValue(0).ToString())
+
+    Next
+
+    Return temp
+
+
+    End Function
+    ## Dictionary to maintain the relationship between filters and dimensions
+    Public Property mDimensionFilter As Dictionary
+    Public Override Sub UpdateSelection(prmDimension As string, prmSelection As clDimensionsSelection)
+
+    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmDimension)
+
+    If tmpFilterIndex >= 0 Then Self.mSourceTable.RemoveRowFilter(tmpFilterIndex)
+
+    Var tempValues() As String = prmSelection.SelectionForDimension(prmDimension)
+
+    If tempValues.Count = 0 Then Return
+
+    Self.mSourceTable.AppendRowFilter(prmDimension, tempValues, True)
+
+    Return
+
+    End Sub
+End Class

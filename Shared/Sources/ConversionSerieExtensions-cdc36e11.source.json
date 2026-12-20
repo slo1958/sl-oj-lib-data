@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "ConversionSerieExtensions",
+  "Id": "cdc36e11-c3e1-42ad-8215-6d952f464142",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/data-series/Extensions",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "ConversionSerieExtensions-cdc36e11.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}
