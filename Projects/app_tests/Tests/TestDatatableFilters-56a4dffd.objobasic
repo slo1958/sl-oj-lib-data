@@ -1,0 +1,221 @@
+Public Class TestDatatableFilters Inherits TestCase
+      Sub TestExample()
+    Assert.True(True)
+      End Sub
+    Public Sub Test_Filter_001()
+
+    Var src As clSerieDataTable = TestHelpers.GetTable1()
+
+    Var exptemp As String = "Country=France"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByValues("Country", ["France"], True)
+
+
+    Var act As New clSerieDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clSerieDataTable("EXP")
+
+
+    Var c1 As New clStringDataSerie("Country")
+    Var c2 As New clStringDataSerie("City")
+    Var c3 As New clDoubleDataSerie("Sales")
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(200)
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(230)
+
+    exp.AppendDataSerie(c1)
+    exp.AppendDataSerie(c2)
+    exp.AppendDataSerie(c3)
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_001")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_001")
+
+
+    End Sub
+    Public Sub Test_Filter_002()
+
+    Var src As clSerieDataTable = TestHelpers.GetTable1()
+
+    Var exptemp As String = "Country=France,..."
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByValues("Country", ["France", "Belgium"], True)
+
+
+    Var act As New clSerieDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As clSerieDataTable = TestHelpers.GetTable1()
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_002")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_002")
+
+
+    End Sub
+    Public Sub Test_Filter_003()
+
+    Var src As clSerieDataTable = TestHelpers.GetTable1()
+
+    Var exptemp As String = "200 <= Sales <= 230"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByRange("Sales", 200, 230, True)
+
+
+    Var act As New clSerieDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clSerieDataTable("EXP")
+
+
+    Var c1 As New clStringDataSerie("Country")
+    Var c2 As New clStringDataSerie("City")
+    Var c3 As New clDoubleDataSerie("Sales")
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(200)
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(230)
+
+    exp.AppendDataSerie(c1)
+    exp.AppendDataSerie(c2)
+    exp.AppendDataSerie(c3)
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_003")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_003")
+
+
+    End Sub
+    Public Sub Test_Filter_004()
+
+    Var src As clSerieDataTable = TestHelpers.GetTable1()
+
+    Var exptemp As String = "Sales <= 120"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByRange("Sales", -Double.Infinity, 120, True)
+
+
+    Var act As New clSerieDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clSerieDataTable("EXP")
+
+
+    Var c1 As New clStringDataSerie("Country")
+    Var c2 As New clStringDataSerie("City")
+    Var c3 As New clDoubleDataSerie("Sales")
+
+    c1.AppendItem("Belgium")
+    c2.AppendItem("Brussels")
+    c3.AppendItem(100)
+
+    c1.AppendItem("Belgium")
+    c2.AppendItem("Brussels")
+    c3.AppendItem(110)
+
+    c1.AppendItem("Belgium")
+    c2.AppendItem("Brussels")
+    c3.AppendItem(120)
+
+    exp.AppendDataSerie(c1)
+    exp.AppendDataSerie(c2)
+    exp.AppendDataSerie(c3)
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_004")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_004")
+
+
+    End Sub
+    Public Sub Test_Filter_005()
+
+    Var src As clSerieDataTable = TestHelpers.GetTable1()
+
+    Var exptemp As String = "220 <= Sales"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByRange("Sales", 220, Double.Infinity, True)
+
+
+    Var act As New clSerieDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clSerieDataTable("EXP")
+
+
+    Var c1 As New clStringDataSerie("Country")
+    Var c2 As New clStringDataSerie("City")
+    Var c3 As New clDoubleDataSerie("Sales")
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(230)
+
+    exp.AppendDataSerie(c1)
+    exp.AppendDataSerie(c2)
+    exp.AppendDataSerie(c3)
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_003")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_003")
+
+
+    End Sub
+    Public Sub Test_Filter_006()
+
+    Var src As clSerieDataTable = TestHelpers.GetTable1()
+
+    Var exptemp1 As String = "100 <= Sales <= 200"
+    Var exptemp2 As String = "Country=France"
+
+    Var acttemp1 As String
+    Var acttemp2 As String
+
+    acttemp1 = src.AppendRowFilterByRange("Sales", 100, 200, True)
+    acttemp2 = src.AppendRowFilterByValues("Country", ["France"], True)
+
+    Var act As New clSerieDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clSerieDataTable("EXP")
+
+
+    Var c1 As New clStringDataSerie("Country")
+    Var c2 As New clStringDataSerie("City")
+    Var c3 As New clDoubleDataSerie("Sales")
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(200)
+
+    exp.AppendDataSerie(c1)
+    exp.AppendDataSerie(c2)
+    exp.AppendDataSerie(c3)
+
+    Assert.equal(exptemp1, acttemp1, "Test_Filter_006")
+    Assert.equal(exptemp2, acttemp2, "Test_Filter_006")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_006")
+
+
+    End Sub
+End Class

@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDatatableMeasuresProvider",
+  "Id": "1cb6288f-d86f-4b5d-93df-715e02ae44cb",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Measure filter",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDatatableMeasuresProvider-1cb6288f.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

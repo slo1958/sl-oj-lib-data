@@ -550,7 +550,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Sub
   Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
-    Public Function AppendRowFilter(prmSourceData As clAbstractDataSerie, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
+    Public Function AppendRowFilterByValues(prmSourceData As clAbstractDataSerie, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
 
     Var tmpName As String
 
@@ -605,45 +605,14 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Return
     End Sub
-    Public Function AppendRowFilter(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
+    Public Function AppendRowFilterByValues(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
 
     # Var tmpName As String
     Var tempColumn As clAbstractDataSerie = Self.DataSerie(prmColumnName)
 
     If tempColumn = Nothing Then Return
 
-    return Self.AppendRowFilter(tempColumn, prmValues, prmIncludeIfEqual)
-
-    # If prmValues.Count = 0 Then
-    # Return
-
-    # ElseIf prmValues.Count = 1 Then
-    # tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0], prmIncludeIfEqual)
-
-    # Else
-    # tmpName = Self.BuildFilterName(tempColumn.Name(), prmValues[0].ToString() + ",...", prmIncludeIfEqual)
-
-    # End If
-
-    # tmpName = BuildUniqueColumnName(tmpName)
-
-    # Var tmpSerie As New clBooleanDataSerie(tmpName)
-
-    # For i As Integer = 0 To tempColumn.LastIndex()
-    # Var equResults As Boolean = False
-    # For Each v As Object In prmValues
-    # equResults = equResults Or (tempColumn.Item(i) = v)
-    # Next
-
-    # Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
-
-    # tmpSerie.AppendItem(tmpCompare)
-
-    # Next
-
-    # Self.internal_AddFilter(tmpSerie)
-
-    # Return
+    Return Self.AppendRowFilterByValues(tempColumn, prmValues, prmIncludeIfEqual)
 
     End Function
     Public Sub DropDataSerie(prmSerieName As string)
@@ -781,4 +750,69 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return
 
     End Sub
+    Public Function AppendRowFilterByRange(prmColumnName As string, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
+
+
+    Var tempColumn As clAbstractDataSerie = Self.DataSerie(prmColumnName)
+
+    If tempColumn = Nothing Then Return
+
+    Return Self.AppendRowFilterByRange(tempColumn, prmMinimum, prmMaximum, prmIncludeIfEqual)
+
+
+    End Function
+    Public Function AppendRowFilterByRange(prmSourceData As clAbstractDataSerie, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
+
+    Var tmpName As String
+
+    If prmMinimum = -Double.Infinity And prmMaximum = Double.Infinity Then
+      Return
+
+    Else
+      tmpName = Self.BuildFilterName(prmSourceData.Name(), prmMinimum, prmMaximum, prmIncludeIfEqual)
+
+    End If
+
+    tmpName = BuildUniqueColumnName(tmpName)
+
+    Var tmpSerie As New clBooleanDataSerie(tmpName)
+
+    For i As Integer = 0 To prmSourceData.LastIndex()
+      Var equResults As Boolean
+
+      equResults = (prmMinimum <= prmSourceData.Item(i)) And (prmSourceData.Item(i) <= prmMaximum)
+
+      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+      tmpSerie.AppendItem(tmpCompare)
+
+    Next
+
+    tmpSerie.SetFileteredFieldName(prmSourceData.Name())
+
+    Self.internal_AddFilter(tmpSerie)
+
+    Return tmpName
+
+    End Function
+    Private Function BuildFilterName(prmSourceDataName As string, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
+
+    Var temp() As String
+
+    If prmMinimum > -Double.Infinity Then
+      temp.Append(prmMinimum.ToString() + " <=")
+
+    End If
+
+    temp.Append(prmSourceDataName)
+
+    If prmMaximum < Double.Infinity Then
+      temp.Append("<= " + prmMaximum.ToString())
+
+    End If
+
+    Return temp.Join(" ")
+
+
+    End Function
 End Class

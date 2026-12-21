@@ -1,9 +1,10 @@
 <Window width="944" height="760" title="Window1" menuBar="MainMenuBar" platform="macos">
-  <ListBox name="lbTable" x="20" y="104" width="904" height="272" lockRight="true" lockBottom="true" />
-  <ListBox name="lbMetaData" x="20" y="384" width="488" height="180" lockTop="false" lockBottom="true" />
-  <Label name="Label1" x="20" y="16" width="520" height="32" text="Label1" />
+  <ListBox name="lbTable" x="20" y="107" width="904" height="272" lockRight="true" lockBottom="true" />
+  <ListBox name="lbMetaData" x="20" y="16" width="664" height="88" visible="false" />
+  <Label name="Label1" x="20" y="5" width="520" height="32" text="Label1" />
   <Button name="btn_withmeta" x="840" y="64" width="80" height="30" text="With meta" />
   <Button name="btn_std" x="740" y="64" width="80" height="30" text="Standard" />
   <ccDimensionsPicker name="ccDimensionsPicker1" x="524" y="384" width="400" height="368" lockLeft="false" lockTop="false" lockRight="true" lockBottom="true" baseControlType="ContainerControl" />
   <Button name="btn_Refresh" x="840" y="5" width="80" height="30" text="Refresh" symbol="Refresh" />
+  <ccMeasureFilter name="ccMeasureFilter1" x="20" y="384" width="400" height="368" lockTop="false" lockBottom="true" baseControlType="ContainerControl" />
 </Window>

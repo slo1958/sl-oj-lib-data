@@ -104,7 +104,7 @@ Public Class TestVirtualTables Inherits TestCase
     t1.AppendDataRow(["Belgium", "Brussels", 123])
 
     Var t2 As clVirtualDataTable = clVirtualDataTable.SelectFrom(t1, ["Country", "City"], clVirtualDataTable.MaskMode.UseParent)
-    t1.AppendRowFilter("Country", ["France", "Italy"], True)
+    t1.AppendRowFilterByValues("Country", ["France", "Italy"], True)
 
     Var act As New clSerieDataTable("xx")
     act.AppendFromTable(t2)

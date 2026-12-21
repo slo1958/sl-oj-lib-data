@@ -35,6 +35,7 @@ Class Window1 Inherits Window Implements itfCSVLineSorter
 
     UpdateDimPicker()
 
+    UpdateMeasureFilter()
     End Sub
     Sub btn_withmeta_Pressed()
 
@@ -81,10 +82,13 @@ Class Window1 Inherits Window Implements itfCSVLineSorter
 
     UpdateDimPicker()
 
+    UpdateMeasureFilter()
+
     End Sub
     Event Opening()
 
     ccDimensionsPicker1.Visible = False
+    ccMeasureFilter1.Visible = False
 
 
 
@@ -110,6 +114,9 @@ Class Window1 Inherits Window Implements itfCSVLineSorter
 
     End Sub
     Public Sub ShowMetaData()
+
+    Label1.Visible = False
+    lbMetaData.Visible = True
 
     Var mlb As New clExternalListboxShowMetadata(lbMetaData)
 
@@ -139,6 +146,15 @@ Class Window1 Inherits Window Implements itfCSVLineSorter
     Sub ccDimensionsPicker1_SelectionChanged(Dimension As string)
 
     btn_Refresh.Symbol = SystemSymbol.Refresh
+
+    End Sub
+    Public Sub UpdateMeasureFilter()
+
+    Var c As New clDatatableMeasuresProvider(loadedDataTable)
+
+    ccMeasureFilter1.Visible = True
+    ccMeasureFilter1.Configure(c)
+
 
     End Sub
 End Class

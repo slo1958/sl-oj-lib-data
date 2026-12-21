@@ -1,3 +1,44 @@
 Public Class ccMeasureFilter Inherits ContainerControl
 
+    Public Sub Configure(prmSource As clMeasuresProvider)
+
+    Self.mSource = prmSource
+    Self.mFilters = New clMeasureFilterSet
+
+    ConfigureMeasures()
+    ConfigureSelected()
+
+    End Sub
+    Public Property mSource As clMeasuresProvider
+    Public Property mFilters As clMeasureFilterSet
+    Public Sub ConfigureMeasures()
+
+    If mSource = Nothing Then Return
+    If mFilters = Nothing Then Return
+
+
+    lb_MeasureList.RemoveAllRows()
+    lb_MeasureList.ColumnCount = 1
+    lb_MeasureList.SetHeaderText(0, "Measures")
+
+    For Each s As String In Self.mSource.GetMeasures()
+      Var tempIndex As Integer = lb_MeasureList.AddRow(s)
+
+    Next
+
+    Return
+    End Sub
+    Public Sub ConfigureSelected()
+    End Sub
+    Function lb_MeasureList_PaintHeaderContent(g As Graphics, column As Integer, x As Double, y As Double, sorted As Boolean, ascending As Boolean, hovering As Boolean) As Boolean
+
+    Var tmp As String = Me.HeaderText(column)
+    g.FontName = Me.FontName
+    g.FontSize = Me.FontSize
+    g.Bold = True
+
+    g.DrawText(tmp, x, y)
+    Return True
+
+    End Function
 End Class

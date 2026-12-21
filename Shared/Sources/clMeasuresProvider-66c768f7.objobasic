@@ -1,3 +1,12 @@
 Public Class clMeasuresProvider
 
+    Public Function GetMeasures() As string()
+    End Function
+    Public Constructor()
+
+
+
+    End Constructor
+    Public Sub UpdateSelection(prmMeasure As string, prmSelection As clMeasureFilterSet)
+    End Sub
 End Class

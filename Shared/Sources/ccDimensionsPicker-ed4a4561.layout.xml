@@ -1,8 +1,8 @@
-<Container width="400" height="368">
-  <ListBox name="lb_DimList" x="0" y="32" width="200" height="150" />
-  <ListBox name="lb_DimValues" x="200" y="32" width="200" height="150" />
+<Container width="400" height="368" backgroundColour="-1">
+  <ListBox name="lb_DimList" x="0" y="0" width="200" height="182" />
+  <ListBox name="lb_DimValues" x="200" y="0" width="200" height="182" />
   <mdHierarchicalListbox.HierarchicalListBox name="lb_Selections" x="0" y="182" width="400" height="150" baseControlType="ListBox" />
-  <Button name="Button1" x="0" y="332" width="80" height="32" text="Button" />
-  <SearchField name="SearchField1" x="0" y="0" width="288" height="32" text="" placeholderText="Search" />
-  <CheckBox name="cb_ExactMatch" x="300" y="0" width="100" height="32" text="Exact" />
+  <Button name="btn_search" x="0" y="332" width="32" height="32" text="" symbol="Search" />
+  <SearchField name="SearchField1" x="0" y="-40" width="288" height="32" text="" visible="false" placeholderText="Search" />
+  <CheckBox name="cb_ExactMatch" x="300" y="-40" width="100" height="32" text="Exact" visible="false" />
 </Container>

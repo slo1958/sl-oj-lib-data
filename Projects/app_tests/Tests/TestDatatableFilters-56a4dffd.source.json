@@ -1,6 +1,6 @@
 {
   "Version": 8,
-  "Name": "NewTests",
+  "Name": "TestDatatableFilters",
   "Id": "56a4dffd-b95f-4e65-9887-c19aa2a3b14a",
   "Kind": "Class",
   "BuildScope": "Test",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "NewTests-56a4dffd.objobasic",
+  "CodeFile": "TestDatatableFilters-56a4dffd.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

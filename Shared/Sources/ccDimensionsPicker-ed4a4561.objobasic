@@ -27,7 +27,8 @@ Public Class ccDimensionsPicker Inherits ContainerControl
 
 
     lb_DimList.RemoveAllRows()
-    lb_DimList.SetHeaderText(0, "Available dimensions")
+    lb_DimList.ColumnCount = 1
+    lb_DimList.SetHeaderText(0, "Dimensions")
 
     For Each s As String In Self.mSource.GetDimensions()
       Var tempIndex As Integer = lb_DimList.AddRow(s)
@@ -251,4 +252,45 @@ Public Class ccDimensionsPicker Inherits ContainerControl
 
     End Function
     Event SelectionChanged(Dimension As string)
+      Sub SearchField1_Cleared()
+
+      cb_ExactMatch.Visible = False
+      SearchField1.Visible = False
+
+      btn_search.Visible = True
+
+
+      End Sub
+      Sub btn_search_Pressed()
+
+      btn_search.Visible = False
+
+      cb_ExactMatch.Top = btn_search.top
+      SearchField1.top = btn_search.top
+
+      cb_ExactMatch.Visible = True
+      SearchField1.Visible = True
+      End Sub
+      Function lb_DimList_PaintHeaderContent(g As Graphics, column As Integer, x As Double, y As Double, sorted As Boolean, ascending As Boolean, hovering As Boolean) As Boolean
+
+      Var tmp As String = Me.HeaderText(column)
+      g.FontName = Me.FontName
+      g.FontSize = Me.FontSize
+      g.Bold = True
+
+      g.DrawText(tmp, x, y)
+      Return True
+
+      End Function
+      Function lb_DimValues_PaintHeaderContent(g As Graphics, column As Integer, x As Double, y As Double, sorted As Boolean, ascending As Boolean, hovering As Boolean) As Boolean
+
+      Var tmp As String = Me.HeaderText(column)
+      g.FontName = Me.FontName
+      g.FontSize = Me.FontSize
+      g.Bold = True
+
+      g.DrawText(tmp, x, y)
+      Return True
+
+      End Function
 End Class

@@ -184,7 +184,7 @@ Public Class HierarchicalListBox Inherits Listbox
     g.FontName = Me.FontName
     g.FontSize = Me.FontSize
 
-    return
+    Return
     End Sub
     Event MouseUp(x As Double, y As Double, button As MouseButton)
 
