@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clMeasuresProvider",
+  "Id": "66c768f7-aac9-4788-879d-1a13f6c29fc9",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Measure filter",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clMeasuresProvider-66c768f7.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

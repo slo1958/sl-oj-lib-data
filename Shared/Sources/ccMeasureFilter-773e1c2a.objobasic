@@ -1,0 +1,3 @@
+Public Class ccMeasureFilter Inherits ContainerControl
+
+End Class

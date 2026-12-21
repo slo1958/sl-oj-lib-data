@@ -1,4 +1,4 @@
-Public Class clDimensionsSelection
+Public Class clDimensionSelectionSet
 
     Public Function CurrentDimension() As string
     return self.mcurrentDimension
@@ -11,9 +11,9 @@ Public Class clDimensionsSelection
     Return
 
     End Function
-    Public Property SelectionStore As Dictionary
+    Private Property mSelectionStore As Dictionary
     Constructor()
-    Self.SelectionStore = New Dictionary
+    Self.mSelectionStore = New Dictionary
 
     End Constructor
     Public Sub AddSelection(prmSelectedDimension As string, prmSelectedValue As string)
@@ -21,7 +21,7 @@ Public Class clDimensionsSelection
 
     If temp = Nothing Then
       temp = New clDimensionSelection(prmSelectedDimension)
-      Self.SelectionStore.Value(prmSelectedDimension) = temp
+      Self.mSelectionStore.Value(prmSelectedDimension) = temp
 
     End If
 
@@ -46,7 +46,7 @@ Public Class clDimensionsSelection
 
     End Function
     Public Function Dimensions() As string()
-    Var temp() As String = Self.SelectionStore.Keys
+    Var temp() As String = Self.mSelectionStore.Keys
 
     temp.Sort()
 
@@ -54,8 +54,8 @@ Public Class clDimensionsSelection
 
     End Function
     Public Function FindDimension(prmSelectedDimension As string) As clDimensionSelection
-    If Self.SelectionStore.HasKey(prmSelectedDimension) Then
-      Return Self.SelectionStore.Value(prmSelectedDimension)
+    If Self.mSelectionStore.HasKey(prmSelectedDimension) Then
+      Return Self.mSelectionStore.Value(prmSelectedDimension)
 
     End If
 

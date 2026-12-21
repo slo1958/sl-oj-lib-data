@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clDimensionSelectionSet",
+  "Id": "763ee793-f3c4-4502-a57d-7a4bc44c169c",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "dimension picker",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clDimensionSelectionSet-763ee793.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

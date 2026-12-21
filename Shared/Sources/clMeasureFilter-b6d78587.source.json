@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clMeasureFilter",
+  "Id": "b6d78587-b2c5-480a-86c0-95ea1778941f",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Measure filter",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "clMeasureFilter-b6d78587.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

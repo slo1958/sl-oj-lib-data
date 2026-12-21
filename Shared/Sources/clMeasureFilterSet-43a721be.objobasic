@@ -1,0 +1,78 @@
+Public Class clMeasureFilterSet
+
+    Public Sub AddRangeFilter(prmSelectedMeasure As string, prmMinimum As double, prmMaximum As double, prmMode As clMeasureFilter.FilterModes)
+    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
+
+    If temp = Nothing Then
+      temp = New clMeasureFilter(prmSelectedMeasure)
+      Self.mFilterStore.Value(prmSelectedMeasure) = temp
+
+    End If
+
+    temp.SetMinimum(prmMinimum)
+    temp.SetMaximum(prmMaximum)
+    temp.SetFilterMode(prmMode)
+
+    Return
+
+    End Sub
+    Public Sub AddMinFilter(prmSelectedMeasure As string, prmMinimum As double, prmMode As clMeasureFilter.FilterModes)
+    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
+
+    If temp = Nothing Then
+      temp = New clMeasureFilter(prmSelectedMeasure)
+      Self.mFilterStore.Value(prmSelectedMeasure) = temp
+
+    End If
+
+    temp.SetMinimum(prmMinimum)
+    #temp.SetMaximum(prmMaximum)
+    temp.SetFilterMode(prmMode)
+
+    Return
+
+    End Sub
+    Public Sub AddMaxFilter(prmSelectedMeasure As string, prmMaximum As double, prmMode As clMeasureFilter.FilterModes)
+
+    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
+
+    If temp = Nothing Then
+      temp = New clMeasureFilter(prmSelectedMeasure)
+      Self.mFilterStore.Value(prmSelectedMeasure) = temp
+
+    End If
+
+    #temp.SetMinimum(prmMinimum)
+    temp.SetMaximum(prmMaximum)
+    temp.SetFilterMode(prmMode)
+
+    Return
+
+    End Sub
+    Public Function FindMeasure(prmSelectedMeasure As string) As clMeasureFilter
+    If Self.mFilterStore.HasKey(prmSelectedMeasure) Then
+      Return Self.mFilterStore.Value(prmSelectedMeasure)
+
+    End If
+
+    Return Nothing
+
+    End Function
+    Constructor()
+
+    Self.mFilterStore = New Dictionary
+
+    End Constructor
+    Public Property mFilterStore As Dictionary
+    Public Sub RemoveMeasure(prmSelectedMeasure As string)
+    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
+
+    If temp <> Nothing Then
+      Self.mFilterStore.Remove(prmSelectedMeasure)
+
+    End If
+
+    Return
+
+    End Sub
+End Class

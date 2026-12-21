@@ -2,16 +2,15 @@ Public Class clDimensionSelection
 
     Public Function HasValue(prmValueToSearch As string) As Boolean
 
-    Return Self.Values.IndexOf(prmValueToSearch) >= 0
+    Return Self.mValues.IndexOf(prmValueToSearch) >= 0
 
     End Function
     Public Function AddValue(prmValueToAdd As string) As Boolean
 
 
-    If Self.Values.IndexOf(prmValueToAdd) < 0 Then
-      Self.Values.Append(prmValueToAdd)
-      Self.Values.Sort()
-      Self.IncludeMode = Self.Values.Count = 1 # Default to include mode on first insert
+    If Self.mValues.IndexOf(prmValueToAdd) < 0 Then
+      Self.mValues.Append(prmValueToAdd)
+      Self.mValues.Sort()
 
       Return True
 
@@ -21,23 +20,23 @@ Public Class clDimensionSelection
     End If
 
     End Function
-    Public Property Values() As String
-    Public Property IncludeMode As Boolean
+    Private Property mValues() As String
+    Private Property mIncludeMode As Boolean
     Public Sub SetMode(prmInclude As Boolean)
-    Self.IncludeMode = prmInclude
+    Self.mIncludeMode = prmInclude
 
     End Sub
-    Public Property DimensionName As String
+    Private Property mDimensionName As String
     Public Constructor(prmSelectedDimension As string)
 
-    Self.DimensionName = prmSelectedDimension
-
+    Self.mDimensionName = prmSelectedDimension
+    self.mIncludeMode = True
 
     End Constructor
     Public Function GetValues() As string()
     Var temp() As String
 
-    For Each s As String In Self.Values
+    For Each s As String In Self.mValues
       temp.Append(s)
 
     Next
@@ -47,9 +46,9 @@ Public Class clDimensionSelection
     End Function
     Public Function RemoveValue(prmValueToRemove As string) As Boolean
 
-    If Self.Values.IndexOf(prmValueToRemove) < 0 Then Return False
+    If Self.mValues.IndexOf(prmValueToRemove) < 0 Then Return False
 
-    Self.Values.Remove(prmValueToRemove)
+    Self.mValues.Remove(prmValueToRemove)
 
     Return True
 

@@ -56,7 +56,7 @@ Public Class clDatatableDimensionsProvider Inherits clDimensionsProvider
     End Function
     ## Dictionary to maintain the relationship between filters and dimensions
     Public Property mDimensionFilter As Dictionary
-    Public Override Sub UpdateSelection(prmDimension As string, prmSelection As clDimensionsSelection)
+    Public Override Sub UpdateSelection(prmDimension As string, prmSelection As clDimensionSelectionSet)
 
     Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmDimension)
 

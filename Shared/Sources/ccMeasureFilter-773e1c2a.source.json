@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "ccMeasureFilter",
+  "Id": "773e1c2a-d2c8-4439-875e-c4e7199d424c",
+  "Kind": "Container",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Measure filter",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "ccMeasureFilter-773e1c2a.objobasic",
+  "LayoutFile": "ccMeasureFilter-773e1c2a.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

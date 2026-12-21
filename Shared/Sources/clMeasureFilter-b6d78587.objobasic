@@ -1,0 +1,86 @@
+Public Class clMeasureFilter
+
+    Public Property mMeasure As String
+    Public Property mMinimum As double
+    Public Property mMaximum As double
+    Public Enum FilterModes
+        Transactions
+        Aggregated
+        NotSet
+    End Enum
+    Public Property mFilterMode As FilterModes
+    Public Enum LimitModes
+        OnlyMinimum
+        OnlyMaximum
+        Range
+        NotSet
+    End Enum
+    Public Property mLimitMode As LimitModes
+    Public Function IsInRange(prmValue As double) As boolean
+
+    Select Case mLimitMode
+
+      Case LimitModes.OnlyMaximum
+        Return prmValue <= Self.mMaximum
+
+      Case LimitModes.OnlyMinimum
+        Return Self.mMinimum <= prmValue
+
+      Case LimitModes.Range
+        Return(Self.mMinimum <= prmValue) And (prmValue <= Self.mMaximum)
+
+      Else
+        Return False
+
+    End Select
+
+    End Function
+    Public Constructor(prmMeasureName As string)
+
+    Self.mMeasure = prmMeasureName
+    Self.mLimitMode = LimitModes.NotSet
+
+    Self.mFilterMode = FilterModes.NotSet
+    End Constructor
+    Public Sub SetMaximum(prmValue As double)
+
+    Self.mMaximum = prmValue
+
+    Select Case Self.mLimitMode
+      Case LimitModes.NotSet
+        Self.mLimitMode = LimitModes.OnlyMaximum
+
+      Case LimitModes.OnlyMinimum
+        Self.mLimitMode = LimitModes.Range
+
+    End Select
+
+    return
+    End Sub
+    Public Sub SetMinimum(prmValue As double)
+
+    Self.mMinimum = prmValue
+
+    Select Case Self.mLimitMode
+      Case LimitModes.NotSet
+        Self.mLimitMode = LimitModes.OnlyMinimum
+
+      Case LimitModes.OnlyMaximum
+        Self.mLimitMode = LimitModes.Range
+
+    End Select
+
+    return
+    End Sub
+    Public Sub SetFilterMode(prmMode As FilterModes)
+
+    Self.mFilterMode = prmMode
+
+    End Sub
+    Public Function FilterMode() As FilterModes
+
+    Return Self.mFilterMode
+
+
+    End Function
+End Class

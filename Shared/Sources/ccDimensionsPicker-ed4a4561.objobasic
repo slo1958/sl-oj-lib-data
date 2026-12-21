@@ -3,18 +3,18 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     Public Sub Configure(prmSource As clDimensionsProvider)
 
     Self.mSource = prmSource
-    Self.mSelection = New clDimensionsSelection
+    Self.mSelection = New clDimensionSelectionSet
 
     ConfigureDimensions()
     ConfigureSelected()
 
     Return
     End Sub
-    Public Function GetSelection() As clDimensionsSelection
+    Public Function GetSelection() As clDimensionSelectionSet
     Return Self.mSelection
 
     End Function
-    Public Property mSelection As clDimensionsSelection
+    Public Property mSelection As clDimensionSelectionSet
     Public Property mSource As clDimensionsProvider
     Public Sub ConfigureDimensions()
 
