@@ -8,4 +8,5 @@
   <RadioButton name="rb_Transactions" x="278" y="107" width="115" height="32" text="Transactions" />
   <RadioButton name="rb_Results" x="278" y="139" width="115" height="32" text="Results" />
   <Label name="lb_ApplyOn" x="208" y="107" width="70" height="32" text="Apply on:" />
+  <Label name="lb_selMeasure" x="208" y="0" width="180" height="32" text="" bold="true" />
 </Container>

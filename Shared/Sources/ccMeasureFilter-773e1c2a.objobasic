@@ -41,4 +41,21 @@ Public Class ccMeasureFilter Inherits ContainerControl
     Return True
 
     End Function
+    Sub lb_MeasureList_SelectionChanged()
+
+    Var temp As Integer = lb_MeasureList.SelectedRowIndex
+
+    If temp >= 0 And temp < lb_MeasureList.RowCount Then
+      MeasureSelectionChanged(temp)
+
+    End If
+
+    Return
+
+    End Sub
+    Public Sub MeasureSelectionChanged(prmselectedRow As integer)
+    Var measureName As String = lb_Measurelist.CellTextAt(prmselectedRow, 0)
+
+    lb_selMeasure.Text =measureName
+    End Sub
 End Class
