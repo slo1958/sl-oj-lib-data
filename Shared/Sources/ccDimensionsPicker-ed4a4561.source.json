@@ -5,7 +5,7 @@
   "Kind": "Container",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "dimension picker",
+  "Folder": "UI Based filters/dimension picker",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,

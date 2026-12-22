@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "itfDimensionsProvider",
+  "Id": "b9fc2bfb-d864-483d-8647-cf4ae4f169aa",
+  "Kind": "Interface",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "UI Based filters/dimension picker",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "itfDimensionsProvider-b9fc2bfb.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

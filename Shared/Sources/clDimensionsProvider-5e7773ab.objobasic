@@ -1,9 +1,0 @@
-Public Abstract Class clDimensionsProvider
-
-    Public Abstract Function GetDimensions() As string()
-    Public Abstract Function GetValuesForDimension(prmDimensionLabel As string) As string()
-    Constructor()
-    End Constructor
-    Public Sub UpdateSelection(prmDimension As string, prmSelection As clDimensionSelectionSet)
-    End Sub
-End Class

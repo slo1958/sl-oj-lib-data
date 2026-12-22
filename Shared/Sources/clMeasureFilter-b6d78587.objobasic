@@ -1,27 +1,21 @@
 Public Class clMeasureFilter
 
-    Public Property mMeasure As String
-    Public Property mMinimum As double
-    Public Property mMaximum As double
-    Public Enum FilterModes
-        Transactions
-        Aggregated
-        NotSet
-    End Enum
-    Public Property mFilterMode As FilterModes
+    Private Property mMeasure As String
+    Private Property mMinimum As double
+    Private Property mMaximum As double
     Public Function IsInRange(prmValue As double) As boolean
 
     Return(Self.mMinimum <= prmValue) And (prmValue <= Self.mMaximum)
 
     End Function
-    Public Constructor(prmMeasureName As string)
+    Public Constructor(prmMeasureName As string, prmSetNumber As integer)
 
     Self.mMeasure = prmMeasureName
+    Self.mSetNumber = prmSetNumber
 
     Self.mMinimum = -Double.Infinity
     Self.mMaximum = Double.Infinity
 
-    Self.mFilterMode = FilterModes.NotSet
     End Constructor
     Public Sub SetMaximum(prmValue As double)
 
@@ -35,17 +29,6 @@ Public Class clMeasureFilter
 
     return
     End Sub
-    Public Sub SetFilterMode(prmMode As FilterModes)
-
-    Self.mFilterMode = prmMode
-
-    End Sub
-    Public Function FilterMode() As FilterModes
-
-    Return Self.mFilterMode
-
-
-    End Function
     Public Sub ResetMaximum(prmValue As double)
 
     Self.mMaximum = double.Infinity
@@ -58,4 +41,90 @@ Public Class clMeasureFilter
 
     return
     End Sub
+    Public Override Function ToString() As string
+
+    Return BuildFilterName(mmeasure, mMinimum, mMaximum, msetNumber).Join(" ")
+
+
+    End Function
+    Public Shared Function BuildFilterName(prmSourceDataName As string, prmMinimum As double, prmMaximum As double, prmSetNumber As integer) As string()
+    Var results() As String
+
+    Var temp() As String
+
+    results.Append(prmSourceDataName)
+
+    If prmSetNumber = clMeasureFilter.cstTransactionSet Then results.Append("on transactions")
+
+    If prmSetNumber = clMeasureFilter.cstResultsSet Then results.Append("on results")
+
+    If prmMinimum > -Double.Infinity Then
+      temp.Append(prmMinimum.ToString() + " <=")
+
+    End If
+
+    temp.Append(prmSourceDataName)
+
+    If prmMaximum < Double.Infinity Then
+      temp.Append("<= " + prmMaximum.ToString())
+
+    End If
+
+    results.Append(temp.Join(" "))
+
+    return results
+
+
+    End Function
+    Private Property mSetNumber As integer
+    Public Function SetNumber() As integer
+
+    Return mSetNumber
+
+    End Function
+    Public Function Minimum() As Double
+    Return Self.mMinimum
+
+    End Function
+    Public Function Maximum() As Double
+    Return Self.mMaximum
+
+    End Function
+    Public Function MeasureName() As string
+    Return Self.mMeasure
+
+
+    End Function
+    Public Shared Function SortByName(prmSource() As clMeasureFilter) As clMeasureFilter()
+
+    If prmSource.Count < 2 Then Return prmSource
+
+    For i As Integer = 0 To prmSource.LastIndex - 1
+      Var temp As clMeasureFilter
+
+      For j As Integer = i + 1 To prmSource.LastIndex
+        If prmSource[i].SortKey().CompareTo(prmSource[j].SortKey()) = 1 Then
+          temp = prmSource[i]
+          prmSource[i] = prmSource[j]
+          prmSource[j] = temp
+        End If
+
+      Next
+
+    Next
+
+    Return prmSource
+    End Function
+    Public Function SortKey() As string
+
+    return self.mMeasure+"-"+self.mSetNumber.ToString()
+    End Function
+    Public Const cstTransactionSet As Integer = 1
+    Public Const cstResultsSet As Integer = 2
+    Public Function ToStringArray() As string()
+
+    Return BuildFilterName(mmeasure, mMinimum, mMaximum, msetNumber)
+
+
+    End Function
 End Class

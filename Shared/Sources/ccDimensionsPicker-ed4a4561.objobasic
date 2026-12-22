@@ -1,6 +1,6 @@
 Public Class ccDimensionsPicker Inherits ContainerControl
 
-    Public Sub Configure(prmSource As clDimensionsProvider)
+    Public Sub Configure(prmSource As itfDimensionsProvider)
 
     Self.mSource = prmSource
     Self.mSelection = New clDimensionSelectionSet
@@ -15,7 +15,7 @@ Public Class ccDimensionsPicker Inherits ContainerControl
 
     End Function
     Public Property mSelection As clDimensionSelectionSet
-    Public Property mSource As clDimensionsProvider
+    Public Property mSource As itfDimensionsProvider
     Public Sub ConfigureDimensions()
 
 
@@ -125,8 +125,9 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     Public Sub AddSelection(prmSelectedDimension As string, prmSelectedValue As string)
 
     Self.mSelection.AddSelection(prmSelectedDimension, prmSelectedValue)
+    Self.mSource.UpdateDimensionSelection(prmSelectedDimension, Self.mSelection)
+
     AddSelectedValueToUI(prmSelectedDimension, prmSelectedValue)
-    Self.mSource.UpdateSelection(prmSelectedDimension, Self.mSelection)
 
     RaiseEvent SelectionChanged(prmSelectedDimension)
 
@@ -185,7 +186,7 @@ Public Class ccDimensionsPicker Inherits ContainerControl
 
     Self.mSelection.RemoveSelection(prmSelectedDimension, prmSelectedValue)
     RemoveSelectedValueFromUI(prmSelectedDimension, prmSelectedValue)
-    Self.mSource.UpdateSelection(prmSelectedDimension, Self.mSelection)
+    Self.mSource.UpdateDimensionSelection(prmSelectedDimension, Self.mSelection)
 
     RaiseEvent SelectionChanged(prmSelectedDimension)
 
@@ -228,6 +229,7 @@ Public Class ccDimensionsPicker Inherits ContainerControl
 
     End Sub
     Public Sub SelectionPressedInMainColumn(row As integer, column As integer)
+    Pragma unused column
     If Not lb_Selections.RowIsChild(row) Then Return
 
     Var CurDim As String = lb_Selections.RowParentLabel(row)

@@ -1,0 +1,6 @@
+Public Interface itfMeasuresProvider
+
+    Function GetMeasures() As string()
+      Sub UpdateMeasureSelectionOnResults(prmMeasure As string, prmSelection As clMeasureFilterSet)
+        Sub UpdateMeasureSelectionOnTransactions(prmMeasure As string, prmSelection As clMeasureFilterSet)
+End Interface

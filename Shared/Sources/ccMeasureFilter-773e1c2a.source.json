@@ -5,7 +5,7 @@
   "Kind": "Container",
   "BuildScope": "Application",
   "Namespace": "",
-  "Folder": "Measure filter",
+  "Folder": "UI Based filters/Measure filter",
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,

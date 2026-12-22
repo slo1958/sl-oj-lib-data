@@ -1,78 +1,78 @@
 Public Class clMeasureFilterSet
 
-    Public Sub AddRangeFilter(prmSelectedMeasure As string, prmMinimum As double, prmMaximum As double, prmMode As clMeasureFilter.FilterModes)
-    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
+    Public Sub AddRangeFilter(prmMeasureName As string, prmMinimum As double, prmMaximum As double)
+
+    Var temp As clMeasureFilter = Self.FindMeasure(prmMeasureName)
 
     If temp = Nothing Then
-      temp = New clMeasureFilter(prmSelectedMeasure)
-      Self.mFilterStore.Value(prmSelectedMeasure) = temp
+      temp = New clMeasureFilter(prmMeasureName, mSetNumber)
+      Self.mFilterStore.Value(prmMeasureName) = temp
 
     End If
 
     temp.SetMinimum(prmMinimum)
     temp.SetMaximum(prmMaximum)
-    temp.SetFilterMode(prmMode)
+
 
     Return
 
     End Sub
-    Public Sub AddMinFilter(prmSelectedMeasure As string, prmMinimum As double, prmMode As clMeasureFilter.FilterModes)
-    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
+    Public Sub AddMinFilter(prmMeasureName As string, prmMinimum As double)
 
-    If temp = Nothing Then
-      temp = New clMeasureFilter(prmSelectedMeasure)
-      Self.mFilterStore.Value(prmSelectedMeasure) = temp
-
-    End If
-
-    temp.SetMinimum(prmMinimum)
-    #temp.SetMaximum(prmMaximum)
-    temp.SetFilterMode(prmMode)
+    Self.AddRangeFilter(prmMeasureName, prmMinimum, Double.Infinity)
 
     Return
 
     End Sub
-    Public Sub AddMaxFilter(prmSelectedMeasure As string, prmMaximum As double, prmMode As clMeasureFilter.FilterModes)
+    Public Sub AddMaxFilter(prmMeasureName As string, prmMaximum As double)
 
-    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
-
-    If temp = Nothing Then
-      temp = New clMeasureFilter(prmSelectedMeasure)
-      Self.mFilterStore.Value(prmSelectedMeasure) = temp
-
-    End If
-
-    #temp.SetMinimum(prmMinimum)
-    temp.SetMaximum(prmMaximum)
-    temp.SetFilterMode(prmMode)
+    Self.AddRangeFilter(prmMeasureName, -Double.Infinity, prmMaximum)
 
     Return
 
     End Sub
-    Public Function FindMeasure(prmSelectedMeasure As string) As clMeasureFilter
-    If Self.mFilterStore.HasKey(prmSelectedMeasure) Then
-      Return Self.mFilterStore.Value(prmSelectedMeasure)
+    Public Function FindMeasure(prmMeasureName As string) As clMeasureFilter
+
+    If Self.mFilterStore.HasKey(prmMeasureName) Then
+      Return Self.mFilterStore.Value(prmMeasureName)
 
     End If
 
     Return Nothing
 
     End Function
-    Constructor()
+    Public Constructor(prmSetNumber As integer)
 
     Self.mFilterStore = New Dictionary
+    Self.mSetNumber = prmSetNumber
 
     End Constructor
     Public Property mFilterStore As Dictionary
-    Public Sub RemoveMeasure(prmSelectedMeasure As string)
-    Var temp As clMeasureFilter = Self.FindMeasure(prmSelectedMeasure)
+    Public Sub RemoveMeasure(prmMeasureName As string)
 
-    If temp <> Nothing Then
-      Self.mFilterStore.Remove(prmSelectedMeasure)
+    If Self.mFilterStore <> Nothing Then
+      Self.mFilterStore.Remove(prmMeasureName)
 
     End If
 
     Return
 
     End Sub
+    Public Function HasMeasure(prmMeasureName As string) As Boolean
+
+    Return Self.mFilterStore.HasKey(prmMeasureName)
+
+    End Function
+    Public Property mSetNumber As integer
+    Public Function Filters() As clMeasureFilter()
+    Var results() As clMeasureFilter
+
+    For Each k As String In Self.mFilterStore.Keys
+      results.Append(Self.mFilterStore.Value(k))
+
+    Next
+
+    Return results
+
+    End Function
 End Class

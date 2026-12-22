@@ -32,8 +32,6 @@
     }
   ],
   "EmptyFolders": [
-    "dimension picker",
-    "Measure filter",
     "sl-oj-lib-data",
     "sl-oj-lib-data/lib-data-core",
     "sl-oj-lib-data/lib-data-core/data-series",
@@ -51,6 +49,9 @@
     "sl-oj-lib-data/lib-data-helpers",
     "sl-oj-lib-data/lib-data-io",
     "sl-oj-lib-data/lib-data-ui",
+    "UI Based filters",
+    "UI Based filters/dimension picker",
+    "UI Based filters/Measure filter",
     "Used-Libraries",
     "Used-Libraries/sl-oj-lib-desktop-ui",
     "Used-Libraries/sl-oj-lib-logging",

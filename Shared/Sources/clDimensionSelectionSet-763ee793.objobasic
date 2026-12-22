@@ -4,13 +4,6 @@ Public Class clDimensionSelectionSet
     return self.mcurrentDimension
     End Function
     Private Property mCurrentDimension As String
-    Public Function SetCurrentDimensionK(prmDimensionName As string) As string
-
-    Self.mCurrentDimension = prmDimensionName
-
-    Return
-
-    End Function
     Private Property mSelectionStore As Dictionary
     Constructor()
     Self.mSelectionStore = New Dictionary

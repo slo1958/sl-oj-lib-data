@@ -1,12 +1,14 @@
-<Container width="400" height="368" backgroundColour="-1">
+<Container width="400" height="368">
   <ListBox name="lb_MeasureList" x="0" y="0" width="200" height="182" />
   <ListBox name="lb_Selections" x="0" y="182" width="398" height="150" />
   <Label name="lb_Minimum" x="208" y="32" width="70" height="32" text="Minimum:" />
   <Label name="lb_Maximum" x="208" y="70" width="70" height="32" text="Maximum" />
   <TextField name="tx_Minimum" x="278" y="32" width="110" height="32" text="" />
   <TextField name="tx_Maximum" x="278" y="70" width="110" height="32" text="" />
-  <RadioButton name="rb_Transactions" x="278" y="107" width="115" height="32" text="Transactions" />
+  <RadioButton name="rb_Transactions" x="278" y="107" width="115" height="32" text="Transactions" checked="true" />
   <RadioButton name="rb_Results" x="278" y="139" width="115" height="32" text="Results" />
   <Label name="lb_ApplyOn" x="208" y="107" width="70" height="32" text="Apply on:" />
   <Label name="lb_selMeasure" x="208" y="0" width="180" height="32" text="" bold="true" />
+  <Button name="btn_add" x="333" y="333" width="30" height="30" text="" symbol="Add" />
+  <Button name="btn_remove" x="365" y="333" width="30" height="30" text="" symbol="Remove" />
 </Container>

@@ -95,10 +95,11 @@ Class Window1 Inherits Window Implements itfCSVLineSorter
     End Event
     Public Sub UpdateDimPicker()
 
-    Var c As New clDatatableDimensionsProvider(loadedDataTable)
+    If dataProvider = Nothing Then dataProvider = New clAnalysisDataProvider(loadedDataTable)
 
     ccDimensionsPicker1.Visible = True
-    ccDimensionsPicker1.Configure(c)
+    ccDimensionsPicker1.Configure(dataProvider)
+
 
     End Sub
     Public Property loadedDataTable As clSerieDataTable = Nothing
@@ -150,11 +151,13 @@ Class Window1 Inherits Window Implements itfCSVLineSorter
     End Sub
     Public Sub UpdateMeasureFilter()
 
-    Var c As New clDatatableMeasuresProvider(loadedDataTable)
+
+    If dataProvider = Nothing Then dataProvider = New clAnalysisDataProvider(loadedDataTable)
 
     ccMeasureFilter1.Visible = True
-    ccMeasureFilter1.Configure(c)
+    ccMeasureFilter1.Configure(dataProvider)
 
 
     End Sub
+    Public Property dataProvider As clAnalysisDataProvider
 End Class

@@ -1,0 +1,6 @@
+Public Interface itfDimensionsProvider
+
+    Function GetDimensions() As string()
+      Function GetValuesForDimension(prmDimensionLabel As string) As string()
+        Sub UpdateDimensionSelection(prmDimension As string, prmSelection As clDimensionSelectionSet)
+End Interface

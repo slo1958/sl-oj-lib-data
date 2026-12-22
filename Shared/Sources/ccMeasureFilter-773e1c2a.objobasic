@@ -1,21 +1,23 @@
 Public Class ccMeasureFilter Inherits ContainerControl
 
-    Public Sub Configure(prmSource As clMeasuresProvider)
+    Public Sub Configure(prmSource As itfMeasuresProvider)
 
     Self.mSource = prmSource
-    Self.mFilters = New clMeasureFilterSet
+    Self.mTransactionFilters = New clMeasureFilterSet(clMeasureFilter.cstTransactionSet)
+    Self.mResultsFilters = New clMeasureFilterSet(clMeasureFilter.cstResultsSet)
 
     ConfigureMeasures()
     ConfigureSelected()
 
+
     End Sub
-    Public Property mSource As clMeasuresProvider
-    Public Property mFilters As clMeasureFilterSet
+    Public Property mSource As itfMeasuresProvider
+    Public Property mTransactionFilters As clMeasureFilterSet
     Public Sub ConfigureMeasures()
 
     If mSource = Nothing Then Return
-    If mFilters = Nothing Then Return
-
+    If mTransactionFilters = Nothing Then Return
+    If mResultsFilters = Nothing Then Return
 
     lb_MeasureList.RemoveAllRows()
     lb_MeasureList.ColumnCount = 1
@@ -58,4 +60,171 @@ Public Class ccMeasureFilter Inherits ContainerControl
 
     lb_selMeasure.Text =measureName
     End Sub
+    Sub btn_add_Pressed()
+
+    Var measureName As String = lb_selMeasure.Text
+
+    Var minValueStr As String = tx_Minimum.Text.Trim()
+    Var maxValueStr As String = tx_Maximum.Text.Trim()
+
+    Var minValueDbl As Double
+    Var maxValueDbl As Double
+
+    Var applyOnTransac As Boolean
+    Var anyError As Boolean = False
+
+
+    If measureName.Length = 0 Then Return
+
+    If minValueStr.Length = 0 And maxValueStr.Length = 0 Then Return
+
+    If minValueStr.Length = 0 Then
+      minValueDbl = -Double.Infinity
+
+    ElseIf CanParse(minValueStr) Then
+      minValueDbl = Double.Parse(minValueStr, locale.Current)
+
+    Else
+      tx_Minimum.BackgroundColour = colour.Red
+      anyError = True
+
+    End If
+
+
+    If maxValueStr.Length = 0 Then
+      maxValueDbl = Double.Infinity
+
+    ElseIf CanParse(maxValueStr) Then
+      maxValueDbl = Double.Parse(maxValueStr, locale.Current)
+
+    Else
+      tx_Maximum.BackgroundColour = colour.Red
+      anyError = True
+
+    End If
+
+    If rb_Results.Checked Then
+      applyOnTransac = False
+
+    ElseIf rb_Transactions.Checked Then
+      applyOnTransac = True
+
+    Else
+
+
+    End If
+
+    If anyError Then Return
+
+    Self.AddFilter(measureName, minValueDbl, maxValueDbl, applyOnTransac)
+
+    tx_Minimum.Text = ""
+    tx_Maximum.Text = ""
+
+    Return
+
+    End Sub
+    Public Function CanParse(v As string) As Boolean
+    Var d As Double
+    Var ok As Boolean
+    Try
+      d = Double.Parse(v)
+      ok = True
+    Catch e As RuntimeException
+      ok = False
+
+    End Try
+
+    Return ok
+    End Function
+    Sub tx_Minimum_TextChanged()
+    me.BackgroundColour = colour.White
+    End Sub
+    Sub tx_Maximum_TextChanged()
+    me.BackgroundColour = colour.White
+    End Sub
+    Public Sub AddFilter(prmMeasureName As string, prmMinimum As double, prmMaximum As double, prmUseTransctionFilter As Boolean)
+
+    Var tempFilter As clMeasureFilterSet = Self.SelectFilterSource(prmUseTransctionFilter)
+
+    If tempFilter.HasMeasure(prmMeasureName) Then
+      tempFilter.RemoveMeasure(prmMeasureName)
+
+    End If
+
+    tempFilter.AddRangeFilter(prmMeasureName, prmMinimum, prmMaximum)
+
+    Self.mSource.UpdateMeasureSelectionOnTransactions(prmMeasureName, tempFilter)
+
+    Self.AddFilterToUI(prmMeasureName, prmUseTransctionFilter)
+
+    RaiseEvent SelectionChanged(prmMeasureName)
+
+    End Sub
+    Public Sub RemoveFilter(prmMeasureName As string)
+    End Sub
+    Public Property mResultsFilters As clMeasureFilterSet
+    Public Sub AddFilterToUI(prmSelectedMeasure As string, prmUseTransctionFilter As Boolean)
+    Var temp() As clMeasureFilter
+
+    temp.AppendAll(Self.mTransactionFilters.Filters())
+
+    temp.AppendAll(Self.mResultsFilters.Filters())
+
+    If temp.Count = 0 Then
+      lb_Selections.RemoveAllRows()
+      Return
+
+    End If
+
+    temp = clMeasureFilter.SortByName(temp)
+
+    Var lastUsedRow As Integer
+
+    For i As Integer = 0 To temp.LastIndex
+      If i < lb_Selections.RowCount Then
+        lb_Selections.SetCellText(i, 0, temp[i].ToString())
+        lb_Selections.SetRowTag(i, temp[i])
+
+      Else
+        Var idx As Integer = lb_Selections.AddRow(temp[i].ToString())
+        lb_Selections.SetRowTag(i, temp[i])
+
+      End If
+
+    Next
+
+    return
+
+    End Sub
+    Public Function SelectFilterSource(prmUseTransctionFilter As Boolean) As clMeasureFilterSet
+
+    If prmUseTransctionFilter Then
+      Return Self.mTransactionFilters
+
+    Else
+      Return Self.mResultsFilters
+
+    End If
+
+    End Function
+    Sub rb_Transactions_CheckedChanged()
+    If Me.Checked Then CoodinateButtons(me)
+    End Sub
+    Sub rb_Results_CheckedChanged()
+    If Me.Checked Then CoodinateButtons(me)
+    End Sub
+    Public Sub CoodinateButtons(prmCheckedButton As RadioButton)
+    If rb_Results = prmCheckedButton Then
+      rb_Transactions.Checked = False
+
+    End If
+
+    If rb_Transactions = prmCheckedButton Then
+      rb_Results.Checked = False
+
+    End If
+
+    End Sub
+    Event SelectionChanged(Measure As string)
 End Class
