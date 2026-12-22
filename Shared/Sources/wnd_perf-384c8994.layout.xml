@@ -1,0 +1,6 @@
+<Window width="344" height="80" title="Last refresh" resizeable="false" hasResizeButton="false" minimisable="false" maximisable="false" fullScreen="false" backgroundColour="1040187391" hasBackgroundColour="true" platform="macos">
+  <Label name="Label1" x="20" y="8" width="176" height="32" text="Number of rows returned:" />
+  <Label name="Label2" x="20" y="40" width="160" height="32" text="Processing time:" />
+  <Label name="lbl_nbRows" x="212" y="8" width="80" height="32" text="Label1" />
+  <Label name="lbl_exec" x="212" y="40" width="120" height="32" text="Label2" />
+</Window>

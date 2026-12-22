@@ -3,7 +3,9 @@ Public Class TestDatatableFilters Inherits TestCase
     Assert.True(True)
       End Sub
     Public Sub Test_Filter_001()
-
+    #
+    # Test on one dimension, one value
+    #
     Var src As clSerieDataTable = TestHelpers.GetTable1()
 
     Var exptemp As String = "Country=France"
@@ -42,7 +44,9 @@ Public Class TestDatatableFilters Inherits TestCase
 
     End Sub
     Public Sub Test_Filter_002()
-
+    #
+    # Test on one dimension, two values
+    #
     Var src As clSerieDataTable = TestHelpers.GetTable1()
 
     Var exptemp As String = "Country=France,..."
@@ -64,7 +68,9 @@ Public Class TestDatatableFilters Inherits TestCase
 
     End Sub
     Public Sub Test_Filter_003()
-
+    #
+    # Test on one measure, in range
+    #
     Var src As clSerieDataTable = TestHelpers.GetTable1()
 
     Var exptemp As String = "200 <= Sales <= 230"
@@ -103,7 +109,9 @@ Public Class TestDatatableFilters Inherits TestCase
 
     End Sub
     Public Sub Test_Filter_004()
-
+    #
+    # Test on one measure, below max
+    #
     Var src As clSerieDataTable = TestHelpers.GetTable1()
 
     Var exptemp As String = "Sales <= 120"
@@ -146,6 +154,9 @@ Public Class TestDatatableFilters Inherits TestCase
 
     End Sub
     Public Sub Test_Filter_005()
+    #
+    # Test on one measure, above min
+    #
 
     Var src As clSerieDataTable = TestHelpers.GetTable1()
 
@@ -181,7 +192,11 @@ Public Class TestDatatableFilters Inherits TestCase
 
     End Sub
     Public Sub Test_Filter_006()
-
+    #
+    # Test on 
+    # - one measure, In range
+    # - one dimension, one value
+    #
     Var src As clSerieDataTable = TestHelpers.GetTable1()
 
     Var exptemp1 As String = "100 <= Sales <= 200"

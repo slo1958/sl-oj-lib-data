@@ -341,7 +341,7 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Return Self.DataStore[prmElementIndex]
     End Function
-    Public Property DataStore() As double
+    Protected Property DataStore() As double
     Public Sub AppendItem(prmValue As object)
 
     If prmValue = Nothing Then
@@ -399,4 +399,11 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     Next
 
     End Sub
+    Protected Property mUoM As String
+    Public Sub SetUoM(prmUoM As string)
+    self.mUoM = prmUoM
+    End Sub
+    Public Function UoM() As string
+    return self.mUoM 
+    End Function
 End Class

@@ -324,4 +324,20 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     self.mFilterEnabledFlag = prmValue
     End Sub
     Protected Property mFilterEnabledFlag As boolean
+    Public Function PopulationCount() As integer
+    Var counter As Integer
+
+    If Self.DataStore.Count = 0 Then
+
+      Return 0
+
+    End If
+
+    For i As Integer = 0 To Self.DataStore.LastIndex
+      If Self.DataStore[i] Then counter += 1
+
+    Next
+
+    Return counter
+    End Function
 End Class

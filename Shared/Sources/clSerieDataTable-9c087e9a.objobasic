@@ -538,7 +538,15 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End If
 
+    Var tmp As Integer = Self.cachedRowFilter.PopulationCount()
 
+    mdHelpers.DataLibLogs().WriteInformation(currentmethodname() _
+      , cstPrepareFiltersResults _
+      , Self.Name() _
+      , Self.cachedRowFilter.Name() _
+      , tmp.ToString() _
+      , seriesToUse.Count.ToString() _
+      )
 
     Return
 
@@ -553,6 +561,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Public Function AppendRowFilterByValues(prmSourceData As clAbstractDataSerie, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
 
     Var tmpName As String
+
+    Var rowScanned As Integer
+    Var rowSelected As Integer
 
     If prmValues.Count = 0 Then
       Return
@@ -602,6 +613,13 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     prmMaskSerie.SetFilterEnableFlag(True)
 
     Self.mLastInsertedFilterName = prmMaskSerie.Name()
+
+    mdHelpers.DataLibLogs().WriteMessage(currentmethodname() _
+      , cstAddingRowFilter _
+      , self.Name() _
+      , prmMaskSerie.Name() _
+      , prmMaskSerie.PopulationCount().ToString() _
+      )
 
     Return
     End Sub
@@ -655,7 +673,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Return True
     End Function
-    Public Function internal_InsertDataSerie(prmIndex As integer, prmDataSerie As clAbstractDataSerie) As Boolean
+    Protected Function internal_InsertDataSerie(prmIndex As integer, prmDataSerie As clAbstractDataSerie) As Boolean
     Var tempName As String = prmDataSerie.Name()
 
     If Not internal_ValidateSerieName(tempName) Then Return False
@@ -695,7 +713,8 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End If
 
-    Self.mUserMaskDataSeries.RemoveAt(tmpSerieIndex)
+
+    Self.internal_RemoveFilter(tmpSerieIndex)
 
     Return
 
@@ -743,9 +762,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     ## Remove all optional masking data serie. The default serie is unaffected
     Public Sub RemoveRowFilter(prmSerieIndex As integer)
 
-    Self.ResetCachedFilter()
-
-    Self.mUserMaskDataSeries.RemoveAt(prmSerieIndex)
+    Self.internal_RemoveFilter(prmSerieIndex)
 
     Return
 
@@ -815,4 +832,23 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Function
+  Public Const cstPrepareFiltersResults As string = "Population count for [%0].[%1] returned %2 row(s) using %3 filter(s)"
+  Public Const cstAddingRowFilter As string = "Adding row filter on [%0].[%1], %2 element(s) selected."
+    Protected Sub internal_RemoveFilter(prmSerieIndex As integer)
+
+    Var nameToReport As String = Self.mUserMaskDataSeries[prmSerieIndex].Name()
+
+    Self.ResetCachedFilter()
+
+    Self.mUserMaskDataSeries.RemoveAt(prmSerieIndex)
+
+    mdHelpers.DataLibLogs().WriteInformation(currentmethodname() _
+      , cstRemovingRowFilter _
+      , Self.Name() _
+      , nameToReport _
+      )
+
+    Return
+    End Sub
+  Public Const cstRemovingRowFilter As string = "Removing row filter on [%0].[%1]"
 End Class

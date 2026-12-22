@@ -22,6 +22,8 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
 
     If tmpFilterIndex >= 0 Then Self.mSourceTable.RemoveRowFilter(tmpFilterIndex)
 
+    If prmSelection = Nothing Then Return
+
     Var tempFilter As clMeasureFilter = prmSelection.FindMeasure(prmMeasure)
 
     If tempFilter = Nothing Then Return
@@ -112,4 +114,13 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
     Self.mTransactionMeasureFilter = New Dictionary
 
     End Constructor
+    Public Function GetMeasureUoM(prmMeasure As string) As string
+    Var s As clDoubleDataSerie = clDoubleDataSerie(Self.mSourceTable.DataSerie(prmMeasure))
+
+    If s = Nothing Then Return ""
+
+    Return s.UoM()
+
+
+    End Function
 End Class

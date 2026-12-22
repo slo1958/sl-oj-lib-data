@@ -8,10 +8,10 @@ Public Class clMeasureFilter
     Return(Self.mMinimum <= prmValue) And (prmValue <= Self.mMaximum)
 
     End Function
-    Public Constructor(prmMeasureName As string, prmSetNumber As integer)
+    Public Constructor(prmMeasureName As string, prmFilterSetNumber As integer)
 
     Self.mMeasure = prmMeasureName
-    Self.mSetNumber = prmSetNumber
+    Self.mFilterSetNumber = prmFilterSetNumber
 
     Self.mMinimum = -Double.Infinity
     Self.mMaximum = Double.Infinity
@@ -43,7 +43,7 @@ Public Class clMeasureFilter
     End Sub
     Public Override Function ToString() As string
 
-    Return BuildFilterName(mmeasure, mMinimum, mMaximum, msetNumber).Join(" ")
+    Return BuildFilterName(mmeasure, mMinimum, mMaximum, mFilterSetNumber).Join(" ")
 
 
     End Function
@@ -76,10 +76,10 @@ Public Class clMeasureFilter
 
 
     End Function
-    Private Property mSetNumber As integer
-    Public Function SetNumber() As integer
+    Private Property mFilterSetNumber As integer
+    Public Function FilterSetNumber() As integer
 
-    Return mSetNumber
+    Return mFilterSetNumber
 
     End Function
     Public Function Minimum() As Double
@@ -117,13 +117,13 @@ Public Class clMeasureFilter
     End Function
     Public Function SortKey() As string
 
-    return self.mMeasure+"-"+self.mSetNumber.ToString()
+    return self.mMeasure+"-"+self.mFilterSetNumber.ToString()
     End Function
     Public Const cstTransactionSet As Integer = 1
     Public Const cstResultsSet As Integer = 2
     Public Function ToStringArray() As string()
 
-    Return BuildFilterName(mmeasure, mMinimum, mMaximum, msetNumber)
+    Return BuildFilterName(mmeasure, mMinimum, mMaximum, mFiltersetNumber)
 
 
     End Function

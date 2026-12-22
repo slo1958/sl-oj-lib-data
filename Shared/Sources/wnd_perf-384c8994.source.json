@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "wnd_perf",
+  "Id": "384c8994-bd63-428c-bca7-0982829b356c",
+  "Kind": "Window",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "UI Based filters",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "wnd_perf-384c8994.objobasic",
+  "LayoutFile": "wnd_perf-384c8994.layout.xml",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

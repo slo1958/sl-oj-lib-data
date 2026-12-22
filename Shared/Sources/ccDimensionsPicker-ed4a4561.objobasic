@@ -45,18 +45,23 @@ Public Class ccDimensionsPicker Inherits ContainerControl
 
     Var temp As Integer = lb_DimList.SelectedRowIndex
 
-    If temp >= 0 And temp < lb_DimList.RowCount Then DimenionsSelectionChanged(temp)
+    If temp >= 0 And temp < lb_DimList.RowCount Then
 
+      Var dimName As String = lb_DimList.CellTextAt(temp, 0)
+
+      DimenionsSelectionChanged(dimName)
+
+    End If
     Return
     End Sub
-    Public Sub DimenionsSelectionChanged(prmSelectedRow As integer)
+    Public Sub DimenionsSelectionChanged(prmDimensionName As string)
 
-    Var dimName As String = lb_DimList.CellTextAt(prmselectedRow, 0)
+    Self.mCurrentDimension = prmDimensionName
 
-    lb_DimValues.SetHeaderText(0, dimName)
+    lb_DimValues.SetHeaderText(0, prmDimensionName)
     lb_DimValues.RemoveAllRows()
 
-    For Each s As String In Self.mSource.GetValuesForDimension(dimName)
+    For Each s As String In Self.mSource.GetValuesForDimension(prmDimensionName)
       lb_DimValues.AddRow(s)
 
     Next
@@ -238,6 +243,8 @@ Public Class ccDimensionsPicker Inherits ContainerControl
     If Self.mSelection.IsSelected(CurDim, CurVal) Then
       Self.RemoveSelection(CurDim, CurVal)
 
+      If CurDim <> Self.mCurrentDimension Then DimenionsSelectionChanged(Self.mCurrentDimension)
+
     End If
 
     End Sub
@@ -278,6 +285,7 @@ Public Class ccDimensionsPicker Inherits ContainerControl
       Var tmp As String = Me.HeaderText(column)
       g.FontName = Me.FontName
       g.FontSize = Me.FontSize
+      g.DrawingColour = ThemeColours.LabelText
       g.Bold = True
 
       g.DrawText(tmp, x, y)
@@ -289,10 +297,12 @@ Public Class ccDimensionsPicker Inherits ContainerControl
       Var tmp As String = Me.HeaderText(column)
       g.FontName = Me.FontName
       g.FontSize = Me.FontSize
+      g.DrawingColour = ThemeColours.LabelText
       g.Bold = True
 
       g.DrawText(tmp, x, y)
       Return True
 
       End Function
+      Public Property mCurrentDimension As string
 End Class

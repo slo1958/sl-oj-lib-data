@@ -58,11 +58,21 @@ Public Class ccMeasureFilter Inherits ContainerControl
     Public Sub MeasureSelectionChanged(prmselectedRow As integer)
     Var measureName As String = lb_Measurelist.CellTextAt(prmselectedRow, 0)
 
-    lb_selMeasure.Text =measureName
+    Var measureUoM As String = mSource.GetMeasureUoM(measureName)
+
+    If measureUoM.Length = 0 Then
+      lb_selMeasure.Text = measureName
+
+    Else
+      lb_selMeasure.Text = measureName + " (" + measureUoM + ")"
+
+    End If
+
+    Self.mCurrentMeasure = measureName
     End Sub
     Sub btn_add_Pressed()
 
-    Var measureName As String = lb_selMeasure.Text
+    Var measureName As String = Self.mCurrentMeasure
 
     Var minValueStr As String = tx_Minimum.Text.Trim()
     Var maxValueStr As String = tx_Maximum.Text.Trim()
@@ -138,10 +148,11 @@ Public Class ccMeasureFilter Inherits ContainerControl
     Return ok
     End Function
     Sub tx_Minimum_TextChanged()
-    me.BackgroundColour = colour.White
+    Me.BackgroundColour = Self.mNormalBackgroundColor
+
     End Sub
     Sub tx_Maximum_TextChanged()
-    me.BackgroundColour = colour.White
+    me.BackgroundColour = Self.mNormalBackgroundColor
     End Sub
     Public Sub AddFilter(prmMeasureName As string, prmMinimum As double, prmMaximum As double, prmUseTransctionFilter As Boolean)
 
@@ -156,15 +167,27 @@ Public Class ccMeasureFilter Inherits ContainerControl
 
     Self.mSource.UpdateMeasureSelectionOnTransactions(prmMeasureName, tempFilter)
 
-    Self.AddFilterToUI(prmMeasureName, prmUseTransctionFilter)
+    Self.RefreshFilterUI()
+
+    #Self.AddFilterToUI(prmMeasureName, prmUseTransctionFilter)
 
     RaiseEvent SelectionChanged(prmMeasureName)
 
     End Sub
-    Public Sub RemoveFilter(prmMeasureName As string)
+    Public Sub RemoveFilter(prmMeasureName As string, prmUseTransctionFilter As Boolean)
+
+    Var selectionSource As clMeasureFilterSet = Self.SelectFilterSource(prmUseTransctionFilter)
+
+    selectionSource.RemoveMeasure(prmMeasureName)
+
+    Self.mSource.UpdateMeasureSelectionOnTransactions(prmMeasureName, Nothing)
+
+    Self.RefreshFilterUI()
+
+    RaiseEvent SelectionChanged(prmMeasureName)
     End Sub
     Public Property mResultsFilters As clMeasureFilterSet
-    Public Sub AddFilterToUI(prmSelectedMeasure As string, prmUseTransctionFilter As Boolean)
+    Public Sub AddFilterToUI(prmSelectedMeasure As string, aaaprmUseTransctionFilter As Boolean)
     Var temp() As clMeasureFilter
 
     temp.AppendAll(Self.mTransactionFilters.Filters())
@@ -227,4 +250,73 @@ Public Class ccMeasureFilter Inherits ContainerControl
 
     End Sub
     Event SelectionChanged(Measure As string)
+      Public Property mNormalBackgroundColor As colour
+      Event Opening()
+      Self.mNormalBackgroundColor = tx_Maximum.BackgroundColour
+
+      RaiseEvent Opening()
+
+      End Event
+      Event Opening()
+        Public Property mCurrentMeasure As String
+        Sub btn_remove_Pressed()
+
+        Var selectedIndex As Integer = lb_Selections.SelectedRowIndex
+        Var selectedMeasureInfo As clMeasureFilter
+
+
+        If selectedIndex < 0 Then Return
+
+        selectedMeasureInfo = clMeasureFilter(lb_Selections.RowTag(selectedIndex))
+
+        Self.RemoveFilter(selectedMeasureInfo.MeasureName(), selectedMeasureInfo.FilterSetNumber() = clMeasureFilter.cstTransactionSet)
+
+
+        End Sub
+        Public Function SelectFilterSource(prmFilterSetNumber As integer) As clMeasureFilterSet
+
+        If prmFilterSetNumber = clMeasureFilter.cstResultsSet Then Return Self.mResultsFilters
+        If prmFilterSetNumber = clMeasureFilter.cstTransactionSet Then Return Self.mTransactionFilters
+
+        Return Nothing
+
+        End Function
+        Public Sub RefreshFilterUI()
+        Var temp() As clMeasureFilter
+
+        temp.AppendAll(Self.mTransactionFilters.Filters())
+
+        temp.AppendAll(Self.mResultsFilters.Filters())
+
+        If temp.Count = 0 Then
+          lb_Selections.RemoveAllRows()
+          Return
+
+        End If
+
+        temp = clMeasureFilter.SortByName(temp)
+
+        Var lastUsedRow As Integer
+
+        For i As Integer = 0 To temp.LastIndex
+          If i < lb_Selections.RowCount Then
+            lb_Selections.SetCellText(i, 0, temp[i].ToString())
+            lb_Selections.SetRowTag(i, temp[i])
+
+          Else
+            Var idx As Integer = lb_Selections.AddRow(temp[i].ToString())
+            lb_Selections.SetRowTag(i, temp[i])
+
+          End If
+
+        Next
+
+        While lb_Selections.RowCount > temp.Count
+          lb_Selections.RemoveRow(lb_selections.RowCount - 1)
+
+        Wend
+
+        Return
+
+        End Sub
 End Class

@@ -1,0 +1,10 @@
+Public Class wnd_perf Inherits Window
+
+    Public Sub Configure(prmExecTime As double, prmRows As integer)
+
+    Self.lbl_exec.Text = prmExecTime.ToString("###0.000") + " secs"
+    Self.lbl_nbRows.Text = prmRows.ToString()
+    Self.ShowModal(False)
+
+    End Sub
+End Class
