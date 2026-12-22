@@ -41,17 +41,23 @@ Public Class HierarchicalListBox Inherits Listbox
 
     Var obj As Object = Super.RowTag(prmParentRowIndex)
 
-    Var parentValue As String = Self.CellTextAt(prmParentRowIndex, 0)
+    Var parentValueInListbox As String = Self.CellTextAt(prmParentRowIndex, 0)
+    Var parentValueInObject As String
+
     Var c As clHierarchicalListboxRowTag
 
     If obj = Nothing Then
-      c = New clHierarchicalListboxRowTag(parentValue, "")
+      c = New clHierarchicalListboxRowTag(parentValueInListbox, "")
 
     ElseIf obj IsA clHierarchicalListboxRowTag Then
       c = clHierarchicalListboxRowTag(obj)
+      parentValueInObject = c.ParentLabel
+      If parentValueInListbox <> ParentValueInObject Then
+        Throw New RuntimeException("SyncError/RemoveRowChild: LB=" + parentValueInListbox + "<> OBJ=" + ParentValueInObject)
+      End If
 
     Else
-      c = New clHierarchicalListboxRowTag(parentValue, "")
+      c = New clHierarchicalListboxRowTag(parentValueInObject, "")
       c.UserRowTag = obj
 
     End If
@@ -65,10 +71,11 @@ Public Class HierarchicalListBox Inherits Listbox
 
     If c.IsExpanded Then
       Me.InsertRow(prmParentRowIndex + 1, [prmChildValue])
-      Super.SetRowTag(prmParentRowIndex + 1, New clHierarchicalListboxRowTag(parentValue, ""))
+      #Super.SetRowTag(prmParentRowIndex + 1, New clHierarchicalListboxRowTag(parentValue, prmChildValue))
 
       For i As Integer = 0 To c.Children.LastIndex
         Me.SetCellText(prmParentRowIndex + i + 1, 0, c.Children[i])
+        Super.SetRowTag(prmParentRowIndex + i + 1, New clHierarchicalListboxRowTag(parentValueInObject, c.Children[i]))
       Next
 
     End If
@@ -359,12 +366,20 @@ Public Class HierarchicalListBox Inherits Listbox
 
           Var obj As Object = Super.RowTag(prmParentRowIndex)
 
+          Var parentValueInListbox As String = Self.CellTextAt(prmParentRowIndex, 0)
+          Var ParentValueInObject As String
+
           Var c As clHierarchicalListboxRowTag
+
 
           If obj = Nothing Then Return
 
           If obj IsA clHierarchicalListboxRowTag Then
             c = clHierarchicalListboxRowTag(obj)
+            ParentValueInObject = c.ParentLabel
+            If parentValueInListbox <> ParentValueInObject Then
+              Throw New RuntimeException("SyncError/RemoveRowChild: LB=" + parentValueInListbox + "<> OBJ=" + ParentValueInObject)
+            End If
           Else
             Return
 
@@ -387,6 +402,7 @@ Public Class HierarchicalListBox Inherits Listbox
           Else # refresh children
             For i As Integer = 0 To c.Children.LastIndex
               Me.SetCellText(prmParentRowIndex + i + 1, 0, c.Children[i])
+              Super.SetRowTag(prmParentRowIndex + i + 1, New clHierarchicalListboxRowTag(ParentValueInObject, c.Children[i]))
             Next
 
           End If
