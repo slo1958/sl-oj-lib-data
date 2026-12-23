@@ -403,7 +403,7 @@ Public Class clLogManager Implements itfLogWriter
     # - name of the task
     #
     # Returns:
-    # (nothing)
+    # - execution time
     #
     Var tmp As Internals.clTaskTimer = Internals.clTaskTimer(RunningTasks.Lookup(prmTaskID, Nothing))
 
