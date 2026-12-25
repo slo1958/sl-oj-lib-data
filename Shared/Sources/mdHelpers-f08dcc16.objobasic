@@ -120,10 +120,11 @@ Public Module mdHelpers
       Return New clDateDataSerie(prmColumnName)
 
     Else
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteError(cstDomainDataSerieFactory _
+        , CurrentMethodName() _
         , cstUnrecognonizeColumnType _
-        , prmColumnType _
-        , prmColumnName _
+        , [prmColumnType _
+        , prmColumnName] _
         )
       Return Nothing
 
@@ -143,4 +144,5 @@ Public Const cstUnrecognonizeColumnType As string = "Unrecognized type [%0] for 
   Return col
 
   End Function
+Public Const cstDomainDataSerieFactory As string = "libdata.dataseriefactory"
 End Module

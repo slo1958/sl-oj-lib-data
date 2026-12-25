@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "LibraryInformation_lib_logging",
+  "Id": "9f56471b-b37b-4e42-892a-ed37ad9f66e9",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-logging",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "LibraryInformation_lib_logging-9f56471b.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

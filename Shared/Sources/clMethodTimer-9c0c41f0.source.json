@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clMethodTimer",
+  "Id": "9c0c41f0-7e86-491a-978d-28337bfdb2cb",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-logging",
+  "ParentModule": "Internals",
+  "ParentModuleId": "c60e2898-6ceb-4b5d-a83d-38d4197645b7",
+  "AvailableInDesigner": false,
+  "CodeFile": "clMethodTimer-9c0c41f0.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

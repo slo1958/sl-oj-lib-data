@@ -1,7 +1,7 @@
 {
   "Version": 8,
   "Name": "clExternalListboxPerfWriter",
-  "Id": "f44eaff0-c564-4b1b-b115-5e01e73eb34f",
+  "Id": "d4254bc1-fe75-4336-9464-3a2f17eb81c9",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clExternalListboxPerfWriter-f44eaff0.objobasic",
+  "CodeFile": "clExternalListboxPerfWriter-d4254bc1.objobasic",
   "LayoutFile": "",
   "Notes": [
     {

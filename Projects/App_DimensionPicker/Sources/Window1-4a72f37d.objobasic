@@ -126,10 +126,9 @@ Class Window1 Inherits Window Implements itfCSVLineSorter
 
     exectime = mdHelpers.DataLibLogs().EndTask(execmethod)
 
-    mdHelpers.DataLibLogs().WriteInformation(currentmethodname() _
+    mdHelpers.DataLibLogs().WriteInformation("Demo", currentmethodname() _
       , cstRefreshExecution _
-      , exectime.ToString() _
-      , lbTable.RowCount.ToString() _
+      , [exectime.ToString(), lbTable.RowCount.ToString()] _
       )
 
     Self.LastExecutionTime = exectime

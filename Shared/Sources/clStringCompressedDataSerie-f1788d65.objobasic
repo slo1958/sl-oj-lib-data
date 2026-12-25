@@ -115,11 +115,12 @@ Public Class clStringCompressedDataSerie Inherits clAbstractDataSerie
 
     Catch excep As RuntimeException
 
-      mdHelpers.DataLibLogs().WriteWarning(CurrentmethodName() _
+      mdHelpers.DataLibLogs().WriteWarning(cstDomainDataSerie _
+        , CurrentmethodName() _
         , cstCannotCastValue _
-        , prmValue.ToString() _
+        , [prmValue.ToString() _
         , Self.Name() _
-        , excep.Message)
+        , excep.Message])
 
     End Try
 

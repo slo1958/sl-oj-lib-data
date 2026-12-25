@@ -38,4 +38,77 @@ Private Const cDefaultExitCode As Integer = -1
 Public Const cstPerfEndTask As String = "EndTask"
 Public Const cstPerfMethodCalls As String = "MethodCalls"
 Private Const cstMsgMethodStatisticsMilliSeconds As String = " Method %0 called %1 time(s), total execution time %2 second(s), average %3 millisecond(s)."
+Public Const cstStatisticsDomain As string = "Statistics"
+Public Const cstSummaryDomain As string = "Summary"
+Public Const cstLogManagerDomain As string = "LogManager"
+  Public Enum Severity
+      Message
+      Information
+      Warning
+      Error
+      FatalError
+      Debug
+      Statistics
+      Summary
+  End Enum
+  Public Function SeverityToString(prmSeverity As Severity) As string
+
+  Select Case prmSeverity
+
+    Case Severity.Message
+      Return cstSeverityMessage
+
+    Case Severity.Information
+      Return cstSeverityInformation
+
+    Case Severity.Warning
+      Return cstSeverityWarning
+
+    Case Severity.Error
+      Return cstSeverityError
+
+    Case Severity.FatalError
+      Return cstSeverityFatalError
+
+    Case Severity.Debug
+      Return cstSeverityDebug
+
+    Case Severity.Statistics
+      Return cstSeverityStatistics
+
+    Case Severity.Summary
+      Return cstSeveritySummary
+
+  End Select
+  End Function
+  Public Function StringToSeverity(prmSeverity As String) As Severity
+
+  Select Case prmSeverity
+
+    Case cstSeverityMessage
+      Return Severity.Message
+
+    Case cstSeverityInformation
+      Return Severity.Information
+
+    Case cstSeverityWarning
+      Return Severity.Warning
+
+    Case cstSeverityError
+      Return Severity.Error
+
+    Case cstSeverityFatalError
+      Return Severity.FatalError
+
+    Case cstSeverityDebug
+      Return Severity.Debug
+
+    Case cstSeverityStatistics
+      Return Severity.Statistics
+
+    Case cstSeveritySummary
+      Return Severity.Summary
+
+  End Select
+  End Function
 End Module

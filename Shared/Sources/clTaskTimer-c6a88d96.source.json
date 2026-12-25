@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clTaskTimer",
+  "Id": "c6a88d96-1850-44e1-b687-5596cc52fc7d",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-logging",
+  "ParentModule": "Internals",
+  "ParentModuleId": "c60e2898-6ceb-4b5d-a83d-38d4197645b7",
+  "AvailableInDesigner": false,
+  "CodeFile": "clTaskTimer-c6a88d96.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

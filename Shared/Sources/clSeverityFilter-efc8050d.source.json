@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "clSeverityFilter",
+  "Id": "efc8050d-7de2-467d-ab21-17818acaf8ce",
+  "Kind": "Class",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "Used-Libraries/sl-oj-lib-logging",
+  "ParentModule": "Internals",
+  "ParentModuleId": "c60e2898-6ceb-4b5d-a83d-38d4197645b7",
+  "AvailableInDesigner": false,
+  "CodeFile": "clSeverityFilter-efc8050d.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

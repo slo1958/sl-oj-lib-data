@@ -2,10 +2,11 @@ Public Class clVirtualDataTable Inherits clSerieDataTable
 
     Public Override Sub AppendColumn(prmFieldDefinition As clDataField)
 
-    mdHelpers.DataLibLogs().WriteError(currentmethodname() _
+    mdHelpers.DataLibLogs().WriteError(cstDomainVirtualDataTable _
+      , currentmethodname() _
       , cstCannotUpdateStructure _
-      , Self.Name() _
-      , prmFieldDefinition.Name() _
+      , [Self.Name() _
+      , prmFieldDefinition.Name()] _
       )
 
     Return
@@ -128,10 +129,11 @@ Public Class clVirtualDataTable Inherits clSerieDataTable
       Var sourceColumnIndex As Integer = prmSourceTable.ColumnIndex(sourceField)
 
       If sourceColumnIndex < 0 Then
-        mdHelpers.DataLibLogs().WriteWarning(currentmethodname() _
+        mdHelpers.DataLibLogs().WriteWarning(cstDomainVirtualDataTable _
+          , currentmethodname() _
           , cstColumnNotFound _
-          , sourceField _
-          , prmSourceTable.Name() _
+          , [sourceField _
+          , prmSourceTable.Name()] _
           )
       Else
         results.mDataSeries.Append(prmSourceTable.mDataSeries[sourceColumnIndex])
@@ -155,4 +157,5 @@ Public Class clVirtualDataTable Inherits clSerieDataTable
     Return
 
     End Function
+  Public Const cstDomainVirtualDataTable As string = "libdata.virtualdatatable"
 End Class

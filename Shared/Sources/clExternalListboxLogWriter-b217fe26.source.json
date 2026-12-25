@@ -1,7 +1,7 @@
 {
   "Version": 8,
-  "Name": "ListBoxLogWriter",
-  "Id": "31e23638-11c1-4657-8d4d-8a388f43b4f4",
+  "Name": "clExternalListboxLogWriter",
+  "Id": "b217fe26-f04b-4926-a53b-0c6c7926fa5e",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,12 +9,12 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "ListBoxLogWriter-31e23638.objobasic",
+  "CodeFile": "clExternalListboxLogWriter-b217fe26.objobasic",
   "LayoutFile": "",
   "Notes": [
     {
       "Name": "About",
-      "Content": "This logWriter is a subclass of the Listbox",
+      "Content": "This LogWriter uses an existing listbox to display message. It is not a subclass of Listbox.",
       "IsPreviewMode": false
     }
   ],

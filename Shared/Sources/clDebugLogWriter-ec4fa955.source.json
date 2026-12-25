@@ -1,7 +1,7 @@
 {
   "Version": 8,
-  "Name": "clTextFileLogWriter",
-  "Id": "19443b70-d71d-435e-ac66-864d8a578881",
+  "Name": "clDebugLogWriter",
+  "Id": "ec4fa955-b1a3-4f07-9683-5694f95d8cbd",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clTextFileLogWriter-19443b70.objobasic",
+  "CodeFile": "clDebugLogWriter-ec4fa955.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

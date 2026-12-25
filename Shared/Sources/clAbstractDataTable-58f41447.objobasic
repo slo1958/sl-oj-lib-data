@@ -52,7 +52,7 @@ Public Abstract Class clAbstractDataTable
 
 
     End Sub
-    Public Abstract Sub ColumnIndex(prmColumnName As string)
+    Public Abstract Function ColumnIndex(prmColumnName As string) As integer
     Public Sub AppendFromTable(prmSourceTable As clAbstractDataTable)
     # 
     # This method get datarows from the source table, 

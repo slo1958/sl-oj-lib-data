@@ -46,10 +46,10 @@ Public Class clDataRow
 
     Catch dummy As RuntimeException
 
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteError(cstDomainDataRow _
+        , CurrentMethodName() _
         , cstErrIndexOutOfRange _
-        , prmColumnIndex.ToString() _
-        , dummy.Message _
+        , [prmColumnIndex.ToString(), dummy.Message] _
         )
 
     End Try
@@ -244,4 +244,5 @@ Public Class clDataRow
     Return Self.DataStructure.ColumnDisplayName(prmColumnIndex)
 
     End Function
+  Public Const cstDomainDataRow As string = "libdata.datarow"
 End Class

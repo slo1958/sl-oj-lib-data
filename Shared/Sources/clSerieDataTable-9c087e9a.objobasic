@@ -256,10 +256,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Var tmpSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
 
     If tmpSerieIndex < 0 Then
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteError(cstDomainSerieDataTable _
+        , CurrentMethodName() _
         , cstCannotFindMask _
-        , prmMaskSerieName _
-        , Self.mName _
+        , [prmMaskSerieName _
+        , Self.mName] _
         )
 
     End If
@@ -277,10 +278,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Var tmpSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
 
     If tmpSerieIndex < 0 Then
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteError(cstDomainSerieDataTable _
+        , CurrentMethodName() _
         , cstCannotFindMask _
-        , prmMaskSerieName _
-        , Self.mName _
+        , [prmMaskSerieName _
+        , Self.mName] _
         )
 
     End If
@@ -540,12 +542,13 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Var tmp As Integer = Self.cachedRowFilter.PopulationCount()
 
-    mdHelpers.DataLibLogs().WriteInformation(currentmethodname() _
+    mdHelpers.DataLibLogs().WriteInformation(cstDomainSerieDataTable _
+      , currentmethodname() _
       , cstPrepareFiltersResults _
-      , Self.Name() _
+      , [Self.Name() _
       , Self.cachedRowFilter.Name() _
       , tmp.ToString() _
-      , seriesToUse.Count.ToString() _
+      , seriesToUse.Count.ToString()] _
       )
 
     Return
@@ -614,11 +617,12 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Self.mLastInsertedFilterName = prmMaskSerie.Name()
 
-    mdHelpers.DataLibLogs().WriteMessage(currentmethodname() _
+    mdHelpers.DataLibLogs().WriteMessage(cstDomainSerieDataTable _
+      , currentmethodname() _
       , cstAddingRowFilter _
-      , self.Name() _
+      , [Self.Name() _
       , prmMaskSerie.Name() _
-      , prmMaskSerie.PopulationCount().ToString() _
+      , prmMaskSerie.PopulationCount().ToString()] _
       )
 
     Return
@@ -662,10 +666,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     If Self.ColumnIndex(tempName) >= 0 Then
 
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteError(cstDomainSerieDataTable _
+        , CurrentMethodName() _
         , cstErrFieldAlreadyDefined _
-        , tempName _
-        , Self.mName _
+        , [tempName _
+        , Self.mName] _
         )
 
       Return False
@@ -705,10 +710,11 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Var tmpSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
 
     If tmpSerieIndex < 0 Then
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteError(cstDomainSerieDataTable _
+        , CurrentMethodName() _
         , cstCannotFindMask _
-        , prmMaskSerieName _
-        , Self.mName _
+        , [prmMaskSerieName _
+        , Self.mName] _
         )
 
     End If
@@ -842,13 +848,15 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Self.mUserMaskDataSeries.RemoveAt(prmSerieIndex)
 
-    mdHelpers.DataLibLogs().WriteInformation(currentmethodname() _
+    mdHelpers.DataLibLogs().WriteInformation(cstDomainSerieDataTable _
+      , currentmethodname() _
       , cstRemovingRowFilter _
-      , Self.Name() _
-      , nameToReport _
+      , [Self.Name() _
+      , nameToReport] _
       )
 
     Return
     End Sub
   Public Const cstRemovingRowFilter As string = "Removing row filter on [%0].[%1]"
+  Public Const cstDomainSerieDataTable As string = "libdata.seriedatatable"
 End Class

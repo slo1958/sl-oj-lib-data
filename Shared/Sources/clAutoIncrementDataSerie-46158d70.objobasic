@@ -43,10 +43,10 @@ Public Class clAutoIncrementDataSerie Inherits clAbstractDataSerie
 
     # Cannot assign value to autoincrement dataserie
 
-    mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+    mdHelpers.DataLibLogs().WriteError(cstDomainDataSerie _
+      , CurrentMethodName() _
       , cstErrCannotUpdate _
-      , Self.Name() _
-      , prmValue.ToString() _
+      , [Self.Name(), prmValue.ToString()] _
       )
 
     Return

@@ -173,10 +173,11 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Var tempName As String = prmFieldDefinition.Name()
 
     If Self.mStructure.HasField(tempName) Then
-      mdHelpers.DataLibLogs().WriteError(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteError(cstDomainRowDataTable _
+        , CurrentMethodName() _
         , cstErrFieldAlreadyDefined _
-        , tempName _
-        , Self.mName _
+        , [tempName _
+        , Self.mName] _
         )
 
       Return
@@ -222,4 +223,5 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     End Sub
     Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
+  Public Const cstDomainRowDataTable As string = "libdata.rowdatatable"
 End Class

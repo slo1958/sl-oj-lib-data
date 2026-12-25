@@ -1,0 +1,19 @@
+Public Class clDebugLogWriter Implements lib_LogManager.itfLogWriter
+
+    Public Sub AddLogEntry(MessageSeverity As string, MessageDomain as string, MessageTime As string, MessageSource As string, MessageText As string)
+    # Part of the itfLogingWriter interface.
+
+    If MessageSource.Length > 0 Then
+
+      Print(MessageTime + ". " + MessageDomain + " " + MessageSeverity + " " + MessageText + " from " + MessageSource)
+
+    Else
+      Print(MessageTime + ". " + MessageDomain + " " + MessageSeverity + " " + MessageText)
+
+    End If
+
+
+    End Sub
+    Public Sub Reset()
+    End Sub
+End Class

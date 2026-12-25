@@ -139,4 +139,5 @@ Public Abstract Class clAbstractDataSerie Implements Iterable
     Return New clAbstractDataSerieIterator(Self)
 
       End Function
+  Public Const cstDomainDataSerie As string = "libdata.dataserie"
 End Class

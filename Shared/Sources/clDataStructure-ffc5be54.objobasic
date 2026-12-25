@@ -54,11 +54,10 @@ Public Class clDataStructure Implements Iterable
 
     Catch dummy As RuntimeException
 
-      mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteWarning(cstDomainDataStructure _
+        , CurrentMethodName() _
         , cstWngColumnIndexOutOfBound _
-        , prmColumnIndex.ToString() _
-        , self.mFieldsDefinition.LastIndex.ToString() _
-        , dummy.Message _
+        , [prmColumnIndex.ToString(), Self.mFieldsDefinition.LastIndex.ToString(), dummy.Message] _
         )
 
       Return Nothing
@@ -167,4 +166,5 @@ Public Class clDataStructure Implements Iterable
 
 
     End Function
+  Public Const cstDomainDataStructure As string = "libdata.datastructure"
 End Class

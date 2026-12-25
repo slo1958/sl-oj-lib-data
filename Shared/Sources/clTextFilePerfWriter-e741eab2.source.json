@@ -1,7 +1,7 @@
 {
   "Version": 8,
   "Name": "clTextFilePerfWriter",
-  "Id": "285781f0-6ebf-4943-8e2d-69619b3331b0",
+  "Id": "e741eab2-38f5-43f9-9cd3-1441a31ece75",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clTextFilePerfWriter-285781f0.objobasic",
+  "CodeFile": "clTextFilePerfWriter-e741eab2.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []
