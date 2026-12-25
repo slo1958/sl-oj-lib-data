@@ -1,7 +1,9 @@
 Public Class clDimensionSelectionSet
 
+    ## Return the name of the current dimension
     Public Function CurrentDimension() As string
-    return self.mcurrentDimension
+    Return Self.mCurrentDimension
+
     End Function
     Private Property mCurrentDimension As String
     Private Property mSelectionStore As Dictionary
@@ -9,6 +11,7 @@ Public Class clDimensionSelectionSet
     Self.mSelectionStore = New Dictionary
 
     End Constructor
+    ## Add a value to the list of selection values for the dimension passed as parameter
     Public Sub AddSelection(prmSelectedDimension As string, prmSelectedValue As string)
     Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
 
@@ -23,6 +26,7 @@ Public Class clDimensionSelectionSet
     Return
 
     End Sub
+    ## Return the list of selected values for the dimension passed as parameter
     Public Function SelectionForDimension(prmSelectedDimension As string) As string()
 
     Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
@@ -38,6 +42,7 @@ Public Class clDimensionSelectionSet
 
 
     End Function
+    ## Get list of dimensions for which a filter is defined
     Public Function Dimensions() As string()
     Var temp() As String = Self.mSelectionStore.Keys
 
@@ -46,6 +51,7 @@ Public Class clDimensionSelectionSet
     Return temp
 
     End Function
+    ## Located the clDimensionSelection object for the dimension passed as parameter
     Public Function FindDimension(prmSelectedDimension As string) As clDimensionSelection
     If Self.mSelectionStore.HasKey(prmSelectedDimension) Then
       Return Self.mSelectionStore.Value(prmSelectedDimension)
@@ -55,7 +61,8 @@ Public Class clDimensionSelectionSet
     Return Nothing
 
     End Function
-    Public Sub SetMode(prmSelectedDimension As string, prmInclude As Boolean)
+    ## Set the inclusion mode of the  dimension passed as parameter
+    Public Sub SetIncludeMode(prmSelectedDimension As string, prmInclude As Boolean)
 
     Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
 
@@ -65,6 +72,7 @@ Public Class clDimensionSelectionSet
 
 
     End Sub
+    ## Check if the value is in the list of selected values of  the dimension passed as parameter
     Public Function IsSelected(prmSelectedDimension As string, prmSelectedValue As string) As Boolean
 
     Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
@@ -74,6 +82,7 @@ Public Class clDimensionSelectionSet
     Return temp.HasValue(prmSelectedValue)
 
     End Function
+    ## Remove the value from the list of selection values for the dimension passed as parameter
     Public Sub RemoveSelection(prmSelectedDimension As string, prmSelectedValue As string)
     Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
 
@@ -84,4 +93,15 @@ Public Class clDimensionSelectionSet
     Return
 
     End Sub
+    ## Set the inclusion mode of the dimension passed as parameter
+    Public Function IncludeMode(prmSelectedDimension As string) As Boolean
+
+    Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
+
+    If temp = Nothing Then Return False
+
+    Return temp.IncludeMode()
+
+
+    End Function
 End Class
