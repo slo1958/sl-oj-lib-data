@@ -1,5 +1,6 @@
 Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasuresProvider
 
+    ## Returns the list of measures available in the linked data table. Measures are clDoubleDataSerie
     Public Function GetMeasures() As string()
     Var temp() As String
 
@@ -16,6 +17,7 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
     Return temp
 
     End Function
+    ## Update the selection filters of the linked data table for the selected measure
     Public Sub UpdateMeasureSelectionOnTransactions(prmMeasure As string, prmSelection As clMeasureFilterSet)
 
     Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmMeasure)
@@ -34,11 +36,13 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
     Return
 
     End Sub
+    ## Update the selection filters of the results data table for the selected measures
     Public Sub UpdateMeasureSelectionOnResults(prmMeasure As string, prmSelection As clMeasureFilterSet)
     Pragma todo "implementation update selection on results"
     Pragma unused prmMeasure, prmSelection
 
     End Sub
+    ## Returns the list of dimensions available in the linked data table. Dimensions are clStringDataSerie
     Public Function GetDimensions() As string()
     Var temp() As String
 
@@ -58,6 +62,7 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
 
 
     End Function
+    ## Get all the values for the selected dimensions. The method uses GetDistinct() which uses  filtered rows.
     Public Function GetValuesForDimension(prmDimension As string) As string()
     # 
     # We need to use the filters, so we cannot just request distinct values from the dataSerie()
@@ -86,6 +91,7 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
 
 
     End Function
+    ## Update the selection filters of the linked data table for the selected dimension
     Public Sub UpdateDimensionSelection(prmDimension As string, prmSelection As clDimensionSelectionSet)
 
     Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmDimension)
@@ -117,6 +123,7 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
     Self.mTransactionMeasureFilter = New Dictionary
 
     End Constructor
+    ## Return the UoM of the measure passed as parameter. The UoM is a property of clDoubleDataSerie
     Public Function GetMeasureUoM(prmMeasure As string) As string
     Var s As clDoubleDataSerie = clDoubleDataSerie(Self.mSourceTable.DataSerie(prmMeasure))
 
