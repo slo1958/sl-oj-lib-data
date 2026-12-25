@@ -24,7 +24,7 @@ Public Class ccMeasureFilter Inherits ContainerControl
     lb_MeasureList.SetHeaderText(0, "Measures")
 
     For Each s As String In Self.mSource.GetMeasures()
-      Var tempIndex As Integer = lb_MeasureList.AddRow(s)
+      _ = lb_MeasureList.AddRow(s)
 
     Next
 
@@ -33,6 +33,7 @@ Public Class ccMeasureFilter Inherits ContainerControl
     Public Sub ConfigureSelected()
     End Sub
     Function lb_MeasureList_PaintHeaderContent(g As Graphics, column As Integer, x As Double, y As Double, sorted As Boolean, ascending As Boolean, hovering As Boolean) As Boolean
+    Pragma unused sorted, ascending, hovering
 
     Var tmp As String = Me.HeaderText(column)
     g.FontName = Me.FontName
@@ -135,12 +136,15 @@ Public Class ccMeasureFilter Inherits ContainerControl
 
     End Sub
     Public Function CanParse(v As string) As Boolean
+
     Var d As Double
+    Pragma unused d
     Var ok As Boolean
     Try
       d = Double.Parse(v)
       ok = True
     Catch e As RuntimeException
+      Pragma unused e
       ok = False
 
     End Try
@@ -187,7 +191,9 @@ Public Class ccMeasureFilter Inherits ContainerControl
     RaiseEvent SelectionChanged(prmMeasureName)
     End Sub
     Public Property mResultsFilters As clMeasureFilterSet
-    Public Sub AddFilterToUI(prmSelectedMeasure As string, aaaprmUseTransctionFilter As Boolean)
+    Public Sub AddFilterToUI(prmSelectedMeasure As string, prmUseTransctionFilter As Boolean)
+    Pragma unused prmSelectedMeasure, prmUseTransctionFilter
+
     Var temp() As clMeasureFilter
 
     temp.AppendAll(Self.mTransactionFilters.Filters())
@@ -202,15 +208,13 @@ Public Class ccMeasureFilter Inherits ContainerControl
 
     temp = clMeasureFilter.SortByName(temp)
 
-    Var lastUsedRow As Integer
-
     For i As Integer = 0 To temp.LastIndex
       If i < lb_Selections.RowCount Then
         lb_Selections.SetCellText(i, 0, temp[i].ToString())
         lb_Selections.SetRowTag(i, temp[i])
 
       Else
-        Var idx As Integer = lb_Selections.AddRow(temp[i].ToString())
+        _ = lb_Selections.AddRow(temp[i].ToString())
         lb_Selections.SetRowTag(i, temp[i])
 
       End If
@@ -296,7 +300,6 @@ Public Class ccMeasureFilter Inherits ContainerControl
 
         temp = clMeasureFilter.SortByName(temp)
 
-        Var lastUsedRow As Integer
 
         For i As Integer = 0 To temp.LastIndex
           If i < lb_Selections.RowCount Then
@@ -304,7 +307,7 @@ Public Class ccMeasureFilter Inherits ContainerControl
             lb_Selections.SetRowTag(i, temp[i])
 
           Else
-            Var idx As Integer = lb_Selections.AddRow(temp[i].ToString())
+            _ = lb_Selections.AddRow(temp[i].ToString())
             lb_Selections.SetRowTag(i, temp[i])
 
           End If

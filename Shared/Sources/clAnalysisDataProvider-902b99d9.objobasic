@@ -35,6 +35,9 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
 
     End Sub
     Public Sub UpdateMeasureSelectionOnResults(prmMeasure As string, prmSelection As clMeasureFilterSet)
+    Pragma todo "implementation update selection on results"
+    Pragma unused prmMeasure, prmSelection
+
     End Sub
     Public Function GetDimensions() As string()
     Var temp() As String

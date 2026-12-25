@@ -591,9 +591,15 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
       Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
 
+      rowScanned += 1
+      If tmpCompare Then rowSelected += 1
+
       tmpSerie.AppendItem(tmpCompare)
 
     Next
+
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Scanned rows: " + rowScanned.ToString())
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Selected rows: " + rowSelected.ToString())
 
     tmpSerie.SetFileteredFieldName(prmSourceData.Name())
 
@@ -788,6 +794,10 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Var tmpName As String
 
+    Var rowScanned As Integer
+    Var rowSelected As Integer
+
+
     If prmMinimum = -Double.Infinity And prmMaximum = Double.Infinity Then
       Return
 
@@ -807,9 +817,17 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
       Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
 
+      rowScanned += 1
+      If tmpCompare Then rowSelected += 1
+
       tmpSerie.AppendItem(tmpCompare)
 
     Next
+
+
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Scanned rows: " + rowScanned.ToString())
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Selected rows: " + rowSelected.ToString())
+
 
     tmpSerie.SetFileteredFieldName(prmSourceData.Name())
 
@@ -819,6 +837,8 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Function
     Private Function BuildFilterName(prmSourceDataName As string, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
+    Pragma unused prmIncludeIfEqual
+    Pragma todo "Implementation exclude if matching"
 
     Var temp() As String
 

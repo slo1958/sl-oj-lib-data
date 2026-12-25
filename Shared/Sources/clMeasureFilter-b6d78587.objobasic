@@ -29,13 +29,13 @@ Public Class clMeasureFilter
 
     return
     End Sub
-    Public Sub ResetMaximum(prmValue As double)
+    Public Sub ResetMaximum()
 
     Self.mMaximum = double.Infinity
 
     Return
     End Sub
-    Public Sub ResetMinimum(prmValue As double)
+    Public Sub ResetMinimum()
 
     Self.mMinimum = -Double.Infinity
 

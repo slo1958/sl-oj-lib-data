@@ -59,7 +59,7 @@ Public Class clDimensionSelectionSet
 
     Var temp As clDimensionSelection = Self.FindDimension(prmSelectedDimension)
 
-    temp.SetMode(prmInclude)
+    temp.SetIncludeMode(prmInclude)
 
     Return
 

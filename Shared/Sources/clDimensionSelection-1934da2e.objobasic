@@ -22,7 +22,7 @@ Public Class clDimensionSelection
     End Function
     Private Property mValues() As String
     Private Property mIncludeMode As Boolean
-    Public Sub SetMode(prmInclude As Boolean)
+    Public Sub SetIncludeMode(prmInclude As Boolean)
     Self.mIncludeMode = prmInclude
 
     End Sub
@@ -52,5 +52,13 @@ Public Class clDimensionSelection
 
     Return True
 
+    End Function
+    Public Function DimensionName() As string
+
+    Return Self.mDimensionName
+
+    End Function
+    Public Function IncludeMode() As Boolean
+    return self.mIncludeMode
     End Function
 End Class

@@ -108,19 +108,6 @@ Public Class clBooleanDataSerie Inherits clAbstractDataSerie
     Return Self.DataStore.LastIndex
 
     End Function
-    Public Constructor(prmSourceDataSerie As clBooleanAsObjectDataSerie)
-
-    Super.Constructor("Cloned from " + prmSourceDataSerie.Name())
-
-    Self.SetupFieldDefinition(prmSourceDataSerie.mFieldDefinition.DefaultValue())
-
-    Self.ClearDataStore()
-
-    Self.AppendNativeItems(prmSourceDataSerie.NativeItems())
-
-    Return
-
-    End Constructor
     Public Sub AppendNativeItems(prmItems() As boolean)
 
     For Each tempitem As Boolean In prmItems

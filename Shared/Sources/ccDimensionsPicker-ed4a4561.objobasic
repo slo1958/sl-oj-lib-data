@@ -281,7 +281,7 @@ Public Class ccDimensionsPicker Inherits ContainerControl
       SearchField1.Visible = True
       End Sub
       Function lb_DimList_PaintHeaderContent(g As Graphics, column As Integer, x As Double, y As Double, sorted As Boolean, ascending As Boolean, hovering As Boolean) As Boolean
-
+      Pragma unused sorted, ascending, hovering
       Var tmp As String = Me.HeaderText(column)
       g.FontName = Me.FontName
       g.FontSize = Me.FontSize
@@ -293,7 +293,7 @@ Public Class ccDimensionsPicker Inherits ContainerControl
 
       End Function
       Function lb_DimValues_PaintHeaderContent(g As Graphics, column As Integer, x As Double, y As Double, sorted As Boolean, ascending As Boolean, hovering As Boolean) As Boolean
-
+      Pragma unused sorted, ascending, hovering
       Var tmp As String = Me.HeaderText(column)
       g.FontName = Me.FontName
       g.FontSize = Me.FontSize
