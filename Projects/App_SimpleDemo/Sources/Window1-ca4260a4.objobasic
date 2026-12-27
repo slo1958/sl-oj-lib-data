@@ -2,37 +2,23 @@ Class Window1 Inherits Window
 
   Sub Button1_Pressed()
 
-    Var tbl As New clSerieDataTable("MyTable")
 
-    Var s0 As New clStringDataSerie("Country")
-    Var s1 As New clStringDataSerie("Product")
-    Var s2 As New clDoubleDataSerie("Sales")
-    Var s3 As New clIntegerDataSerie("Volume")
-    Var s4 As New clBooleanDataSerie("Actif")
+    Var tbl As clSerieDataTable = BuildSourceTable()
 
-    _ = tbl.AppendDataSeries(s0, s1, s2, s3, s4)
 
-    tbl.AppendDataRow(["Belgium", "Product1", 12000, 1100, True])
-    tbl.AppendDataRow(["France", "Product2", 14000, 1200, False])
-    tbl.AppendDataRow(["Italy", "Product2", 12500, 1700])
-    tbl.AppendDataRow(["France", "Product1", 14000, 1200])
-    tbl.AppendDataRow(["Italy", "Product1", 12500, 1700])
-
+    Var sSales As clDoubleDataSerie = clDoubleDataSerie(tbl.DataSerie("Sales"))
 
     # Adding a column with price, which is sales divided by volume
-    Var s5 As clDoubleDataSerie
+    Var sPrice As clDoubleDataSerie = sSales / clIntegerDataSerie(tbl.DataSerie("Volume"))
 
-    For i As Integer = 0 To s1.LastIndex()
-      s5 = s2 / s3
+    tbl.AppendDataSerie(sPrice)
 
-    Next
 
-    tbl.AppendDataSerie(s5)
 
     #calculate VAT on sales
 
     Var s6 As clDoubleDataSerie
-    s6 = s2 * 0.21
+    s6 = sSales * 0.21
     s6.Rename("VAT")
     tbl.AppendDataSerie(s6)
 
@@ -42,7 +28,7 @@ Class Window1 Inherits Window
 
     If CheckBox1.Checked Then
 
-      Var ts As New clLowBoundDoubleTransformation(s5, True)
+      Var ts As New clLowBoundDoubleTransformation(sPrice, True)
       ts.SetBoundary(10.00)
 
       # The lowbound transformer identifies rows where the value is below boundary
@@ -102,4 +88,24 @@ Class Window1 Inherits Window
 
     Return
   End Sub
+    Public Function BuildSourceTable() As clSerieDataTable
+    Var tbl As New clSerieDataTable("MyTable")
+
+    Var s0 As New clStringDataSerie("Country")
+    Var s1 As New clStringDataSerie("Product")
+    Var s2 As New clDoubleDataSerie("Sales")
+    Var s3 As New clIntegerDataSerie("Volume")
+    Var s4 As New clBooleanDataSerie("Actif")
+
+    _ = tbl.AppendDataSeries(s0, s1, s2, s3, s4)
+
+    tbl.AppendDataRow(["Belgium", "Product1", 12000, 1100, True])
+    tbl.AppendDataRow(["France", "Product2", 14000, 1200, False])
+    tbl.AppendDataRow(["Italy", "Product2", 12500, 1700])
+    tbl.AppendDataRow(["France", "Product1", 14000, 1200])
+    tbl.AppendDataRow(["Italy", "Product1", 12500, 1700])
+
+    Return tbl
+
+    End Function
 End Class
