@@ -23,7 +23,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     Super.Constructor(prmTableName)
 
-    Self.mStructure = Nothing
+    Self.mStructure = New clDataStructure()
 
     Self.mVisibilityFilterReady = True
 
@@ -139,9 +139,10 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Public Sub AppendDataRow(values() As Object)
 
     If Self.CountColumns() = 0 Then
-      mdHelpers.DataLibLogs().WriteWarning(CurrentMethodName() _
+      mdHelpers.DataLibLogs().WriteWarning(cstDomainRowDataTable _
+        , CurrentMethodName() _
         , cstTableNoColumn _
-        , Self.Name() _
+        , [Self.Name()] _
         )
       Return
     End If
@@ -323,7 +324,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
         , cstColumnNotFound _
         , [prmColumnName, Self.Name()] _
         )
-      Return
+      Return ""
 
     End If
 
@@ -349,4 +350,49 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     End Function
     Public Const cstColumnNotFound As string = "Column %0 not found in table %1"
+    Public Function AppendRowFilterByRange(prmColumnName As string, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
+
+    Var rowScanned As Integer
+    Var rowSelected As Integer
+
+    Var filterIndex As Integer = Self.FindFreeMaskSlot()
+    Var colIndex As Integer = Self.ColumnIndex(prmColumnName)
+
+    If colIndex < 0 Then
+      mdHelpers.DataLibLogs().WriteError(cstdomainRowDataTable _
+        , CurrentMethodName() _
+        , cstColumnNotFound _
+        , [prmColumnName, Self.Name()] _
+        )
+      Return ""
+
+    End If
+
+    If Self.CountRows() = 0 Then Return
+
+    If filterIndex < 0 Then Return
+
+
+    For i As Integer = 0 To Self.mDataRows.LastIndex
+      Var equResults As Boolean
+      Var item As Object = Self.mDataRows[i].Cell(colIndex)
+
+      equResults = (prmMinimum <= item) And (item <= prmMaximum)
+
+      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+      rowScanned += 1
+      If tmpCompare Then rowSelected += 1
+
+      Self.mDataRows[i].SetVisibilityFlag(filterIndex, tmpCompare)
+      rowScanned += 1
+      If tmpCompare Then rowSelected += 1
+
+    Next
+
+    Self.internal_AddFilter(filterIndex, prmColumnName, rowScanned, rowSelected)
+
+    Return prmColumnName
+
+    End Function
 End Class

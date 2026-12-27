@@ -644,7 +644,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
         , cstColumnNotFound _
         , [prmColumnName, Self.Name()] _
         )
-      Return
+      Return ""
 
     End If
 
@@ -798,7 +798,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
         , cstColumnNotFound _
         , [prmColumnName, Self.Name()] _
         )
-      Return
+      Return ""
 
     End If
 

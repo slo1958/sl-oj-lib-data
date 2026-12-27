@@ -1,7 +1,4 @@
 Public Class TestRowDatatableFIlters Inherits TestCase
-      Sub TestExample()
-    Assert.True(True)
-      End Sub
     Public Sub Test_Filter_001()
     #
     # Test on one dimension, one value
@@ -14,31 +11,179 @@ Public Class TestRowDatatableFIlters Inherits TestCase
 
     acttemp = src.AppendRowFilterByValues("Country", ["France"], True)
 
-    Var act As New clSerieDataTable("ACT")
+    Var act As New clRowDataTable("ACT")
     act.AppendFromTable(src)
 
-    Var exp As New clSerieDataTable("EXP")
+    Var exp As New clRowDataTable("EXP")
 
+    exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
 
-    Var c1 As New clStringDataSerie("Country")
-    Var c2 As New clStringDataSerie("City")
-    Var c3 As New clDoubleDataSerie("Sales")
+    exp.AppendDataRow(["France", "Paris", 200])
+    exp.AppendDataRow(["France", "Paris", 230])
 
-    c1.AppendItem("France")
-    c2.AppendItem("Paris")
-    c3.AppendItem(200)
-
-    c1.AppendItem("France")
-    c2.AppendItem("Paris")
-    c3.AppendItem(230)
-
-    exp.AppendDataSerie(c1)
-    exp.AppendDataSerie(c2)
-    exp.AppendDataSerie(c3)
 
     Assert.equal(exptemp, acttemp, "Test_Filter_001")
 
     TestHelpers.CheckTable(exp, act, "Test_Filter_001")
+
+    Return
+
+    End Sub
+    Public Sub Test_Filter_002()
+    #
+    # Test on one dimension, two values
+    #
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp As String = "Country"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByValues("Country", ["France", "Belgium"], True)
+
+
+    Var act As New clRowDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_002")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_002")
+
+
+    End Sub
+    Public Sub Test_Filter_003()
+    #
+    # Test on one measure, in range
+    #
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp As String = "Sales"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByRange("Sales", 200, 230, True)
+
+
+    Var act As New clRowDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clRowDataTable("EXP")
+
+    exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp.AppendDataRow(["France", "Paris", 200])
+    exp.AppendDataRow(["France", "Paris", 230])
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_003")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_003")
+
+
+    End Sub
+    Public Sub Test_Filter_004()
+    #
+    # Test on one measure, below max
+    #
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp As String = "Sales"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByRange("Sales", -Double.Infinity, 120, True)
+
+
+    Var act As New clRowDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clRowDataTable("EXP")
+
+    exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp.AppendDataRow(["Belgium", "Brussels", 100])
+    exp.AppendDataRow(["Belgium", "Brussels", 110])
+    exp.AppendDataRow(["Belgium", "Brussels", 120])
+
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_004")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_004")
+
+
+    End Sub
+    Public Sub Test_Filter_005()
+    #
+    # Test on one measure, above min
+    #
+
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp As String = "Sales"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByRange("Sales", 220, Double.Infinity, True)
+
+
+    Var act As New clRowDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clRowDataTable("EXP")
+
+    exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp.AppendDataRow(["France", "Paris", 230])
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_003")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_003")
+
+
+    End Sub
+    Public Sub Test_Filter_006()
+    #
+    # Test on 
+    # - one measure, In range
+    # - one dimension, one value
+    #
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp1 As String = "Sales"
+    Var exptemp2 As String = "Country"
+
+    Var acttemp1 As String
+    Var acttemp2 As String
+
+    acttemp1 = src.AppendRowFilterByRange("Sales", 100, 200, True)
+    acttemp2 = src.AppendRowFilterByValues("Country", ["France"], True)
+
+    Var act As New clRowDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clRowDataTable("EXP")
+
+
+    exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp.AppendDataRow(["France", "Paris", 200])
+
+
+    Assert.equal(exptemp1, acttemp1, "Test_Filter_006")
+    Assert.equal(exptemp2, acttemp2, "Test_Filter_006")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_006")
 
 
     End Sub

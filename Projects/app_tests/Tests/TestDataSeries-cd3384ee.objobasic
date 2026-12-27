@@ -82,28 +82,34 @@ Public Class TestDataSeries Inherits TestCase
     Var act2 As clDoubleDataSerie
     Var exp As New clDoubleDataSerie("v1+5,1")
 
+    act1.SetUoM("kg")
     act1.AppendItem(10.1)
     act1.AppendItem(20.2)
     act1.AppendItem(30.3)
 
+    exp.SetUoM("kg")
     exp.AppendItem(15.2)
     exp.AppendItem(25.3)
     exp.AppendItem(35.4)
 
     act2 = act1 + 5.1
 
-    TestHelpers.CheckSerie(exp, act2, "clDoubleDataSerie + constant")
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
 
     Return
 
 
     End Sub
-    Public Sub Test_clDoubleDataSerie_plus_clDoubleDataSerie()
+    Public Sub Test_clDoubleDataSerie_plus_clDoubleDataSerie1()
     Var act0 As New clDoubleDataSerie("v0")
     Var act1 As New clDoubleDataSerie("v1")
 
+    act0.SetUoM("m")
+    act1.SetUoM("m")
+
     Var act2 As clDoubleDataSerie
     Var exp As New clDoubleDataSerie("v1+v0")
+    exp.SetUoM("m")
 
     act0.AppendItem(7.1)
     act0.AppendItem(5.2)
@@ -121,7 +127,7 @@ Public Class TestDataSeries Inherits TestCase
 
     act2 = act1 + act0
 
-    TestHelpers.CheckSerie(exp, act2, "clIntegerDataSerie + clIntegerDataSerie")
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
 
     Return
 
@@ -353,13 +359,13 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(True)
 
 
-    TestHelpers.CheckSerie(exp, act2, "clStringDataSerie = clStringDataSerie")
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
 
     Return
 
 
     End Sub
-    Public Sub Test_clCompString_Equals_String()
+    Public Sub Test_clCompString_Equals_String0()
 
     Var act1 As New clStringCompressedDataSerie("v1")
 
@@ -378,7 +384,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(False)
     exp.AppendItem(True)
 
-    TestHelpers.CheckSerie(exp, act2, "clStringDataSerie = string")
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
 
     Return
 
@@ -406,9 +412,9 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(True)
     exp.AppendItem(False)
     exp.AppendItem(False)
-    exp.AppendItem(false)
+    exp.AppendItem(False)
 
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_And_001")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
 
     Return
 
@@ -438,7 +444,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(True)
     exp.AppendItem(False)
 
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Or_001")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
 
     Return
 
@@ -468,7 +474,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(True)
     exp.AppendItem(False)
 
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_XOr_001")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
 
     Return
 
@@ -493,7 +499,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(False)
     exp.AppendItem(True)
 
-    TestHelpers.CheckSerie(exp, act2, "clStringCompressedDataSerie = string")
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
 
     Return
 
@@ -517,7 +523,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(True)
     exp.AppendItem(True)
 
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Not_001")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
 
     Return
 
@@ -570,7 +576,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(False)
 
 
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_And_002")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
 
     Return
 
@@ -602,8 +608,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(False)
     exp.AppendItem(False)
 
-
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_And_003")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
 
     Return
 
@@ -656,7 +661,7 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(False)
 
 
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Or_002")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
 
     Return
 
@@ -689,7 +694,269 @@ Public Class TestDataSeries Inherits TestCase
     exp.AppendItem(False)
 
 
-    TestHelpers.CheckSerie(exp, act, "Test_Boolean_Or_003")
+    TestHelpers.CheckSerie(exp, act, CurrentMethodName())
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_times_clDoubleDataSerie1()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    act0.SetUoM("m")
+    act1.SetUoM("m")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v1*v0")
+    exp.SetUoM("m2")
+
+    act0.AppendItem(7.1)
+    act0.AppendItem(5.2)
+    act0.AppendItem(3.3)
+
+    act1.AppendItem(10.3)
+    act1.AppendItem(20.4)
+    act1.AppendItem(30.5)
+    act1.AppendItem(40.9)
+
+    exp.SetUoM("m2")
+    exp.AppendItem(73.13)
+    exp.AppendItem(106.08)
+    exp.AppendItem(100.65)
+    exp.AppendItem(0.0)
+
+    act2 = act1 * act0
+
+    TestHelpers.CheckSerie(exp, act2, "clDoubleDataSerie x clDoubleDataSerie1")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_times_clDoubleDataSerie2()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    act0.SetUoM("aa")
+    act1.SetUoM("bb")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v0*v1")
+
+
+    act0.AppendItem(7.1)
+    act0.AppendItem(5.2)
+    act0.AppendItem(3.3)
+
+    act1.AppendItem(10.3)
+    act1.AppendItem(20.4)
+    act1.AppendItem(30.5)
+    act1.AppendItem(40.9)
+
+    exp.SetUoM("aaxbb")
+    exp.AppendItem(73.13)
+    exp.AppendItem(106.08)
+    exp.AppendItem(100.65)
+    exp.AppendItem(0.0)
+
+    act2 = act0 * act1
+
+    TestHelpers.CheckSerie(exp, act2, "clDoubleDataSerie x clDoubleDataSerie2")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_times_integer()
+    Var act0 As New clDoubleDataSerie("v0")
+
+    act0.SetUoM("m")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v0*32")
+
+
+    act0.AppendItem(7.1)
+    act0.AppendItem(5.2)
+    act0.AppendItem(3.3)
+
+
+    exp.SetUoM("m/32")
+    exp.AppendItem(227.2)
+    exp.AppendItem(166.4)
+    exp.AppendItem(105.6)
+
+    act2 = act0 * 32
+
+    TestHelpers.CheckSerie(exp, act2, "Test_clDoubleDataSerie_times_integer")
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_sub_clDoubleDataSerie1()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    act0.SetUoM("m")
+    act1.SetUoM("m")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v0-v1")
+    exp.SetUoM("m")
+
+    act0.AppendItem(17.4)
+    act0.AppendItem(15.2)
+    act0.AppendItem(14.3)
+    act0.AppendItem(40.9)
+
+    act1.AppendItem(10.3)
+    act1.AppendItem(2.4)
+    act1.AppendItem(3.5)
+
+
+    exp.AppendItem(7.1)
+    exp.AppendItem(12.8)
+    exp.AppendItem(10.8)
+    exp.AppendItem(40.9)
+
+    act2 = act0 - act1
+
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_sub_clDoubleDataSerie2()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    act0.SetUoM("m")
+    act1.SetUoM("m")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v0-v1")
+    exp.SetUoM("m")
+
+    act0.AppendItem(17.4)
+    act0.AppendItem(15.2)
+    act0.AppendItem(14.3)
+
+
+    act1.AppendItem(10.3)
+    act1.AppendItem(2.4)
+    act1.AppendItem(3.5)
+    act1.AppendItem(40.9)
+
+    exp.AppendItem(7.1)
+    exp.AppendItem(12.8)
+    exp.AppendItem(10.8)
+    exp.AppendItem(-40.9)
+
+    act2 = act0 - act1
+
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_plus_clDoubleDataSerie2()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    act0.SetUoM("m")
+    act1.SetUoM("z")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v1+v0")
+    exp.SetUoM("??")
+
+    act0.AppendItem(7.1)
+    act0.AppendItem(5.2)
+    act0.AppendItem(3.3)
+
+    act1.AppendItem(10.3)
+    act1.AppendItem(20.4)
+    act1.AppendItem(30.5)
+    act1.AppendItem(40.9)
+
+    exp.AppendItem(17.4)
+    exp.AppendItem(25.6)
+    exp.AppendItem(33.8)
+    exp.AppendItem(40.9)
+
+    act2 = act1 + act0
+
+    TestHelpers.CheckSerie(exp, act2, CurrentMethodName())
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_divide_clDoubleDataSerie1()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    act0.SetUoM("l")
+    act1.SetUoM("km")
+
+    Var act2 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v0/v1")
+
+
+    act0.AppendItem(1235.29)
+    act0.AppendItem(1234.6)
+    act0.AppendItem(876)
+
+    act1.AppendItem(22058.75)
+    act1.AppendItem(21659.65)
+    act1.AppendItem(15103.45)
+
+    exp.SetUoM("l/km")
+    exp.AppendItem(0.056)
+    exp.AppendItem(0.057)
+    exp.AppendItem(0.058)
+
+    act2 = act0 / act1
+
+    TestHelpers.CheckSerie(exp, act2, currentmethodname())
+
+    Return
+
+
+    End Sub
+    Public Sub Test_clDoubleDataSerie_divide_clDoubleDataSerie2()
+    Var act0 As New clDoubleDataSerie("v0")
+    Var act1 As New clDoubleDataSerie("v1")
+
+    act0.SetUoM("l")
+    act1.SetUoM("km")
+
+    Var act2 As clDoubleDataSerie
+    Var act3 As clDoubleDataSerie
+    Var exp As New clDoubleDataSerie("v0/v1/100")
+
+    act0.AppendItem(1235.29)
+    act0.AppendItem(1234.6)
+    act0.AppendItem(876)
+
+    act1.AppendItem(22058.75)
+    act1.AppendItem(21659.65)
+    act1.AppendItem(15103.45)
+
+    act3 = act1 / 100
+
+    exp.SetUoM("l/100km")
+    exp.AppendItem(5.6)
+    exp.AppendItem(5.7)
+    exp.AppendItem(5.8)
+
+    act2 = act0 / act3
+
+    TestHelpers.CheckSerie(exp, act2, currentmethodname())
 
     Return
 

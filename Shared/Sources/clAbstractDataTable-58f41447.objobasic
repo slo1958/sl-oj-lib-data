@@ -74,9 +74,10 @@ Public Abstract Class clAbstractDataTable
 
       Next
 
-      mdHelpers.DataLibLogs().WriteMessage(currentmethodname() _
+      mdHelpers.DataLibLogs().WriteMessage(cstDomainAbstractDataTable _
+        , currentmethodname() _
         , cstAddingAllFieldFromSource _
-        , prmSourceTable.Name() _
+        , [prmSourceTable.Name()] _
         )
 
     Else
@@ -137,4 +138,7 @@ Public Abstract Class clAbstractDataTable
 
     End Function
   Public Const cstAddingAllFieldFromSource As String = "Adding all fields from [%0]"
+    Public Abstract Function AppendRowFilterByValues(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
+  Public Const cstDomainAbstractDataTable As string = "libdata.seriedatatable"
+    Public Abstract Function AppendRowFilterByRange(prmColumnName As string, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
 End Class

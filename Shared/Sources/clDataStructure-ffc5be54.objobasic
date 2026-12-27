@@ -27,6 +27,8 @@ Public Class clDataStructure Implements Iterable
 
     Self.mFieldsDefinition.Clear()
 
+    If prmSourceStructure = Nothing Then Return
+
     For i As Integer = 0 To prmSourceStructure.LastIndex()
       Self.AppendFieldDefinition(new clDataField(prmSourceStructure.FieldDefinition(i)))
 

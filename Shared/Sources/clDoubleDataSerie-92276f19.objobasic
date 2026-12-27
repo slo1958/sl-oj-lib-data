@@ -65,6 +65,21 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Next
 
+
+    If s1.UoM() = s2.UoM() Then
+      If s1.UoM() <> "" Then results.SetUoM("")
+
+    ElseIf s1.UoM() <> "" And s2.UoM() <> "" Then
+      results.SetUoM(s1.UoM() + "/" + s2.UoM())
+
+    ElseIf s1.UoM() <> "" Then
+      results.SetUoM(s1.UoM())
+
+    ElseIf s2.UoM() <> "" Then
+      results.SetUoM("1/" + s2.UoM())
+
+    End If
+
     Return results
 
 
@@ -115,6 +130,20 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Next
 
+    If s1.UoM() = s2.UoM() Then
+      If s1.UoM() <> "" Then results.SetUoM(s1.UoM() + "2")
+
+    ElseIf s1.UoM() <> "" And s2.UoM() <> "" Then
+      results.SetUoM(s1.UoM() + "x" + s2.UoM())
+
+    ElseIf s1.UoM() <> "" Then
+      results.SetUoM(s1.UoM())
+
+    ElseIf s2.UoM() <> "" Then
+      results.SetUoM(s2.UoM())
+
+    End If
+
     Return results
 
 
@@ -139,6 +168,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
       End If
 
     Next
+
+    results.SetUoM(s1.UoM())
 
     Return results
 
@@ -174,6 +205,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Next
 
+    results.SetUoM(s1.UoM())
+
     Return results
 
 
@@ -201,6 +234,14 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
       End If
 
     Next
+
+    If s1.UoM() = s2.UoM() Then
+      results.SetUoM(s1.UoM())
+
+    ElseIf s1.UoM() <> "" Or s2.UoM() <> "" Then
+      results.SetUoM("??")
+
+    End If
 
     Return results
 
@@ -230,6 +271,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Next
 
+    results.SetUoM(s1.UoM())
+
     Return results
 
 
@@ -246,6 +289,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
       results.AppendItem((s1.NativeItem(i)) + s2)
 
     Next
+
+    results.SetUoM(s1.UoM())
 
     Return results
 
@@ -275,6 +320,14 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Next
 
+    If s1.UoM() = s2.UoM() Then
+      results.SetUoM(s1.UoM())
+
+    ElseIf s1.UoM() <> "" Or s2.UoM() <> "" Then
+      results.SetUoM("??")
+
+    End If
+
     Return results
 
 
@@ -303,6 +356,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
     Next
 
+    results.SetUoM(s1.UoM())
+
     Return results
 
 
@@ -319,6 +374,8 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
       results.AppendItem((s1.NativeItem(i)) - s2)
 
     Next
+
+    results.SetUoM(s1.UoM())
 
     Return results
 
@@ -405,5 +462,81 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
     End Sub
     Public Function UoM() As string
     return self.mUoM 
+    End Function
+    Public Shared Function operator_multiply(s1 As clDoubleDataSerie, s2 As integer) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "*" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      results.AppendItem(s1.NativeItem(i) * s2)
+
+    Next
+
+    results.SetUoM(s1.UoM() + "/" + s2.ToString())
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_add(s1 As clDoubleDataSerie, s2 As integer) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "+" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      results.AppendItem((s1.NativeItem(i)) + s2)
+
+    Next
+
+    results.SetUoM(s1.UoM())
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_subtract(s1 As clDoubleDataSerie, s2 As integer) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "-" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      results.AppendItem((s1.NativeItem(i)) - s2)
+
+    Next
+
+    results.SetUoM(s1.UoM())
+
+    Return results
+
+
+
+
+    End Function
+    Public Shared Function operator_divide(s1 As clDoubleDataSerie, s2 As integer) As clDoubleDataSerie
+
+    Var results As New clDoubleDataSerie(s1.Name() + "/" + s2.ToString())
+
+    Var limit1 As Integer = s1.LastIndex()
+
+    For i As Integer = 0 To limit1
+      results.AppendItem(mdHelpers.SafeDivide(s1.NativeItem(i), s2))
+
+    Next
+
+    results.SetUoM(s2.ToString() + s1.UoM())
+
+    Return results
+
+
+
+
     End Function
 End Class
