@@ -338,4 +338,48 @@ Public Const cstTablenamePrefixGetGroupBy As string = "Groupby using %0"
 
   Return results
   End Function
+  Public Function GetDistinct(Extends s As clRowDataTable, prmField As string) As clRowDataTable
+  #
+  # Create output data table
+  #
+  Var results As New clRowDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct, s.Name()))
+
+  Var tmpList() As String
+  Var tmpDct As New Dictionary
+
+  Var tmpColumnIndex As Integer = s.ColumnIndex(prmfield)
+
+  If tmpColumnIndex < 0 Then Return results
+
+  Var tmpLastIndex As Integer = s.LastRowIndex()
+
+  For i As Integer = 0 To tmpLastIndex
+    Var tmpVal As String = String(s.Cell(i, tmpColumnIndex))
+
+    Var tmpFlg As Boolean = s.RowIsHidden(i)
+
+    If Not tmpFlg Then
+      If tmpList.IndexOf(tmpVal) < 0 Then
+        tmpList.Append(tmpVal)
+        tmpDct.Value(tmpVal) = 1
+
+      Else
+        tmpDct.Value(tmpVal) = tmpDct.Value(tmpVal) + 1
+      End If
+    End If
+
+  Next
+
+  tmpList.Sort()
+
+  results.AppendColumn(New clDataField(prmField, clDataField.cstTypeString))
+  results.AppendColumn(New clDataField(cstRowCountColumnName, clDataField.cstTypeInteger))
+
+  For Each s As String In tmpList
+    results.AppendDataRow([s, tmpDct.Value(s)])
+
+  Next
+
+  Return results
+  End Function
 End Module

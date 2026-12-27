@@ -395,4 +395,34 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Return prmColumnName
 
     End Function
+    ## Remove all optional masking data serie. The default serie is unaffected
+    Public Sub RemoveRowFilter(prmFilterSerieIndex As integer)
+
+    Self.mFilteredFieldNames[prmFilterSerieIndex] = ""
+
+    Self.mVisibilityFilterReady = False
+
+    Return
+
+    End Sub
+    Public Function RowFilterIndexByFilteredField(prmFilteredFieldName As string) As integer
+
+    If Self.mFilteredFieldNames.Count > 0 Then
+      For i As Integer = 0 To Self.mFilteredFieldNames.LastIndex
+        If Self.mFilteredFieldNames[i] = prmFilteredFieldName Then Return i
+
+      Next
+
+    End If
+
+    Return -1
+
+    End Function
+    Public Function Cell(prmRowIndex As integer, prmColumnIndex As integer) As object
+
+    Var fieldValue As Object = Self.mDataRows[prmRowIndex].Cell(prmColumnIndex)
+
+    Return fieldValue
+
+    End Function
 End Class

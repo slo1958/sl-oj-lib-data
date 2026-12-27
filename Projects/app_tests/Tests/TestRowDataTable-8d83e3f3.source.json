@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "TestRowDataTable",
+  "Id": "8d83e3f3-b9fa-4837-888f-88d52a37d62a",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "TestRowDataTable-8d83e3f3.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

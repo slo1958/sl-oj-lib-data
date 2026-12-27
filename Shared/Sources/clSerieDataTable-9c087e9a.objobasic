@@ -747,7 +747,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Public Function RowFilterDataSerieIndexByFilteredField(prmFilteredFieldName As string) As integer
+    Public Function RowFilterIndexByFilteredField(prmFilteredFieldName As string) As integer
 
     If Self.mUserMaskDataSeries.Count = 0 Then Return -1
 

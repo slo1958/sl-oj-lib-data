@@ -187,4 +187,111 @@ Public Class TestRowDatatableFIlters Inherits TestCase
 
 
     End Sub
+    Public Sub Test_Filter_007()
+    #
+    # Test on 
+    # - one measure, In range
+    # - one dimension, one value
+    #
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp1 As String = "Sales"
+    Var exptemp2 As String = "Country"
+
+    Var acttemp1 As String
+    Var acttemp2 As String
+
+    acttemp1 = src.AppendRowFilterByRange("Sales", 100, 200, True)
+    acttemp2 = src.AppendRowFilterByValues("Country", ["France"], True)
+
+    Var act1 As New clRowDataTable("ACT")
+    act1.AppendFromTable(src)
+
+    Var exp1 As New clRowDataTable("EXP")
+
+    exp1.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp1.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp1.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp1.AppendDataRow(["France", "Paris", 200])
+
+
+    Var idx As Integer = src.RowFilterIndexByFilteredField("Sales")
+    src.RemoveRowFilter(idx)
+
+    Var act2 As New clRowDataTable("ACT")
+    act2.AppendFromTable(src)
+
+
+    Var exp2 As New clRowDataTable("EXP")
+
+    exp2.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp2.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp2.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp2.AppendDataRow(["France", "Paris", 200])
+    exp2.AppendDataRow(["France", "Paris", 230])
+
+    Assert.equal(exptemp1, acttemp1, CurrentMethodName())
+    Assert.equal(exptemp2, acttemp2, CurrentMethodName())
+
+    TestHelpers.CheckTable(exp1, act1, CurrentMethodName())
+
+    TestHelpers.CheckTable(exp2, act2, CurrentMethodName())
+
+    End Sub
+    Public Sub Test_Filter_008()
+    #
+    # Test on 
+    # - one measure, In range
+    # - one dimension, one value
+    #
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp2 As String = "Sales"
+    Var exptemp1 As String = "Country"
+
+    Var acttemp1 As String
+    Var acttemp2 As String
+
+    acttemp1 = src.AppendRowFilterByValues("Country", ["France"], True)
+    acttemp2 = src.AppendRowFilterByRange("Sales", 100, 200, True)
+
+
+    Var act1 As New clRowDataTable("ACT")
+    act1.AppendFromTable(src)
+
+    Var exp1 As New clRowDataTable("EXP")
+
+    exp1.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp1.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp1.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp1.AppendDataRow(["France", "Paris", 200])
+
+
+    Var idx As Integer = src.RowFilterIndexByFilteredField("Sales")
+    src.RemoveRowFilter(idx)
+
+    Var act2 As New clRowDataTable("ACT")
+    act2.AppendFromTable(src)
+
+
+    Var exp2 As New clRowDataTable("EXP")
+
+    exp2.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp2.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    exp2.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    exp2.AppendDataRow(["France", "Paris", 200])
+    exp2.AppendDataRow(["France", "Paris", 230])
+
+    Assert.equal(exptemp1, acttemp1, CurrentMethodName())
+    Assert.equal(exptemp2, acttemp2, CurrentMethodName())
+
+    TestHelpers.CheckTable(exp1, act1, CurrentMethodName())
+
+    TestHelpers.CheckTable(exp2, act2, CurrentMethodName())
+
+    End Sub
 End Class

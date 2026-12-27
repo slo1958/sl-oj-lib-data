@@ -141,4 +141,6 @@ Public Abstract Class clAbstractDataTable
     Public Abstract Function AppendRowFilterByValues(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
   Public Const cstDomainAbstractDataTable As string = "libdata.seriedatatable"
     Public Abstract Function AppendRowFilterByRange(prmColumnName As string, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
+    Public Abstract Function RowFilterIndexByFilteredField(prmFilteredFieldName As string) As integer
+    Public Abstract Sub RemoveRowFilter(prmFilterSerieIndex As integer)
 End Class

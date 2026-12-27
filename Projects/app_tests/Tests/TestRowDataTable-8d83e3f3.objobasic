@@ -1,0 +1,54 @@
+Public Class TestRowDataTable Inherits TestCase
+    Public Sub Test_UpdateTable_001()
+    Var exp As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var act As New clRowDataTable("MyTable")
+
+
+    act.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    act.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    act.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    act.AppendDataRow(["Belgium", "Brussels", 100])
+    act.AppendDataRow(["France", "Paris", 200])
+    act.AppendDataRow(["Belgium", "Brussels", 110])
+    act.AppendDataRow(["Belgium", "Brussels", 120])
+    act.AppendDataRow(["France", "Paris", 230])
+    act.AppendDataRow(["Belgium", "Brussels", 130])
+
+    TestHelpers.CheckTable(exp, act, CurrentMethodName())
+
+
+    End Sub
+    Public Sub Test_GroupBy_001()
+
+    Var t As New clRowDataTable("MyTable")
+
+    t.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    t.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    t.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+
+    # testing the single field get distinct
+    Var act As clRowDataTable = t.GetDistinct("Country")
+
+    Var exp As New clRowDataTable("Exp Mytable")
+    exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("SYS$Count", clDataField.cstTypeInteger))
+
+
+    exp.AppendDataRow(["Belgium", 4])
+    exp.AppendDataRow(["France", 2])
+
+    TestHelpers.CheckTable(exp, act, CurrentMethodName())
+
+    Return
+    End Sub
+End Class

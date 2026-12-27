@@ -20,7 +20,7 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
     ## Update the selection filters of the linked data table for the selected measure
     Public Sub UpdateMeasureSelectionOnTransactions(prmMeasure As string, prmSelection As clMeasureFilterSet)
 
-    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmMeasure)
+    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterIndexByFilteredField(prmMeasure)
 
     If tmpFilterIndex >= 0 Then Self.mSourceTable.RemoveRowFilter(tmpFilterIndex)
 
@@ -72,7 +72,7 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
     # We need to disable the filter for the current dimension in order to get all values
     #
 
-    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmDimension)
+    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterIndexByFilteredField(prmDimension)
 
     Self.mSourceTable.EnableAllRowFilters()
     If tmpFilterIndex >= 0 Then Self.mSourceTable.DisableRowFilter(tmpFilterIndex)
@@ -94,7 +94,7 @@ Public Class clAnalysisDataProvider Implements itfDimensionsProvider, itfMeasure
     ## Update the selection filters of the linked data table for the selected dimension
     Public Sub UpdateDimensionSelection(prmDimension As string, prmSelection As clDimensionSelectionSet)
 
-    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterDataSerieIndexByFilteredField(prmDimension)
+    Var tmpFilterIndex As Integer = Self.mSourceTable.RowFilterIndexByFilteredField(prmDimension)
 
     If tmpFilterIndex >= 0 Then Self.mSourceTable.RemoveRowFilter(tmpFilterIndex)
 

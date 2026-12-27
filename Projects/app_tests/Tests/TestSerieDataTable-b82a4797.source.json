@@ -1,6 +1,6 @@
 {
   "Version": 8,
-  "Name": "TestDataTable",
+  "Name": "TestSerieDataTable",
   "Id": "b82a4797-73d0-4f1b-9615-4bbfb1fbe644",
   "Kind": "Class",
   "BuildScope": "Test",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "TestDataTable-b82a4797.objobasic",
+  "CodeFile": "TestSerieDataTable-b82a4797.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []
