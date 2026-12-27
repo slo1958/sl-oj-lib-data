@@ -41,6 +41,7 @@
     "sl-oj-lib-data/lib-data-core/data-tables",
     "sl-oj-lib-data/lib-data-core/data-tables/Extensions and helpers",
     "sl-oj-lib-data/lib-data-core/data-tables/Implementations",
+    "sl-oj-lib-data/lib-data-core/data-tables/Implementations/Internals",
     "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
     "sl-oj-lib-data/lib-data-core/indexes-and-grouping",
     "sl-oj-lib-data/lib-data-core/Metadata",

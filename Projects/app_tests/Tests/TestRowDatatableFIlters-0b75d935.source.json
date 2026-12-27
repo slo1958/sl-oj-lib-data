@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "TestRowDatatableFIlters",
+  "Id": "0b75d935-b1a8-454b-b3b2-bd27255bd625",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "TestRowDatatableFIlters-0b75d935.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

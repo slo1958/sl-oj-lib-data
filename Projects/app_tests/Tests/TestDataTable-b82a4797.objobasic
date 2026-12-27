@@ -167,7 +167,7 @@ Public Class TestDataTable Inherits TestCase
 
     End Sub
     Public Sub Test_UpdateTable_001()
-    Var exp As clSerieDataTable = TestHelpers.GetTable1()
+    Var exp As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Var act As New clSerieDataTable("MyTable")
 

@@ -638,7 +638,15 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     # Var tmpName As String
     Var tempColumn As clAbstractDataSerie = Self.DataSerie(prmColumnName)
 
-    If tempColumn = Nothing Then Return
+    If tempColumn = Nothing Then
+      mdHelpers.DataLibLogs().WriteError(cstdomainSerieDataTable _
+        , CurrentMethodName() _
+        , cstColumnNotFound _
+        , [prmColumnName, Self.Name()] _
+        )
+      Return
+
+    End If
 
     Return Self.AppendRowFilterByValues(tempColumn, prmValues, prmIncludeIfEqual)
 
@@ -713,9 +721,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Self.ResetCachedFilter()
 
-    Var tmpSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
+    Var tmpFilterSerieIndex As Integer = Self.RowFilterDataSerieIndex(prmMaskSerieName)
 
-    If tmpSerieIndex < 0 Then
+    If tmpFilterSerieIndex < 0 Then
       mdHelpers.DataLibLogs().WriteError(cstDomainSerieDataTable _
         , CurrentMethodName() _
         , cstCannotFindMask _
@@ -726,7 +734,7 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End If
 
 
-    Self.internal_RemoveFilter(tmpSerieIndex)
+    Self.internal_RemoveFilter(tmpFilterSerieIndex)
 
     Return
 
@@ -772,9 +780,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     End Sub
     ## Remove all optional masking data serie. The default serie is unaffected
-    Public Sub RemoveRowFilter(prmSerieIndex As integer)
+    Public Sub RemoveRowFilter(prmFilterSerieIndex As integer)
 
-    Self.internal_RemoveFilter(prmSerieIndex)
+    Self.internal_RemoveFilter(prmFilterSerieIndex)
 
     Return
 
@@ -784,7 +792,15 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Var tempColumn As clAbstractDataSerie = Self.DataSerie(prmColumnName)
 
-    If tempColumn = Nothing Then Return
+    If tempColumn = Nothing Then
+      mdHelpers.DataLibLogs().WriteError(cstdomainSerieDataTable _
+        , CurrentMethodName() _
+        , cstColumnNotFound _
+        , [prmColumnName, Self.Name()] _
+        )
+      Return
+
+    End If
 
     Return Self.AppendRowFilterByRange(tempColumn, prmMinimum, prmMaximum, prmIncludeIfEqual)
 
@@ -879,4 +895,5 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     End Sub
   Public Const cstRemovingRowFilter As string = "Removing row filter on [%0].[%1]"
   Public Const cstDomainSerieDataTable As string = "libdata.seriedatatable"
+  Public Const cstColumnNotFound As string = "Column %0 not found in table %1"
 End Class

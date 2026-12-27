@@ -42,7 +42,7 @@ Public Module modPerfTests
 
   Var temp As Integer = nbDim + nbVal
 
-  lb.WriteInformation("", "Table " + nbDim.ToString() + " dim. and " + nbVal.ToString() + " values, total " + temp.ToString() + " fields.")
+  lb.WriteInformation("Tests", "", "Table " + nbDim.ToString() + " dim. and " + nbVal.ToString() + " values, total " + temp.ToString() + " fields.")
 
 
   Var tbl As New clSerieDataTable("Mytable")
@@ -62,7 +62,7 @@ Public Module modPerfTests
 
   lb.EndTask("CreateTable")
 
-  lb.WriteInformation("", "Adding " + nbRows.ToString())
+  lb.WriteInformation("", "", "Adding " + nbRows.ToString())
 
   lb.StartTask("Prepare data")
 
@@ -79,7 +79,8 @@ Public Module modPerfTests
 
   lb.StartTask("Populate Table")
 
-  lb.WriteInformation("PerfTest_one", "table contains %0 rows.", tempStore.Count.ToString())
+
+  lb.WriteInformation("", "PerfTest_one", "table contains %0 rows.", [tempStore.Count.ToString()])
 
   If prmStoreData Then
     For Each p As Array(Of Object) In tempStore

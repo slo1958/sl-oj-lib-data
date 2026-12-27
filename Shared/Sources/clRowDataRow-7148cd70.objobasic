@@ -4,6 +4,7 @@ Public Class clRowDataRow
     Public Constructor(prmCount As integer)
 
     Self.mDataCell.Resize(prmCount)
+    Self.mVisibilityResultFlag = True
 
     End Constructor
     Public Sub SetCell(prmIndex As integer, prmValue As Object)
@@ -20,4 +21,46 @@ Public Class clRowDataRow
     Return mDataCell.LastIndex
 
     End Function
+    Public Function IsHidden() As Boolean
+    Pragma unused prmRowIndex
+
+    Return Not Self.mVisibilityResultFlag
+
+    End Function
+    Public Property mVisibilityResultFlag As Boolean
+    Public Sub UpdateVisibiityResults(prmOverride() As Boolean)
+
+    If prmOverride.Count = 0 Then
+      Self.mVisibilityResultFlag = True
+      Return
+
+    End If
+
+    Var res As Boolean = True
+
+    For i As Integer = 0 To prmOverride.LastIndex
+      res = res And (prmOverride[i] Or Self.mVisibilityFlags[i])
+
+    Next
+
+    Self.mVisibilityResultFlag = res
+
+    Return
+
+
+    End Sub
+    Public Sub SetVisibilityFlag(prmFlagindex As integer, prmValue As Boolean)
+
+
+    If Self.mVisibilityFlags.Count < prmFlagindex + 1 Then
+      Self.mVisibilityFlags.Resize(prmFlagindex + 1)
+
+    End If
+
+    Self.mVisibilityFlags[prmFlagindex] = prmValue
+
+    Return
+
+    End Sub
+    Public Property mVisibilityFlags() As Boolean
 End Class

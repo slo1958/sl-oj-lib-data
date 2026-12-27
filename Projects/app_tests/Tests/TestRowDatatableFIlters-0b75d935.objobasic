@@ -1,0 +1,45 @@
+Public Class TestRowDatatableFIlters Inherits TestCase
+      Sub TestExample()
+    Assert.True(True)
+      End Sub
+    Public Sub Test_Filter_001()
+    #
+    # Test on one dimension, one value
+    #
+    Var src As clRowDataTable = TestHelpers.GetRowTable1()
+
+    Var exptemp As String = "Country"
+
+    Var acttemp As String
+
+    acttemp = src.AppendRowFilterByValues("Country", ["France"], True)
+
+    Var act As New clSerieDataTable("ACT")
+    act.AppendFromTable(src)
+
+    Var exp As New clSerieDataTable("EXP")
+
+
+    Var c1 As New clStringDataSerie("Country")
+    Var c2 As New clStringDataSerie("City")
+    Var c3 As New clDoubleDataSerie("Sales")
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(200)
+
+    c1.AppendItem("France")
+    c2.AppendItem("Paris")
+    c3.AppendItem(230)
+
+    exp.AppendDataSerie(c1)
+    exp.AppendDataSerie(c2)
+    exp.AppendDataSerie(c3)
+
+    Assert.equal(exptemp, acttemp, "Test_Filter_001")
+
+    TestHelpers.CheckTable(exp, act, "Test_Filter_001")
+
+
+    End Sub
+End Class

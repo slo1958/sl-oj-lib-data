@@ -13,6 +13,8 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     Self.mStructure = prmStructure
 
+    Self.mVisibilityFilterReady = True
+
     Return
 
 
@@ -23,6 +25,9 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     Self.mStructure = Nothing
 
+    Self.mVisibilityFilterReady = True
+
+    Return
 
     End Constructor
     ## Add fields from the data row to the table using field names
@@ -194,8 +199,12 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Public Const cstErrFieldAlreadyDefined As string = "Field [%0] already defined in [%1]"
     Public Function RowIsHidden(prmRowIndex As integer) As Boolean
     Pragma unused prmRowIndex
-    # clRowDataTable does not support filtering (yet)
-    Return False
+
+
+    If Not Self.mVisibilityFilterReady Then Self.PrepareFilteredScan()
+
+    Return Self.mDataRows[prmRowIndex].IsHidden()
+
 
     End Function
     Public Function ColumnIndex(prmColumnName As string) As integer
@@ -224,4 +233,120 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     End Sub
     Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
   Public Const cstDomainRowDataTable As string = "libdata.rowdatatable"
+    Public Property mFilteredFieldNames() As String
+    Public Sub PrepareFilteredScan()
+
+    If Self.mDataRows.Count = 0 Then Return
+
+    If Self.mFilteredFieldNames.Count = 0 Then
+      Self.mVisibilityFilterReady = True
+
+      Return
+
+    End If
+
+    Var bmOverride() As Boolean
+    bmOverride.Resize(Self.mFilteredFieldNames.Count)
+
+    For i As Integer = 0 To Self.mFilteredFieldNames.LastIndex
+      bmOverride[i] = Self.mFilteredFieldNames[i] = ""
+
+    Next
+
+
+    For i As Integer = 0 To Self.mDataRows.LastIndex
+      Self.mDataRows[i].UpdateVisibiityResults(bmOverride)
+
+    Next
+
+    Return
+
+    End Sub
+    Protected Property mVisibilityFilterReady As Boolean
+    Private Function FindFreeMaskSlot() As integer
+
+    If Self.mFilteredFieldNames.Count > 0 Then
+      For i As Integer = 0 To Self.mFilteredFieldNames.LastIndex
+        If Self.mFilteredFieldNames[i] = "" Then Return i
+
+      Next
+
+    End If
+
+    Self.mFilteredFieldNames.Append("")
+
+    Return Self.mFilteredFieldNames.LastIndex
+
+
+    End Function
+    Private Sub internal_AddFilter(prmMaskIndex As integer, prmMaskedFieldName As string, prmRowScanned As integer, prmRowSelected As integer)
+    Pragma unused prmRowScanned
+
+    If Self.mFilteredFieldNames[prmMaskIndex] <> "" Then
+
+      Return
+    End If
+
+
+
+    Self.mVisibilityFilterReady = False
+
+    Self.mFilteredFieldNames[prmMaskIndex] = prmMaskedFieldName
+
+    mdHelpers.DataLibLogs().WriteMessage(cstDomainRowDataTable _
+      , currentmethodname() _
+      , cstAddingRowFilter _
+      , [Self.Name() _
+      , prmMaskedFieldName _
+      , prmRowSelected.ToString()] _
+      )
+
+    Return
+    End Sub
+    Const MY_CONSTANT As Integer = 0
+    Public Const cstAddingRowFilter As string = "Adding row filter on [%0].[%1], %2 element(s) selected."
+    Public Function AppendRowFilterByValues(prmColumnName As string, prmValues() As Object, prmIncludeIfEqual As Boolean) As string
+
+    Var rowScanned As Integer
+    Var rowSelected As Integer
+
+    Var filterIndex As Integer = Self.FindFreeMaskSlot()
+    Var colIndex As Integer = Self.ColumnIndex(prmColumnName)
+
+    If Self.CountRows() = 0 Then Return
+
+    If filterIndex < 0 Then Return
+
+    If colIndex < 0 Then
+      mdHelpers.DataLibLogs().WriteError(cstdomainRowDataTable _
+        , CurrentMethodName() _
+        , cstColumnNotFound _
+        , [prmColumnName, Self.Name()] _
+        )
+      Return
+
+    End If
+
+
+
+    For i As Integer = 0 To Self.mDataRows.LastIndex
+      Var equResults As Boolean = False
+      For Each v As Object In prmValues
+        equResults = equResults Or (Self.mDataRows[i].Cell(colIndex) = v)
+      Next
+
+      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+      Self.mDataRows[i].SetVisibilityFlag(filterIndex, tmpCompare)
+      rowScanned += 1
+      If tmpCompare Then rowSelected += 1
+
+    Next
+
+    Self.internal_AddFilter(filterIndex, prmColumnName, rowScanned, rowSelected)
+
+    Return prmColumnName
+
+    End Function
+    Public Const cstColumnNotFound As string = "Column %0 not found in table %1"
 End Class

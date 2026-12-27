@@ -123,7 +123,7 @@ Module TestHelpers
     Return
 
     End Sub
-    Public Function GetTable1() As clSerieDataTable
+    Public Function GetSerieTable1() As clSerieDataTable
     Var table1 As New clSerieDataTable("MyTable")
 
     Var c1 As New clStringDataSerie("Country")
@@ -237,4 +237,21 @@ Module TestHelpers
 
     Next
     End Sub
+    Public Function GetRowTable1() As clRowDataTable
+    Var table1 As New clRowDataTable("MyTable")
+
+    table1.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    table1.AppendColumn(New clDataField("City", clDataField.cstTypeString))
+    table1.AppendColumn(New clDataField("Sales", clDataField.cstTypeDouble))
+
+    table1.AppendDataRow(["Belgium", "Brussels", 100])
+    table1.AppendDataRow(["France", "Paris", 200])
+    table1.AppendDataRow(["Belgium", "Brussels", 110])
+    table1.AppendDataRow(["Belgium", "Brussels", 120])
+    table1.AppendDataRow(["France", "Paris", 230])
+    table1.AppendDataRow(["Belgium", "Brussels", 130])
+
+    Return table1
+
+    End Function
 End Module

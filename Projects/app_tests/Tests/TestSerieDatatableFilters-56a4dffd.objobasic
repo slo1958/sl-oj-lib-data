@@ -1,4 +1,4 @@
-Public Class TestDatatableFilters Inherits TestCase
+Public Class TestSerieDatatableFilters Inherits TestCase
       Sub TestExample()
     Assert.True(True)
       End Sub
@@ -6,7 +6,7 @@ Public Class TestDatatableFilters Inherits TestCase
     #
     # Test on one dimension, one value
     #
-    Var src As clSerieDataTable = TestHelpers.GetTable1()
+    Var src As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Var exptemp As String = "Country=France"
 
@@ -47,7 +47,7 @@ Public Class TestDatatableFilters Inherits TestCase
     #
     # Test on one dimension, two values
     #
-    Var src As clSerieDataTable = TestHelpers.GetTable1()
+    Var src As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Var exptemp As String = "Country=France,..."
 
@@ -59,7 +59,7 @@ Public Class TestDatatableFilters Inherits TestCase
     Var act As New clSerieDataTable("ACT")
     act.AppendFromTable(src)
 
-    Var exp As clSerieDataTable = TestHelpers.GetTable1()
+    Var exp As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Assert.equal(exptemp, acttemp, "Test_Filter_002")
 
@@ -71,7 +71,7 @@ Public Class TestDatatableFilters Inherits TestCase
     #
     # Test on one measure, in range
     #
-    Var src As clSerieDataTable = TestHelpers.GetTable1()
+    Var src As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Var exptemp As String = "200 <= Sales <= 230"
 
@@ -112,7 +112,7 @@ Public Class TestDatatableFilters Inherits TestCase
     #
     # Test on one measure, below max
     #
-    Var src As clSerieDataTable = TestHelpers.GetTable1()
+    Var src As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Var exptemp As String = "Sales <= 120"
 
@@ -158,7 +158,7 @@ Public Class TestDatatableFilters Inherits TestCase
     # Test on one measure, above min
     #
 
-    Var src As clSerieDataTable = TestHelpers.GetTable1()
+    Var src As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Var exptemp As String = "220 <= Sales"
 
@@ -197,7 +197,7 @@ Public Class TestDatatableFilters Inherits TestCase
     # - one measure, In range
     # - one dimension, one value
     #
-    Var src As clSerieDataTable = TestHelpers.GetTable1()
+    Var src As clSerieDataTable = TestHelpers.GetSerieTable1()
 
     Var exptemp1 As String = "100 <= Sales <= 200"
     Var exptemp2 As String = "Country=France"

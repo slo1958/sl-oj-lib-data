@@ -4,16 +4,14 @@ Public Class DataTypeTests Inherits TestCase
     CheckType(New clAutoIncrementDataSerie("AutoIncrement"), clDataField.cstTypeInteger)
 
     CheckType(New clBooleanDataSerie("clBooleanDataSerie"), clDataField.cstTypeBoolean)
-    CheckType(New clBooleanAsObjectDataSerie("clBooleanAsObjectDataSerie"), clDataField.cstTypeBoolean)
 
     CheckType(New clIntegerDataSerie("clIntegerDataSerie"), clDataField.cstTypeInteger)
-    CheckType(New clIntegerAsObjectDataSerie("clIntegerAsObjectDataSerie"), clDataField.cstTypeInteger)
+
 
     CheckType(New clDoubleDataSerie("clDoubleDataSerie"), clDataField.cstTypeDouble)
-    CheckType(New clDoubleAsObjectDataSerie("clDoubleAsObjectDataSerie"), clDataField.cstTypeDouble)
 
     CheckType(New clStringDataSerie("clStringDataSerie"), clDataField.cstTypeString)
-    CheckType(New clStringAsObjectDataSerie("clStringAsObjectDataSerie"), clDataField.cstTypeString)
+
     CheckType(New clStringCompressedDataSerie("clStringCompressedDataSerie"), clDataField.cstTypeString)
 
     End Sub
