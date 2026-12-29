@@ -539,4 +539,45 @@ Public Class clDoubleDataSerie Inherits clAbstractDataSerie
 
 
     End Function
+    Public Function BuildRowFilterByRange(prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As clBooleanDataSerie
+
+    Var tmpName As String
+
+    Var rowScanned As Integer
+    Var rowSelected As Integer
+
+
+    If prmMinimum = -Double.Infinity And prmMaximum = Double.Infinity Then
+      Return Nothing
+    End If
+
+    tmpName = cstRangeFilterDefaultSerieNameTemplate + Self.Name()
+
+    Var tmpSerie As New clBooleanDataSerie(tmpName)
+
+    For i As Integer = 0 To Self.LastIndex()
+      Var equResults As Boolean
+
+      equResults = (prmMinimum <= Self.Item(i)) And (Self.Item(i) <= prmMaximum)
+
+      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+      rowScanned += 1
+      If tmpCompare Then rowSelected += 1
+
+      tmpSerie.AppendItem(tmpCompare)
+
+    Next
+
+
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Scanned rows: " + rowScanned.ToString())
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Selected rows: " + rowSelected.ToString())
+
+
+    tmpSerie.SetFileteredFieldName(Self.Name())
+
+    Return tmpSerie
+
+    End Function
+  Public Const cstRangeFilterDefaultSerieNameTemplate As string = "RowFilter"
 End Class

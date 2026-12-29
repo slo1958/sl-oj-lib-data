@@ -810,28 +810,27 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     tmpName = BuildUniqueColumnName(tmpName)
 
-    Var tmpSerie As New clBooleanDataSerie(tmpName)
+    Var tmpSerie As clBooleanDataSerie = clDoubleDataSerie(prmSourceData).BuildRowFilterByRange(prmMinimum, prmMaximum, prmIncludeIfEqual)
 
-    For i As Integer = 0 To prmSourceData.LastIndex()
-      Var equResults As Boolean
+    # For i As Integer = 0 To prmSourceData.LastIndex()
+    # Var equResults As Boolean
 
-      equResults = (prmMinimum <= prmSourceData.Item(i)) And (prmSourceData.Item(i) <= prmMaximum)
+    # equResults = (prmMinimum <= prmSourceData.Item(i)) And (prmSourceData.Item(i) <= prmMaximum)
 
-      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+    # Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
 
-      rowScanned += 1
-      If tmpCompare Then rowSelected += 1
+    # rowScanned += 1
+    # If tmpCompare Then rowSelected += 1
 
-      tmpSerie.AppendItem(tmpCompare)
+    # tmpSerie.AppendItem(tmpCompare)
 
-    Next
+    # Next
 
 
     tmpSerie.AppendMetadata("AppendRowFilterByValue", "Scanned rows: " + rowScanned.ToString())
     tmpSerie.AppendMetadata("AppendRowFilterByValue", "Selected rows: " + rowSelected.ToString())
 
-
-    tmpSerie.SetFileteredFieldName(prmSourceData.Name())
+    tmpSerie.Rename(tmpName)
 
     Self.internal_AddFilter(tmpSerie)
 
@@ -912,4 +911,50 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Return Self.DataSerie(tempIndex).FieldDefinition()
 
       End Function
+    Public Function AppendRowFilterByRangeOld(prmSourceData As clAbstractDataSerie, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
+
+    Var tmpName As String
+
+    Var rowScanned As Integer
+    Var rowSelected As Integer
+
+
+    If prmMinimum = -Double.Infinity And prmMaximum = Double.Infinity Then
+      Return
+
+    Else
+      tmpName = Self.BuildFilterName(prmSourceData.Name(), prmMinimum, prmMaximum, prmIncludeIfEqual)
+
+    End If
+
+    tmpName = BuildUniqueColumnName(tmpName)
+
+    Var tmpSerie As New clBooleanDataSerie(tmpName)
+
+    For i As Integer = 0 To prmSourceData.LastIndex()
+      Var equResults As Boolean
+
+      equResults = (prmMinimum <= prmSourceData.Item(i)) And (prmSourceData.Item(i) <= prmMaximum)
+
+      Var tmpCompare As Boolean = (equResults Xor (Not prmIncludeIfEqual))
+
+      rowScanned += 1
+      If tmpCompare Then rowSelected += 1
+
+      tmpSerie.AppendItem(tmpCompare)
+
+    Next
+
+
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Scanned rows: " + rowScanned.ToString())
+    tmpSerie.AppendMetadata("AppendRowFilterByValue", "Selected rows: " + rowSelected.ToString())
+
+
+    tmpSerie.SetFileteredFieldName(prmSourceData.Name())
+
+    Self.internal_AddFilter(tmpSerie)
+
+    Return tmpName
+
+    End Function
 End Class
