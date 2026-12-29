@@ -425,4 +425,10 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Return fieldValue
 
     End Function
+    Public Sub AppendColumn(prmColumnName As string, prmColumnType As string)
+
+    Self.internal_appendcolumn_from_string_params(prmColumnName, prmColumnType)
+
+
+    End Sub
 End Class

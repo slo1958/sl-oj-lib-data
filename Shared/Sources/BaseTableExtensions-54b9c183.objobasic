@@ -190,7 +190,7 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
 
   Return results
   End Function
-  Private Function BuildIndexStore(prmTbl As clSerieDataTable, prmKeyFields() As string, prmAggregFields() As string) As clIndexStore
+  Private Function BuildIndexStore_Old_Version(prmTbl As clSerieDataTable, prmKeyFields() As string, prmAggregFields() As string) As clIndexStore
 
   Var keySerieIndexes() As Integer
   Var valueSerieIndexes() As Integer
@@ -212,7 +212,7 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
     Var indexkeys() As String
     Var values() As Double
 
-    # Using iterator prodiving internal row index, do not forget to offset field index by one
+    # Using iterator prodiving internal row index, we need to offset field index by one
     For Each x As Integer In keySerieIndexes
       If x < 0 Then
         indexkeys.Append("")
@@ -242,27 +242,12 @@ Public Const cstRowCountColumnName As string = "SYS$Count"
   Return tempIndex
 
   End Function
-  Private Sub AddKeyFields(prmTable As clSerieDataTable, prmKeyFields() As string)
-
-  #
-  # Add data series matching key fields
-  #
-  For Each f As String In prmKeyFields
-    prmTable.AppendDataSerie(New clStringDataSerie(f))
-
-  Next
-
-  Return
-
-  End Sub
-  Private Function AddCounterField(prmTable As clSerieDataTable) As string
+  Private Function AddCounterField(prmTable As clAbstractDataTable) As string
   # Add a field to hold the row counter
   #
   Var cntColumnName As String = prmTable.BuildUniqueColumnName(cstRowCountColumnName)
 
-  Var cntSerie As New clIntegerDataSerie(cntColumnName)
-
-  prmTable.AppendDataSerie(cntSerie)
+  prmTable.AppendColumn(New clDataField(cntColumnName, clDataField.cstTypeInteger))
 
   Return cntColumnName
 
@@ -382,4 +367,132 @@ Public Const cstTablenamePrefixGetGroupBy As string = "Groupby using %0"
 
   Return results
   End Function
+  Private Function BuildIndexStore(prmTbl As clAbstractDataTable, prmKeyFields() As string, prmAggregFields() As string) As clIndexStore
+
+  Var keySerieIndexes() As Integer
+  Var valueSerieIndexes() As Integer
+
+  For Each f As String In prmKeyFields
+    keySerieIndexes.Append(prmTbl.ColumnIndex(f))
+
+  Next
+
+  For Each f As String In prmAggregFields
+    valueSerieIndexes.Append(prmTbl.ColumnIndex(f))
+
+  Next
+
+  # Allocate index mgr with enough space for the fields
+  Var tempIndex As New clIndexStore(keySerieIndexes.Count, valueSerieIndexes.Count)
+
+  For Each r As clDataRow In New clByRowWithIndex(prmTbl)
+    Var indexkeys() As String
+    Var values() As Double
+
+    # Using iterator prodiving internal row index, we need to offset field index by one
+    For Each x As Integer In keySerieIndexes
+      If x < 0 Then
+        indexkeys.Append("")
+
+      Else
+        indexkeys.Append(r.FieldValue(x + 1).ToString())
+
+      End If
+
+    Next
+
+    For Each x As Integer In valueSerieIndexes
+      If x < 0 Then
+        values.Append(0)
+
+      Else
+        values.Append(Double(r.FieldValue(x + 1)))
+
+      End If
+
+    Next
+
+    tempIndex.AddIndexEntry(indexkeys, Integer(r.FieldValue(0)), values)
+
+  Next
+
+  Return tempIndex
+
+  End Function
+  ## Return the list of distinct combinations of selected fields
+  Public Function GetDistinct(Extends s As clRowDataTable, prmKeyFields() As string) As clRowDataTable
+
+  #
+  # Create output data table
+  #
+  Var results As New clRowDataTable(BuildFullTableName(cstTablenamePrefixGetDistinct, s.Name()))
+
+  If prmKeyFields.Count = 0 Then
+
+    results.AppendColumn(New clDataField(cstRowCountColumnName, clDataField.cstTypeInteger))
+    results.AppendDataRow([s.CountRows()])
+
+    Return results
+
+  End If
+
+
+  # 
+  # Create the index store
+  #
+  Var tempIndex As clIndexStore = BuildIndexStore(s, prmKeyFields, [])
+
+  #
+  # Add data series matching key fields
+  #
+  AddKeyFields(results, prmKeyFields)
+
+
+  #
+  # Add a field to hold the row counter
+  #
+  Var cntColumnName As String = AddCounterField(results)
+
+
+  Var outrow As New clDataRow(results.TableStructure())
+
+  For Each indexRow As clIndexOutputRow In tempIndex.GetFlattenedIndex()
+    outrow.ResetFields()
+
+    # All key fields are available in the index output row
+    For x As Integer = 0 To prmKeyFields.LastIndex
+      # For Each x As Integer In serieIndexes
+      If x >= 0 Then
+        outrow.SetFieldValue(x, indexRow.GetKey(x))
+
+      End If
+
+    Next
+
+    Var nbSourceRows As Integer = indexRow.GetAllIndexes().Count
+
+    outrow.SetFieldValue(cntColumnName, nbSourceRows)
+
+    results.AppendDataRow(outrow)
+
+
+  Next
+
+  Return results
+
+
+  End Function
+  Private Sub AddKeyFields(prmTable As clAbstractDataTable, prmKeyFields() As string)
+
+  #
+  # Add data series matching key fields
+  #
+  For Each f As String In prmKeyFields
+    prmTable.AppendColumn(New clDataField(f, clDataField.cstTypeString))
+
+  Next
+
+  Return
+
+  End Sub
 End Module

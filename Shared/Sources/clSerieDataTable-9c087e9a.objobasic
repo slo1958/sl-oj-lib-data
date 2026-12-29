@@ -389,23 +389,6 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Function
-    Public Function BuildUniqueColumnName(prmBaseColumnName As string) As string
-
-    Var tempColumnName As String = prmBaseColumnName
-    Var cntFieldCount As Integer = 1
-    #
-    # Make unique
-    #
-    While Self.ColumnIndex(tempColumnName) >= 0
-      tempColumnName = prmBaseColumnName + "_" + cntFieldCount.ToString()
-      cntFieldCount += 1
-
-    Wend
-
-    Return tempColumnName
-
-
-    End Function
     Protected Property nnnmUserMaskMode() As Boolean
   Public Const cstCannotFindMask As String = "Cannot find user mask data serie [%0] in table [%1]"
     Public Function RowFilterDataSerieIndex(prmMaskSerieName As string) As integer
@@ -467,6 +450,9 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
     Public Sub AppendColumn(prmFieldDefinition As clDataField)
 
     Var tempDataSerie As clAbstractDataSerie = mdHelpers.DataSerieFactory(prmFieldDefinition)
+
+    tempDataSerie.FieldDefinition().SetDefaultValue(prmFieldDefinition.DefaultValue())
+    tempDataSerie.FieldDefinition().SetDisplayName(prmFieldDefinition.DisplayName())
 
     Self.Internal_AppendDataSerie(tempDataSerie)
 
@@ -896,4 +882,12 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
   Public Const cstRemovingRowFilter As string = "Removing row filter on [%0].[%1]"
   Public Const cstDomainSerieDataTable As string = "libdata.seriedatatable"
   Public Const cstColumnNotFound As string = "Column %0 not found in table %1"
+    Public Sub AppendColumn(prmColumnName As string, prmColumnType As string)
+
+    Self.internal_appendcolumn_from_string_params(prmColumnName, prmColumnType)
+
+
+
+
+    End Sub
 End Class

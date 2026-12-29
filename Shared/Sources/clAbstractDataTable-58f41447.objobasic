@@ -143,4 +143,37 @@ Public Abstract Class clAbstractDataTable
     Public Abstract Function AppendRowFilterByRange(prmColumnName As string, prmMinimum As double, prmMaximum As double, prmIncludeIfEqual As Boolean) As string
     Public Abstract Function RowFilterIndexByFilteredField(prmFilteredFieldName As string) As integer
     Public Abstract Sub RemoveRowFilter(prmFilterSerieIndex As integer)
+    Public Function BuildUniqueColumnName(prmBaseColumnName As string) As string
+
+    Var tempColumnName As String = prmBaseColumnName
+    Var cntFieldCount As Integer = 1
+    #
+    # Make unique
+    #
+    While Self.ColumnIndex(tempColumnName) >= 0
+      tempColumnName = prmBaseColumnName + "_" + cntFieldCount.ToString()
+      cntFieldCount += 1
+
+    Wend
+
+    Return tempColumnName
+
+
+    End Function
+    ## This could be defined here, but compiler complains
+    ## #
+    ## #Var tempField As New clDataField(prmColumnName, prmColumnType)
+    ## #
+    ## #Self.AppendColumn(tempField)
+    ##
+    ##
+    Public Abstract Sub AppendColumn(prmColumnName As string, prmColumnType As string)
+    Protected Sub internal_appendcolumn_from_string_params(prmColumnName As string, prmColumnType As string)
+    Var tempField As New clDataField(prmColumnName, prmColumnType)
+
+    Self.AppendColumn(tempField)
+
+
+
+    End Sub
 End Class

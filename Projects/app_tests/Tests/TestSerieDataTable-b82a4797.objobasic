@@ -59,28 +59,11 @@ Public Class TestSerieDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", 7])
     exp.AppendDataRow(["France", 3])
 
-    TestHelpers.CheckTable(exp, act, "Test_GroupBy_002A")
-
-    act = t.GetDistinct(["Country", "City"])
-
-    exp = New clSerieDataTable("Exp Mytable")
-    exp.AppendDataSerie(New clStringDataSerie("Country"))
-    exp.AppendDataSerie(New clStringDataSerie("City"))
-    exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
-
-    exp.AppendDataRow(["Belgium", "Brussels", 4])
-    exp.AppendDataRow(["Belgium", "Liege", 1])
-    exp.AppendDataRow(["Belgium", "Nivelles", 2])
-    exp.AppendDataRow(["France", "Paris", 2])
-    exp.AppendDataRow(["France", "Lyon", 1])
-
-    TestHelpers.CheckTable(exp, act, "Test_GroupBy_002B")
-
-
+    TestHelpers.CheckTable(exp, act, CurrentMethodName())
 
     Return
     End Sub
-    Public Sub Test_GroupBy_003()
+    Public Sub Test_GroupBy_004()
 
     Var t As New clSerieDataTable("MyTable")
 
@@ -112,29 +95,11 @@ Public Class TestSerieDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "", 7])
     exp.AppendDataRow(["France", "", 3])
 
-    TestHelpers.CheckTable(exp, act, "Test_GroupBy_003A")
-
-    act = t.GetDistinct(["Country", "Something", "City"])
-
-    exp = New clSerieDataTable("Exp Mytable")
-    exp.AppendDataSerie(New clStringDataSerie("Country"))
-    exp.AppendDataSerie(New clStringDataSerie("Something"))
-    exp.AppendDataSerie(New clStringDataSerie("City"))
-    exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
-
-    exp.AppendDataRow(["Belgium", "", "Brussels", 4])
-    exp.AppendDataRow(["Belgium", "", "Liege", 1])
-    exp.AppendDataRow(["Belgium", "", "Nivelles", 2])
-    exp.AppendDataRow(["France", "", "Paris", 2])
-    exp.AppendDataRow(["France", "", "Lyon", 1])
-
-    TestHelpers.CheckTable(exp, act, "Test_GroupBy_003B")
-
-
+    TestHelpers.CheckTable(exp, act, CurrentMethodName())
 
     Return
     End Sub
-    Public Sub Test_GroupBy_004()
+    Public Sub Test_GroupBy_006()
 
     Var t As New clSerieDataTable("MyTable")
 
@@ -162,7 +127,7 @@ Public Class TestSerieDataTable Inherits TestCase
     exp.AppendDataRow(["Belgium", "", 4, 460.0, 100.0, 130.0])
     exp.AppendDataRow(["France", "", 2, 430.0, 200.0, 230.0])
 
-    TestHelpers.CheckTable(exp, act, "Test_GroupBy_004")
+    TestHelpers.CheckTable(exp, act, CurrentMethodName())
 
 
     End Sub
@@ -538,7 +503,7 @@ Public Class TestSerieDataTable Inherits TestCase
 
     TestHelpers.CheckTable(exp, act, "Test_TableTransfer_006")
     End Sub
-    Public Sub Test_GroupBy_005()
+    Public Sub Test_GroupBy_007()
 
     Var t As New clSerieDataTable("MyTable")
 
@@ -564,6 +529,90 @@ Public Class TestSerieDataTable Inherits TestCase
     exp.AppendDataRow(["France", "Paris", 2])
 
     TestHelpers.CheckTable(exp, act, CurrentMethodName())
+
+    Return
+    End Sub
+    Public Sub Test_GroupBy_005()
+
+    Var t As New clSerieDataTable("MyTable")
+
+    t.AppendDataSerie(New clStringDataSerie("Country"))
+    t.AppendDataSerie(New clStringDataSerie("City"))
+    t.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Liege", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["France", "Lyon", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var act As clSerieDataTable
+    Var exp As clSerieDataTable
+
+
+    act = t.GetDistinct(["Country", "Something", "City"])
+
+    exp = New clSerieDataTable("Exp Mytable")
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clStringDataSerie("Something"))
+    exp.AppendDataSerie(New clStringDataSerie("City"))
+    exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
+
+    exp.AppendDataRow(["Belgium", "", "Brussels", 4])
+    exp.AppendDataRow(["Belgium", "", "Liege", 1])
+    exp.AppendDataRow(["Belgium", "", "Nivelles", 2])
+    exp.AppendDataRow(["France", "", "Paris", 2])
+    exp.AppendDataRow(["France", "", "Lyon", 1])
+
+    TestHelpers.CheckTable(exp, act, CurrentMethodName())
+
+
+
+    Return
+    End Sub
+    Public Sub Test_GroupBy_003()
+
+    Var t As New clSerieDataTable("MyTable")
+
+    t.AppendDataSerie(New clStringDataSerie("Country"))
+    t.AppendDataSerie(New clStringDataSerie("City"))
+    t.AppendDataSerie(New clDoubleDataSerie("Sales"))
+
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Liege", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["France", "Lyon", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var act As clSerieDataTable
+    Var exp As clSerieDataTable
+
+    act = t.GetDistinct(["Country", "City"])
+
+    exp = New clSerieDataTable("Exp Mytable")
+    exp.AppendDataSerie(New clStringDataSerie("Country"))
+    exp.AppendDataSerie(New clStringDataSerie("City"))
+    exp.AppendDataSerie(New clIntegerDataSerie("SYS$Count"))
+
+    exp.AppendDataRow(["Belgium", "Brussels", 4])
+    exp.AppendDataRow(["Belgium", "Liege", 1])
+    exp.AppendDataRow(["Belgium", "Nivelles", 2])
+    exp.AppendDataRow(["France", "Paris", 2])
+    exp.AppendDataRow(["France", "Lyon", 1])
+
+    TestHelpers.CheckTable(exp, act,CurrentMethodName())
+
+
 
     Return
     End Sub

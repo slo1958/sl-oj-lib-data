@@ -80,6 +80,15 @@ Public Class clDataField
     Self.mDisplayName = ""
     Self.mDataType = CleanType(prmColumnType)
     Self.mDefaultValue = GetStandardDefaultValue(Self.mDataType)
+
+    If prmColumnType <> Self.mDataType Then
+      mdHelpers.DataLibLogs().WriteWarning(clDataStructure.cstDomainDataStructure _
+        , CurrentMethodName() _
+        , cstInvalidDataType _
+        , [prmColumnType, prmColumnName])
+
+    End If
+
     Return
 
 
@@ -165,4 +174,5 @@ Public Class clDataField
     Return
 
     End Sub
+  Private Const cstInvalidDataType As string = "Invalid data type %0 for column %1, using 'Undefined'"
 End Class
