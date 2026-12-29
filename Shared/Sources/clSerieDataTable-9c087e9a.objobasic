@@ -890,4 +890,26 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
 
     End Sub
+
+      Override Function ColumnDisplayName(prmColumnName As String) As String
+
+    Var tempIndex As Integer = Self.ColumnIndex(prmColumnName)
+
+    Return Self.mDataSeries[tempIndex].DisplayName()
+
+      End Function
+
+      Override Function ColumnDefinition(prmColumnIndex As Integer) As clDataField
+
+    Return Self.DataSerie(prmColumnIndex).FieldDefinition()
+
+      End Function
+
+      Override Function ColumnDefinition(prmColumnName As String) As clDataField
+
+    Var tempIndex As Integer = Self.ColumnIndex(prmColumnName)
+
+    Return Self.DataSerie(tempIndex).FieldDefinition()
+
+      End Function
 End Class

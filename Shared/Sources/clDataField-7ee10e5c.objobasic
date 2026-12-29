@@ -67,6 +67,8 @@ Public Class clDataField
     End Sub
     Constructor()
 
+    Self.mLockType = False
+
     Self.mName = "Unnamed"
     Self.mDisplayName = ""
     Self.mDataType = cstTypeUndefined
@@ -80,6 +82,8 @@ Public Class clDataField
     Self.mDisplayName = ""
     Self.mDataType = CleanType(prmColumnType)
     Self.mDefaultValue = GetStandardDefaultValue(Self.mDataType)
+
+    Self.mLockType = Self.mDataType <> clDataField.cstTypeUndefined
 
     If prmColumnType <> Self.mDataType Then
       mdHelpers.DataLibLogs().WriteWarning(clDataStructure.cstDomainDataStructure _
@@ -105,8 +109,18 @@ Public Class clDataField
     End Function
     Public Sub SetDataType(prmColumnType As string)
 
-    Self.mDataType = CleanType(prmColumnType)
-    Self.ResetDefaultValue()
+    If Self.mLockType Then
+      mdHelpers.DataLibLogs().WriteError(clDataStructure.cstDomainDataStructure _
+        , CurrentMethodName() _
+        , CstCannotUpdateType _
+        , [Self.mName, prmColumnType] _
+        )
+
+    Else
+      Self.mDataType = CleanType(prmColumnType)
+      Self.ResetDefaultValue()
+
+    End If
 
     End Sub
     Public Function DataType() As string
@@ -132,6 +146,8 @@ Public Class clDataField
     Self.mDisplayName = prmSourceFieldDefinition.mDisplayName
     Self.mDataType = prmSourceFieldDefinition.mDataType
     Self.mDefaultValue = prmSourceFieldDefinition.mDefaultValue
+
+    Self.mLockType = Self.mDataType <> clDataField.cstTypeUndefined
 
     Return
     End Constructor
@@ -175,4 +191,6 @@ Public Class clDataField
 
     End Sub
   Private Const cstInvalidDataType As string = "Invalid data type %0 for column %1, using 'Undefined'"
+    Private Property mLockType As Boolean
+  Private Const CstCannotUpdateType As string = "Cannot update datatype of %0 to %1, type is locked."
 End Class

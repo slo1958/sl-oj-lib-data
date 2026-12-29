@@ -1,0 +1,69 @@
+Public Class TestColumnAddition Inherits TestCase
+    Public Sub Test_AppencColumn_001()
+
+    Const cstTable As String = "aaa"
+    Const cstField As String = "field"
+
+    Var c As New clDataField(cstField, clDataField.cstTypeString)
+
+    c.SetDisplayName("Title")
+    c.SetDefaultValue("Default")
+
+    Var t As New clSerieDataTable(cstTable)
+    t.AppendColumn(c)
+
+    Var d As clDataField
+
+    # get the definition via dataserie
+    d = t.DataSerie(cstField).FieldDefinition()
+
+    assert.equal(d.DisplayName(), c.DisplayName(), CurrentMethodName())
+    assert.equal(d.DefaultValue(), c.DefaultValue(), CurrentMethodName())
+
+    End Sub
+    Public Sub Test_AppencColumn_002()
+
+    Const cstTable As String = "aaa"
+    Const cstField As String = "field"
+
+
+    Var c As New clDataField(cstField, clDataField.cstTypeString)
+
+    c.SetDisplayName("Title")
+    c.SetDefaultValue("Default")
+
+
+    Var t As New clRowDataTable(cstTable)
+    t.AppendColumn(c)
+
+    Var d As clDataField
+
+    d = t.ColumnDefinition(cstField)
+
+    assert.equal(d.DisplayName(), c.DisplayName(), CurrentMethodName())
+    assert.equal(d.DefaultValue(), c.DefaultValue(), CurrentMethodName())
+
+    End Sub
+    Public Sub Test_AppencColumn_003()
+
+    Const cstTable As String = "aaa"
+    Const cstField As String = "field"
+
+    Var c As New clDataField(cstField, clDataField.cstTypeString)
+
+    c.SetDisplayName("Title")
+    c.SetDefaultValue("Default")
+
+
+    Var t As New clSerieDataTable(cstTable)
+    t.AppendColumn(c)
+
+    Var d As clDataField
+
+    d = t.ColumnDefinition(cstField)
+
+    assert.equal(d.DisplayName(), c.DisplayName(), CurrentMethodName())
+    assert.equal(d.DefaultValue(), c.DefaultValue(), CurrentMethodName())
+
+    End Sub
+End Class

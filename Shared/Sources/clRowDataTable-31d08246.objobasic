@@ -117,7 +117,7 @@ Public Class clRowDataTable Inherits clAbstractDataTable
     Return Self.mStructure.Count()
     End Function
     Public Function ColumnName(prmColumnIndex As integer) As string
-    Var temp As clDataField = Self.mStructure.FieldDefinition(prmColumnIndex)
+    Var temp As clDataField = Self.ColumnDefinition(prmColumnIndex)
 
     If temp = Nothing Then Return ""
 
@@ -431,4 +431,28 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
 
     End Sub
+
+      Override Function ColumnDisplayName(prmColumnName As String) As String
+
+    Var tempIndex As Integer = Self.ColumnIndex(prmColumnName)
+
+    Return Self.ColumnName(tempIndex)
+
+      End Function
+
+      Override Function ColumnDefinition(prmColumnIndex As Integer) As clDataField
+
+    Return Self.mStructure.FieldDefinition(prmColumnIndex)
+
+
+      End Function
+
+      Override Function ColumnDefinition(prmColumnName As String) As clDataField
+
+    Var tempIndex As Integer = Self.ColumnIndex(prmColumnName)
+
+    Return Self.ColumnDefinition(tempIndex)
+
+
+      End Function
 End Class

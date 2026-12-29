@@ -142,4 +142,40 @@ Public Class TestRowDataTable Inherits TestCase
 
     Return
     End Sub
+    Public Sub Test_GroupBy_004()
+
+    Var t As New clRowDataTable("MyTable")
+
+    t.AppendColumn("Country", clDataField.cstTypeString)
+    t.AppendColumn("City", clDataField.cstTypeString)
+    t.AppendColumn("Sales", clDataField.cstTypeDouble)
+
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Liege", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+    t.AppendDataRow(["France", "Paris", 234])
+    t.AppendDataRow(["Belgium", "Nivelles", 123])
+    t.AppendDataRow(["France", "Lyon", 234])
+    t.AppendDataRow(["Belgium", "Brussels", 123])
+
+    Var act As clRowDataTable
+    Var exp As clRowDataTable
+
+    act = t.GetDistinct(["Country", "SomethingElse"])
+    exp = New clRowDataTable("Exp Mytable")
+
+    exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("SomethingElse", clDataField.cstTypeString))
+    exp.AppendColumn(New clDataField("SYS$Count", clDataField.cstTypeInteger))
+
+    exp.AppendDataRow(["Belgium", "", 7])
+    exp.AppendDataRow(["France", "", 3])
+
+    TestHelpers.CheckTable(exp, act, CurrentMethodName())
+
+    Return
+    End Sub
 End Class
