@@ -1,4 +1,4 @@
-Public Class TestColumnAddition Inherits TestCase
+Public Class TestAppendColumns Inherits TestCase
     Public Sub Test_AppencColumn_001()
 
     Const cstTable As String = "aaa"

@@ -1,6 +1,6 @@
 {
   "Version": 8,
-  "Name": "TestColumnAddition",
+  "Name": "TestAppendColumns",
   "Id": "7956493e-ecf5-4d43-a5fc-e1a014ae39cb",
   "Kind": "Class",
   "BuildScope": "Test",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "TestColumnAddition-7956493e.objobasic",
+  "CodeFile": "TestAppendColumns-7956493e.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []
