@@ -11,6 +11,12 @@
   "AvailableInDesigner": false,
   "CodeFile": "mdTableIO-8c4048c8.objobasic",
   "LayoutFile": "",
-  "Notes": [],
+  "Notes": [
+    {
+      "Name": "Requirements",
+      "Content": "This module requires sl-oj-lib-textfiles\n\n",
+      "IsPreviewMode": false
+    }
+  ],
   "InspectorBehaviour": []
 }

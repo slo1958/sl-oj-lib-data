@@ -4,4 +4,6 @@ Public Const LIBRARY_VERSION As String = "0.5"
 Public Const AUTHOR As String = "SLO1958"
 ## This library provides a class to csv, TSV, ... files
 Public Const LIBRARY_INFORMATION As String = "Lib TextFiles"
+Public Const LIBRARY_REPO As string = "https://github.com/slo1958/sl-oj-lib-textfiles.git"
+Public Const REQUIREMENTS As string = ""
 End Module

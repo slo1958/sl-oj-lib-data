@@ -4,4 +4,6 @@ Public Const LIBRARY_VERSION As String = "0.1"
 Public Const AUTHOR As String = "SLO1958"
 ## This library manages data table as a collection of columns
 Public Const LIBRARY_INFORMATION As String = "Lib Data"
+Public Const REQUIREMENTS As string = "sl-oj-lib-logging"
+Public Const LIBRARY_REPO As string = ""
 End Module
