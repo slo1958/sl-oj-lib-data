@@ -368,6 +368,30 @@ Public Module mdAggregate
   results.Resize(3)
 
   #
+  # Input format
+  #
+  #   output=aggregation:input
+  #
+  #   output = average:input
+  #
+  # Default
+  #
+  #     input 
+  #       [0] = sum of input
+  #       [1] = sum 
+  #       [2] = input
+  #
+  #     output = input
+  #       [0] = output
+  #       [1] = sum 
+  #       [2] = input
+  #
+  #     average:input
+  #       [0] = average of input
+  #       [1] = average 
+  #       [2] = input
+  #
+  #
   # 1 is output field name
   # 2 is aggregation mode as string
   # 3 is input field name
@@ -378,6 +402,7 @@ Public Module mdAggregate
   # Search for output field name
   index = temp.IndexOf("=")
 
+  # Extract output field name
   If index >= 0 Then
 
     Var s As String = temp.left(index).Trim()
@@ -386,6 +411,7 @@ Public Module mdAggregate
 
   End If
 
+  # extract aggregation mode
   index = temp.IndexOf(":")
 
   If index >= 0 Then
@@ -395,6 +421,7 @@ Public Module mdAggregate
 
   End If
 
+  # remaining string is input field
   results[2] = temp
 
 

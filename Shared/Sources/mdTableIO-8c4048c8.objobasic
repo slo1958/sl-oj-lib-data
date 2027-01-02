@@ -14,7 +14,6 @@ Public Module mdTableIO
 
   End If
 
-
   results = New clSerieDataTable(prmFile.Name)
   results.AppendMetaData(cstMetaWho, "Name:" + prmFile.Name)
   results.AppendMetaData(cstMetaWho, "Path:" + prmFile.Path.ToString())
@@ -51,27 +50,26 @@ Public Module mdTableIO
   End Function
 Public Const cstMetaWho As String = "File reader"
   Const cstMetaFromFile As String = "From file header"
-  Public Sub LoadTableFromFile(prmFile As FileSystemItem)
-
-
-  Var tempConfig As New clCSVConfiguration()
-  tempConfig.SetFieldSeparator(";")
-  tempConfig.SetHeaderLineCount(1)
-
-  LoadTableFromFile(prmfile, tempConfig, Nothing)
-
-  End Sub
-  Public Sub LoadTableFromFile(prmFile As FileSystemItem, prmConfig As clCSVConfiguration)
-  LoadTableFromFile(prmfile, prmConfig, Nothing)
-
-  End Sub
-  Public Sub LoadTableFromFile(prmFile As FileSystemItem, prmSorter As itfCSVLineSorter)
+  Public Function LoadTableFromFile(prmFile As FileSystemItem) As clSerieDataTable
 
   Var tempConfig As New clCSVConfiguration()
   tempConfig.SetFieldSeparator(";")
   tempConfig.SetHeaderLineCount(1)
 
-  LoadTableFromFile(prmfile, tempConfig, prmSorter)
+  Return LoadTableFromFile(prmfile, tempConfig, Nothing)
 
-  End Sub
+  End Function
+  Public Function LoadTableFromFile(prmFile As FileSystemItem, prmConfig As clCSVConfiguration) As clSerieDataTable
+  return LoadTableFromFile(prmfile, prmConfig, Nothing)
+
+  End Function
+  Public Function LoadTableFromFile(prmFile As FileSystemItem, prmSorter As itfCSVLineSorter) As clSerieDataTable
+
+  Var tempConfig As New clCSVConfiguration()
+  tempConfig.SetFieldSeparator(";")
+  tempConfig.SetHeaderLineCount(1)
+
+  return LoadTableFromFile(prmfile, tempConfig, prmSorter)
+
+  End Function
 End Module

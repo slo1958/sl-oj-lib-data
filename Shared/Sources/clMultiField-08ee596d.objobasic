@@ -1,0 +1,72 @@
+Public Class clMultiField
+
+    Public Constructor(prmValueCount As integer)
+
+    Self.mFields.Clear()
+
+    For i As Integer = 0 To prmValueCount - 1
+      Self.mFields.Append(Nothing)
+
+    Next
+
+    End Constructor
+    Private Property mFields() As object
+    Public Sub SetValues(v() As object)
+
+
+    For i As Integer = 0 To v.LastIndex
+      Self.mFields[i] = v[i]
+
+    Next
+
+    End Sub
+    Public Sub SetValue(index As integer, v As object)
+
+    Self.mFields[index] = v
+
+    End Sub
+    Public Function Value(index As integer) As object
+
+    Return Self.mFields[index]
+
+    End Function
+    Public Function Values() As object()
+
+    Return Self.mFields
+
+    End Function
+    Public Function Equals(prmCompare As clMultiField) As Boolean
+
+    If prmCompare.Count() <> Self.Count() Then Return False
+
+    For i As Integer = 0 To Self.Count() - 1
+      If prmCompare.Value(i) <> Self.Value(i) Then Return False
+
+    Next
+
+    Return True
+
+    End Function
+    Public Function Count() As integer
+
+    return self.mFields.Count
+    End Function
+    Public Sub ClearAll()
+
+    For i As Integer = 0 To mFields.LastIndex
+      Self.mFields[i] = Nothing
+
+    Next
+    End Sub
+    Public Function AsString() As string
+    Var temp() As String
+
+    For Each v As Object In Self.mFields
+      temp.Append(v.ToString())
+
+    Next
+
+    Return temp.Join(chr(1))
+
+    End Function
+End Class

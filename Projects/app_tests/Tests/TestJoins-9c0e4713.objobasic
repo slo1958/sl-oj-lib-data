@@ -1,0 +1,156 @@
+Public Class TestJoins Inherits TestCase
+      Sub TestExample()
+    Assert.True(True)
+      End Sub
+    Public Sub Test_Lookup_001()
+
+    Var refTbl As clSerieDataTable = TestHelpers.GetCityinfoTable()
+
+    Var actTbl As New clSerieDataTable("test")
+
+    actTbl.AppendColumn("City", clDataField.cstTypeString)
+
+    actTbl.AppendDataRow(["Paris"])
+    actTbl.AppendDataRow(["Palermo"])
+    actTbl.AppendDataRow(["Kharkiv"])
+    actTbl.AppendDataRow(["Milan"])
+    actTbl.AppendDataRow(["Sofia"])
+    actTbl.AppendDataRow(["Marseille"])
+    actTbl.AppendDataRow(["Lyon"])
+
+    actTbl.AppendColumn("Country", clDataField.cstTypeString)
+
+    actTbl.Lookup(refTbl, ["City"], ["Country"])
+
+    Var expTbl As New clSerieDataTable("Res")
+
+    expTbl.AppendColumn("City", clDataField.cstTypeString)
+    expTbl.AppendColumn("Country", clDataField.cstTypeString)
+
+    expTbl.AppendDataRow(["Paris", "France"])
+    expTbl.AppendDataRow(["Palermo", "Italy"])
+    expTbl.AppendDataRow(["Kharkiv", "Ukraine"])
+    expTbl.AppendDataRow(["Milan", "Italy"])
+    expTbl.AppendDataRow(["Sofia", "Bulgaria"])
+    expTbl.AppendDataRow(["Marseille", "France"])
+    expTbl.AppendDataRow(["Lyon", "France"])
+
+    TestHelpers.CheckTable(expTbl, actTbl, CurrentMethodName())
+    End Sub
+    Public Sub Test_Lookup_002()
+
+    Var refTbl As clSerieDataTable = TestHelpers.GetCityinfoTable()
+
+    Var actTbl As New clRowDataTable("test")
+
+    actTbl.AppendColumn("City", clDataField.cstTypeString)
+    actTbl.AppendColumn("Country", clDataField.cstTypeString)
+
+    actTbl.AppendDataRow(["Paris"])
+    actTbl.AppendDataRow(["Palermo"])
+    actTbl.AppendDataRow(["Kharkiv"])
+    actTbl.AppendDataRow(["Milan"])
+    actTbl.AppendDataRow(["Sofia"])
+    actTbl.AppendDataRow(["Marseille"])
+    actTbl.AppendDataRow(["Lyon"])
+
+
+    actTbl.Lookup(refTbl, ["City"], ["Country"])
+
+    Var expTbl As New clRowDataTable("Res")
+
+    expTbl.AppendColumn("City", clDataField.cstTypeString)
+    expTbl.AppendColumn("Country", clDataField.cstTypeString)
+
+    expTbl.AppendDataRow(["Paris", "France"])
+    expTbl.AppendDataRow(["Palermo", "Italy"])
+    expTbl.AppendDataRow(["Kharkiv", "Ukraine"])
+    expTbl.AppendDataRow(["Milan", "Italy"])
+    expTbl.AppendDataRow(["Sofia", "Bulgaria"])
+    expTbl.AppendDataRow(["Marseille", "France"])
+    expTbl.AppendDataRow(["Lyon", "France"])
+
+    TestHelpers.CheckTable(expTbl, actTbl, CurrentMethodName())
+    End Sub
+    Public Sub Test_Lookup_003()
+
+    Var refTbl As clSerieDataTable = TestHelpers.GetCityinfoTable()
+
+    Var actTbl As New clSerieDataTable("test")
+
+    actTbl.AppendColumn("City", clDataField.cstTypeString)
+    actTbl.AppendColumn("Country", clDataField.cstTypeString)
+    actTbl.AppendColumn("Population", clDataField.cstTypeInteger)
+
+    actTbl.AppendDataRow(["Paris"])
+    actTbl.AppendDataRow(["Palermo"])
+    actTbl.AppendDataRow(["Kharkiv"])
+    actTbl.AppendDataRow(["Milan"])
+    actTbl.AppendDataRow(["Sofia"])
+    actTbl.AppendDataRow(["Marseille"])
+    actTbl.AppendDataRow(["Lyon"])
+
+    actTbl.Lookup(refTbl, ["City"], ["Country", "Population"])
+
+    Var expTbl As New clSerieDataTable("Res")
+
+    expTbl.AppendColumn("City", clDataField.cstTypeString)
+    expTbl.AppendColumn("Country", clDataField.cstTypeString)
+    expTbl.AppendColumn("Population", clDataField.cstTypeInteger)
+
+    expTbl.AppendDataRow(["Paris", "France", 2048472])
+    expTbl.AppendDataRow(["Palermo", "Italy", 626273])
+    expTbl.AppendDataRow(["Kharkiv", "Ukraine", 1421225])
+    expTbl.AppendDataRow(["Milan", "Italy", 1362863])
+    expTbl.AppendDataRow(["Sofia", "Bulgaria", 1303813])
+    expTbl.AppendDataRow(["Marseille", "France", 886040])
+    expTbl.AppendDataRow(["Lyon", "France", 519127])
+
+
+
+    TestHelpers.CheckTable(expTbl, actTbl, CurrentMethodName())
+    End Sub
+    Public Sub Test_Lookup_004()
+
+    Var refTbl As clSerieDataTable = TestHelpers.GetCityinfoTable()
+
+    Var actTbl As New clRowDataTable("test")
+
+    actTbl.AppendColumn("City", clDataField.cstTypeString)
+    actTbl.AppendColumn("Country", clDataField.cstTypeString)
+
+    actTbl.AppendDataRow(["Paris"])
+    actTbl.AppendDataRow(["Palermo"])
+    actTbl.AppendDataRow(["Kharkiv"])
+    actTbl.AppendDataRow(["Milan"])
+    actTbl.AppendDataRow(["Sofia"])
+    actTbl.AppendDataRow(["Marseille"])
+    actTbl.AppendDataRow(["Lyon"])
+    actTbl.AppendDataRow(["Toronto"])
+
+
+    actTbl.AppendColumn("Population", clDataField.cstTypeInteger)
+
+
+    actTbl.Lookup(refTbl, ["City"], ["Country", "Population"])
+
+    Var expTbl As New clRowDataTable("Res")
+
+    expTbl.AppendColumn("City", clDataField.cstTypeString)
+    expTbl.AppendColumn("Country", clDataField.cstTypeString)
+    expTbl.AppendColumn("Population", clDataField.cstTypeInteger)
+
+    expTbl.AppendDataRow(["Paris", "France", 2048472])
+    expTbl.AppendDataRow(["Palermo", "Italy", 626273])
+    expTbl.AppendDataRow(["Kharkiv", "Ukraine", 1421225])
+    expTbl.AppendDataRow(["Milan", "Italy", 1362863])
+    expTbl.AppendDataRow(["Sofia", "Bulgaria", 1303813])
+    expTbl.AppendDataRow(["Marseille", "France", 886040])
+    expTbl.AppendDataRow(["Lyon", "France", 519127])
+    expTbl.AppendDataRow(["Toronto", "", 0])
+
+
+
+    TestHelpers.CheckTable(expTbl, actTbl, CurrentMethodName())
+    End Sub
+End Class

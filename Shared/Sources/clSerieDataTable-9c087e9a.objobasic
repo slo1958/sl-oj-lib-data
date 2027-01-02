@@ -456,6 +456,8 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Self.Internal_AppendDataSerie(tempDataSerie)
 
+    Self.FixSize()
+
     Return
 
     End Sub
@@ -956,5 +958,21 @@ Public Class clSerieDataTable Inherits clAbstractDataTable
 
     Return tmpName
 
+    End Function
+
+      Override Function Cell(prmRowIndex As Integer, prmColumnIndex As Integer) As Object
+
+    Return Self.mDataSeries[prmColumnIndex].Item(prmRowIndex)
+
+      End Function
+
+      Override Sub SetCell(prmRowIndex As Integer, prmColumnIndex As Integer, prmValue As Object)
+
+    Self.mDataSeries[prmColumnIndex].SetElement(prmRowIndex, prmValue)
+
+
+      End Sub
+    Public Function ColumnDefaultValue(prmColumnIndex As integer) As object
+    return Self.mDataSeries[prmColumnIndex].DefaultValue()
     End Function
 End Class

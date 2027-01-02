@@ -1,0 +1,207 @@
+Public Module mdJoining
+
+  Public Sub Lookup(Extends t As clAbstractDataTable, prmLookupTable As clAbstractDataTable, prmSrcKeyColumns() As string, prmLkpKeyColumns() As string, prmLkpValueColumns() As string, prmDstValueColumns() As string)
+
+  If prmSrcKeyColumns.Count <> prmLkpKeyColumns.Count Then
+    print("Invalid key column count")
+    Return
+
+  End If
+
+
+  If prmLkpValueColumns.Count <> prmDstValueColumns.Count Then
+    print("Invalid value column count")
+    Return
+
+  End If
+
+  Var cannotProceed As Boolean = False
+
+  Var nbKeyColumns As Integer = prmSrcKeyColumns.Count
+  Var nbDataColumns As Integer = prmLkpValueColumns.Count
+
+  Var SrcKeyIndex() As Integer
+  Var DstDataIndex() As Integer
+
+  For Each s As String In prmSrcKeyColumns
+    Var tmp As Integer = t.ColumnIndex(s)
+    If tmp < 0 Then
+      print("Cannot find  " + s + " in " + t.Name())
+      cannotProceed = True
+    End If
+
+    SrcKeyIndex.Append(tmp)
+
+  Next
+
+  For Each s As String In prmDstValueColumns
+    Var tmp As Integer = t.ColumnIndex(s)
+    If tmp < 0 Then
+      print("Cannot find  " + s + " in " + t.Name())
+      cannotProceed = True
+    End If
+    DstDataIndex.Append(tmp)
+
+  Next
+
+  If cannotProceed Then Return
+
+  Var lookupCache As Dictionary = BuildCache(prmLookupTable, prmLkpKeyColumns, prmLkpValueColumns)
+
+  If lookupCache = Nothing Then Return
+
+
+  Var multiKey As New clMultiField(nbKeyColumns)
+  Var multiVal As New clMultiField(nbDataColumns)
+
+  Var lastSrcIndex As Integer = t.LastRowIndex()
+
+
+  #
+  # Update main table
+  # 
+
+  For srcRowIndex As Integer = 0 To lastSrcIndex
+    If Not t.RowIsHidden(srcRowIndex) Then
+
+      # Extract keys
+      For srcColIndex As Integer = 0 To nbKeyColumns - 1
+        multiKey.SetValue(srcColIndex, t.Cell(srcRowIndex, SrcKeyIndex[srcColIndex]))
+
+      Next
+
+      Var cacheKey As String = multiKey.AsString()
+
+      # search cache
+      If lookupCache.HasKey(cacheKey) Then
+
+        multiVal = lookupCache.Value(cacheKey)
+        #print("Value " + cacheKey + " found in cache as " + multiVal.AsString())
+
+        For ColIndex As Integer = 0 To nbDataColumns - 1
+          t.SetCell(srcRowIndex, DstDataIndex[ColIndex], multiVal.Value(ColIndex))
+        Next
+
+      Else
+        print("Value " + cacheKey + " not in cache")
+
+        For ColIndex As Integer = 0 To nbDataColumns - 1
+          t.SetCell(srcRowIndex, DstDataIndex[ColIndex], t.ColumnDefaultValue(DstDataIndex[ColIndex]))
+        Next
+
+      End If
+
+    End If
+
+  Next
+
+  print("Done with cache")
+
+
+
+
+
+
+  End Sub
+  Public Sub Lookup(Extends t As clAbstractDataTable, prmLookupTable As clAbstractDataTable, prmKeyColumns() As string, prmValueColumns() As string)
+
+  Var srcKeyColumns() As String
+  Var lkpKeyColumns() As String
+
+  Var lkpValColumns() As String
+  Var dstValColumns() As String
+
+  For Each s As String In prmKeyColumns
+    srcKeyColumns.Append(s)
+    lkpKeyColumns.Append(s)
+
+  Next
+
+  For Each s As String In prmValueColumns
+    lkpValColumns.Append(s)
+    dstValColumns.Append(s)
+
+  Next
+
+  t.Lookup(prmLookupTable, srcKeyColumns, lkpKeyColumns, lkpValColumns, dstValColumns)
+
+  Return
+
+  End Sub
+  Public Function BuildCache(prmLookupTable As clAbstractDataTable, prmLkpKeyColumns() As string, prmLkpValueColumns() As string) As Dictionary
+
+  Var lookupCache As New Dictionary
+
+  Var nbKeyColumns As Integer = prmLkpKeyColumns.Count
+  Var nbDataColumns As Integer = prmLkpValueColumns.Count
+
+  Var cannotProceed As Boolean = False
+
+  Var LookupKeyIndex() As Integer
+  Var LookupDataIndex() As Integer
+
+  For Each s As String In prmLkpKeyColumns
+    Var tmp As Integer = prmLookupTable.ColumnIndex(s)
+    If tmp < 0 Then
+      print("Cannot find  " + s + " in " + prmLookupTable.Name())
+      cannotProceed = True
+    End If
+
+    LookupKeyIndex.Append(tmp)
+
+  Next
+
+  For Each s As String In prmLkpValueColumns
+    Var tmp As Integer = prmLookupTable.ColumnIndex(s)
+    If tmp < 0 Then
+      print("Cannot find  " + s + " in " + prmLookupTable.Name())
+      cannotProceed = True
+    End If
+
+    LookupDataIndex.Append(tmp)
+
+  Next
+
+  If cannotProceed Then Return Nothing
+
+  Var multiKey As New clMultiField(nbKeyColumns)
+  Var multiVal As clMultiField
+
+  Var lastLkpIndex As Integer = prmLookupTable.LastRowindex()
+
+  # Build lookup cache
+
+  For rowIndex As Integer = 0 To lastLkpIndex
+    If Not prmLookupTable.RowIsHidden(rowIndex) Then
+
+      multiKey.ClearAll()
+      For ColIndex As Integer = 0 To nbKeyColumns - 1
+        multiKey.SetValue(ColIndex, prmLookupTable.Cell(rowIndex, LookupKeyIndex[ColIndex]))
+
+      Next
+
+      multiVal = New clMultiField(nbDataColumns)
+
+      For ColIndex As Integer = 0 To nbDataColumns - 1
+        multiVal.SetValue(ColIndex, prmLookupTable.Cell(rowIndex, LookupDataIndex[ColIndex]))
+      Next
+
+      #print("Updating cache, key=" + multiKey.AsString() + " value=" + multiVal.AsString())
+
+      Var cacheKey As String = multiKey.AsString()
+
+      lookupCache.Value(cacheKey) = multiVal
+
+    End If
+
+  Next
+
+  Return lookupCache
+
+
+
+
+
+
+  End Function
+End Module

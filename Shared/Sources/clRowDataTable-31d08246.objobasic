@@ -229,7 +229,29 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
     End Function
     Private Sub UpdateDataStore()
-    print("TODO: update the number of fields in the rows after a AppendColumn")
+
+    Var colcount As Integer = Self.mStructure.Count()
+
+    For rowIndex As Integer = 0 To Self.LastRowIndex()
+      Var row As clRowDataRow = Self.mDataRows[rowIndex]
+
+      If row.Count() < colcount Then
+
+        Var lastIndexBeforeResize As Integer = row.LastIndex()
+        row.Resize(colcount)
+
+        For colIndex As Integer = lastIndexBeforeResize + 1 To Self.mStructure.LastIndex()
+          print(mStructure.ColumnName(colIndex) + " [" + mStructure.DefaultValue(colIndex).ToString() + "]")
+
+          row.SetCell(colIndex, mStructure.DefaultValue(colIndex))
+
+        Next
+      End If
+
+    Next
+
+    Return
+
 
     End Sub
     Public Const cstTableNoColumn As String = "AppendDataRow to table [%0] without columns."
@@ -455,4 +477,19 @@ Public Class clRowDataTable Inherits clAbstractDataTable
 
 
       End Function
+    Public Sub SetCell(prmRowIndex As Integer, prmColumnIndex As Integer, prmValue As Object)
+
+    Self.mDataRows[prmRowIndex].SetCell(prmColumnIndex, prmValue)
+
+    End Sub
+    Public Function ColumnDefaultValue(prmColumnIndex As integer) As object
+    Var temp As clDataField = Self.mStructure.FieldDefinition(prmColumnIndex)
+
+    If temp = Nothing Then Return Nothing
+
+    Return temp.DefaultValue()
+
+
+
+    End Function
 End Class

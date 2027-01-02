@@ -1,0 +1,11 @@
+Public Class clJoinConfig
+
+    Public Property KeyFieldInSource() As String
+    Public Property KeyFieldInLookup() As String
+    Public Property DataFieldinLookup() As String
+    Public Property DataFieldinSource() As String
+    Public Property SetMissingToDefault As Boolean
+    Public Property UpdateInPlace As Boolean
+    Public Property LookupSuccessField As String
+    Public Property LookupUsedField As String
+End Class

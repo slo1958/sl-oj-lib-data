@@ -1,0 +1,16 @@
+{
+  "Version": 8,
+  "Name": "TestJoins",
+  "Id": "9c0e4713-d2c3-400b-b78c-6fd0d429d7ad",
+  "Kind": "Class",
+  "BuildScope": "Test",
+  "Namespace": "",
+  "Folder": "",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "TestJoins-9c0e4713.objobasic",
+  "LayoutFile": "",
+  "Notes": [],
+  "InspectorBehaviour": []
+}

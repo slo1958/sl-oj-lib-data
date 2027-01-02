@@ -1,0 +1,22 @@
+{
+  "Version": 8,
+  "Name": "mdJoining",
+  "Id": "7f49a8f6-7d15-41d8-bc5c-83fd8aa416dc",
+  "Kind": "Module",
+  "BuildScope": "Application",
+  "Namespace": "",
+  "Folder": "sl-oj-lib-data/lib-data-core/Joining",
+  "ParentModule": "",
+  "ParentModuleId": "",
+  "AvailableInDesigner": false,
+  "CodeFile": "mdJoining-7f49a8f6.objobasic",
+  "LayoutFile": "",
+  "Notes": [
+    {
+      "Name": "Joining",
+      "Content": "LOOKUP join\n\nSimilar to Excel VLookUp() but supporting multiple key fields and returning multiples fields\n\n",
+      "IsPreviewMode": false
+    }
+  ],
+  "InspectorBehaviour": []
+}

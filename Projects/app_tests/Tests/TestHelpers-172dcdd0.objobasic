@@ -271,4 +271,53 @@ Module TestHelpers
 
 
     End Sub
+    Public Function GetCityinfoTable() As clSerieDataTable
+
+    Var tbl As New clSerieDataTable("RefCity")
+
+    tbl.AppendColumn("City", clDataField.cstTypeString)
+    tbl.AppendColumn("Country", clDataField.cstTypeString)
+    tbl.AppendColumn("Area", clDataField.cstTypeDouble)
+    tbl.AppendColumn("Population", clDataField.cstTypeInteger)
+
+    tbl.AppendDataRow(["Istanbul", "Turkey", 1471, 15754053])
+    tbl.AppendDataRow(["London", "United Kingdom", 1572, 9122909])
+    tbl.AppendDataRow(["Berlin", "Germany", 891, 3913644])
+    tbl.AppendDataRow(["Madrid", "Spain", 604, 3486621])
+    tbl.AppendDataRow(["Kyiv", "Ukraine", 839, 2952301])
+    tbl.AppendDataRow(["Rome", "Italy", 1285, 2745062])
+    tbl.AppendDataRow(["Paris", "France", 105, 2048472])
+    tbl.AppendDataRow(["Vienna", "Austria", 414, 2041286])
+    tbl.AppendDataRow(["Hamburg", "Germany", 755, 1869786])
+    tbl.AppendDataRow(["Warsaw", "Poland", 517, 1866929])
+    tbl.AppendDataRow(["Barcelona", "Spain", 101, 1729553])
+    tbl.AppendDataRow(["Bucharest", "Romania", 238, 1713832])
+    tbl.AppendDataRow(["Belgrade", "Serbia", 360, 1681470])
+    tbl.AppendDataRow(["Budapest", "Hungary", 525, 1675777])
+    tbl.AppendDataRow(["Munich", "Germany", 310, 1505036])
+    tbl.AppendDataRow(["Kharkiv", "Ukraine", 350, 1421225])
+    tbl.AppendDataRow(["Milan", "Italy", 182, 1362863])
+    tbl.AppendDataRow(["Sofia", "Bulgaria", 492, 1303813])
+    tbl.AppendDataRow(["Marseille", "France", 238, 886040])
+    tbl.AppendDataRow(["Lyon", "France", 48, 519127])
+    tbl.AppendDataRow(["Toulouse", "France", 118, 514819])
+    tbl.AppendDataRow(["Nice", "France", 74, 357737])
+    tbl.AppendDataRow(["Naples", "Italy", 119, 905050])
+    tbl.AppendDataRow(["Turin", "Italy", 130, 855654])
+    tbl.AppendDataRow(["Palermo", "Italy", 161, 626273])
+    tbl.AppendDataRow(["Antwerp", "Belgium", 208, 565615])
+    tbl.AppendDataRow(["Ghent", "Belgium", 158, 274042])
+    tbl.AppendDataRow(["Charleroi", "Belgium", 103, 206900])
+    tbl.AppendDataRow(["Brussels", "Belgium", 33, 198674])
+    tbl.AppendDataRow(["Brussels-Capital", "Belgium", 162, 1250000])
+    tbl.AppendDataRow(["Liège", "Belgium", 68, 198102])
+
+    tbl.AppendDataRow(["Lille", "France", 35, 236369])
+    tbl.AppendDataRow(["Lille", "Belgium", 60, 17175])
+
+
+
+
+    Return tbl
+    End Function
 End Module

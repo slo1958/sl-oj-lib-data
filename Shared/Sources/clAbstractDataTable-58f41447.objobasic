@@ -169,6 +169,8 @@ Public Abstract Class clAbstractDataTable
     ##
     Public Abstract Sub AppendColumn(prmColumnName As string, prmColumnType As string)
     Protected Sub internal_appendcolumn_from_string_params(prmColumnName As string, prmColumnType As string)
+    #
+
     Var tempField As New clDataField(prmColumnName, prmColumnType)
 
     Self.AppendColumn(tempField)
@@ -179,4 +181,7 @@ Public Abstract Class clAbstractDataTable
     Public Abstract Function ColumnDefinition(prmColumnIndex As integer) As clDataField
     Public Abstract Function ColumnDefinition(prmColumnName As string) As clDataField
     Public Abstract Function ColumnDisplayName(prmColumnName As string) As string
+    Public Abstract Function Cell(prmRowIndex As integer, prmColumnIndex As integer) As object
+    Public Abstract Sub SetCell(prmRowIndex As integer, prmColumnIndex As integer, prmValue As object)
+    Public Abstract Function ColumnDefaultValue(prmColumnIndex As integer) As object
 End Class

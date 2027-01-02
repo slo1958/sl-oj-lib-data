@@ -63,4 +63,12 @@ Public Class clRowDataRow
 
     End Sub
     Public Property mVisibilityFlags() As Boolean
+    Public Sub Resize(prmNewSize As integer)
+    Self.mDataCell.Resize(prmNewSize)
+
+    End Sub
+    Public Function Count() As integer
+    Return mDataCell.Count
+
+    End Function
 End Class

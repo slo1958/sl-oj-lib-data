@@ -43,7 +43,6 @@ Public Class TestRowDataTable Inherits TestCase
     exp.AppendColumn(New clDataField("Country", clDataField.cstTypeString))
     exp.AppendColumn(New clDataField("SYS$Count", clDataField.cstTypeInteger))
 
-
     exp.AppendDataRow(["Belgium", 4])
     exp.AppendDataRow(["France", 2])
 
