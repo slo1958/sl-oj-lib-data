@@ -1,0 +1,22 @@
+Module MyModule
+
+    Public Sub Lookup(Extends t As clAbstractDataTable, prmSourceKeyColumns() As string, prmLookupTable As clAbstractDataTable, prmTargetKeyColumns() As string, prmValues() As string)
+    End Sub
+    Public Sub Lookup(Extends t As clAbstractDataTable, prmLookupTable As clAbstractDataTable, prmKeyColumns() As string, prmValues() As string)
+
+    Var srcKeyColumns() As String
+    Var lkpKeyColumns() As String
+
+    For Each s As String In prmKeyColumns
+
+      srcKeyColumns.Append(s)
+      lkpKeyColumns.Append(s)
+
+    Next
+
+    t.Lookup(srcKeyColumns, prmLookupTable, lkpKeyColumns, prmValues)
+
+    Return
+
+    End Sub
+End Module

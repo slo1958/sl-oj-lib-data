@@ -25,7 +25,7 @@ Public Class clCSVFileReader Inherits clTextFile
 
       While Not Self.EndOfFile()
         tempStr = Self.internal_ReadLine(Self.mLineSeparator)
-        Self.mSourceLineCounter += 1
+        #Self.mSourceLineCounter += 1
         Var tempArr() As String = Self.internal_SplitLine(tempStr, Self.mFieldSeparator)
 
         If Self.mRemainingHeaderLineCount > 0 Then
@@ -39,6 +39,7 @@ Public Class clCSVFileReader Inherits clTextFile
           Next
 
         Else
+          mDataLineCounter += 1
           Return tempArr
 
         End If
@@ -48,7 +49,6 @@ Public Class clCSVFileReader Inherits clTextFile
 
       While Not Self.EndOfFile()
         tempStr = Self.internal_ReadLine(Self.mLineSeparator)
-        Self.mSourceLineCounter += 1
 
         Select Case LineSorter.IdentifyLine(tempStr, Self.mSourceLineCounter)
 
@@ -72,6 +72,7 @@ Public Class clCSVFileReader Inherits clTextFile
               Next
 
             Else
+              Self.mDataLineCounter += 1
               Return tempArr
 
             End If
@@ -191,7 +192,8 @@ Public Class clCSVFileReader Inherits clTextFile
     End Function
     Private Property mSourceLineCounter As integer
     Private Property mDataLineCounter As integer
-    Public Function CurrentLineNumber() As integer
+   
+    Public Function DataLineNumber() As integer
 
     return self.mDataLineCounter
     End Function
@@ -247,7 +249,9 @@ Public Class clCSVFileReader Inherits clTextFile
     Var gotLine As Boolean = False
     Var currentBuffer As String
 
-    While Not (gotLine or self.EndOfFile())
+    If Self.EndOfFile() Then Return currentBuffer
+
+    While Not (gotLine Or Self.EndOfFile())
       Var ch As String = ts.ReadCharacter()
 
       # handling of escaped quotes
@@ -281,6 +285,8 @@ Public Class clCSVFileReader Inherits clTextFile
       End If
 
     Wend
+
+    mSourceLineCounter += 1
 
     Return currentBuffer
 
@@ -372,4 +378,8 @@ Public Class clCSVFileReader Inherits clTextFile
 
     return
     End Sub
+    Public Function TotalLines() As integer
+    Return Self.mSourceLineCounter
+
+    End Function
 End Class

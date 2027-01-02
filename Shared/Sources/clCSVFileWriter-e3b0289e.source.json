@@ -1,7 +1,7 @@
 {
   "Version": 8,
   "Name": "clCSVFileWriter",
-  "Id": "badb8714-1451-4041-8b1e-d91461760293",
+  "Id": "e3b0289e-ade7-4db9-b13b-cb66e250ada3",
   "Kind": "Class",
   "BuildScope": "Application",
   "Namespace": "",
@@ -9,7 +9,7 @@
   "ParentModule": "",
   "ParentModuleId": "",
   "AvailableInDesigner": false,
-  "CodeFile": "clCSVFileWriter-badb8714.objobasic",
+  "CodeFile": "clCSVFileWriter-e3b0289e.objobasic",
   "LayoutFile": "",
   "Notes": [],
   "InspectorBehaviour": []

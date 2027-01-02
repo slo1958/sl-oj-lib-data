@@ -2,7 +2,7 @@
   "Version": 8,
   "Id": "37846b2e-17a8-493a-b855-fbaf37ed61df",
   "Name": "lib-data",
-  "LastSavedStudioVersion": "26.12.4",
+  "LastSavedStudioVersion": "26.12.5",
   "ActiveProject": "App_SimpleDemo",
   "ApplicationProjectId": "99610609-c831-4677-8bfc-e86f16f51147",
   "Projects": [
@@ -44,6 +44,7 @@
     "sl-oj-lib-data/lib-data-core/data-tables/Implementations/Internals",
     "sl-oj-lib-data/lib-data-core/data-tables/Iterations",
     "sl-oj-lib-data/lib-data-core/indexes-and-grouping",
+    "sl-oj-lib-data/lib-data-core/Joining",
     "sl-oj-lib-data/lib-data-core/Metadata",
     "sl-oj-lib-data/lib-data-core/Transformations",
     "sl-oj-lib-data/lib-data-core/Transformations/Implementations",
